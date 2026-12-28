@@ -19,7 +19,9 @@ ROLES: dict[str, list[str]] = {                                                 
     "spec": ["design-studio.game_design"], "level": ["map_data", "level_specification", "tilemap"], "ui": ["ui-studio.ui_spec", "ui-studio.unity_bundle"], "audio": ["audio-studio.build"], "artifact": [], "feature": [],
 }
 LOCAL_ONLY = {"allow_external", "stay_open"}                                                               # decisions of a person at this computer
-PENDING = {"implement_unreal_feature": ("Unreal 기능 구현", "자동 구현은 Unity만 지원한다"), "create_multiplayer_game": ("멀티플레이", "네트워크 모듈이 없다"), "publish_to_store": ("스토어 배포", "외부 배포는 이 Studio가 하지 않는다")}
+PENDING = {"implement_unreal_feature": ("Unreal 기능 구현", "에이전트가 Unreal C++을 쓰는 과정이 없다. 키트, 맵, 시험, 빌드는 build_prototype과 다른 작업이 지원한다"), "create_multiplayer_game": ("멀티플레이", "네트워크 모듈이 없다"), "publish_to_store": ("스토어 배포", "외부 배포는 이 Studio가 하지 않는다")}
+BOTH_ENGINES = {"create_game_project", "get_project_status", "clean_project", "list_starter_kits", "create_from_starter_kit", "analyze_game_spec", "recommend_engine", "generate_technical_design", "create_implementation_plan", "build_prototype",
+                "get_engine_status", "integrate_level", "run_game", "get_engine_logs", "compile_project", "analyze_compile_errors", "run_tests", "get_test_results", "build_game", "get_build_status", "get_build_artifact", "validate_build"}
 TIMEOUT = {"read": 120, "write": 300, "engine": 3600, "agents": 7200}
 
 
@@ -46,7 +48,7 @@ def _capability(o: ops.Op) -> dict[str, Any]:
         "input_artifacts": [{"role": r, "artifact_types": t, "required": False, "description": f"input.{r} 대신 앞 작업의 결과물을 쓴다"} for r, t in ROLES.items() if r in fields],
         "execution_mode": "sync" if read else "async", "implementation_status": "implemented", "side_effects": "read_only" if read else "external_or_destructive" if agents else "workspace_write",
         "approval_policy": "always" if agents else "never" if read else "conditional", "timeout_seconds": TIMEOUT[o.effect], "retry": {"safety": "safe" if read else "unsafe", "max_attempts": 1},
-        "tags": ["development", "개발", o.group], "engines": ["unity"],
+        "tags": ["development", "개발", o.group], "engines": ["unity", "unreal"] if o.name in BOTH_ENGINES else ["unity"],
         "execution": {"command": ["{exe.python}", "-m", "devstudio.cli", "core", "job", "--request", "{input_file}", "--output", "{output_dir}"], "result": "stdout_last_line", "shape": "job_result", "ok_exit_codes": [0]},
     }
     if agents:                                              # design text and code go to Claude with the signed-in account
@@ -60,7 +62,7 @@ def manifest() -> dict[str, Any]:
     caps = [_capability(o) for o in ops.OPS.values() if o.name not in NOT_FOR_CORE]
     caps += [{"id": f"development.{k}", "name": n, "description": n, "version": VERSION, "input_schema": {"type": "object"}, "implementation_status": "pending", "status_reason": why, "tags": ["development"]} for k, (n, why) in PENDING.items()]
     return {
-        "manifest_version": "1.0.0", "studio_id": STUDIO_ID, "name": "AI Game Development Studio", "version": VERSION, "description": "게임 기획 명세를 실행되고 시험된 Unity 게임으로 만들고, 검증된 코드를 다음 게임에 다시 쓴다.",
+        "manifest_version": "1.0.0", "studio_id": STUDIO_ID, "name": "AI Game Development Studio", "version": VERSION, "description": "게임 기획 명세를 실행되고 시험된 Unity 또는 Unreal 게임으로 만들고, 검증된 코드를 다음 게임에 다시 쓴다.",
         "development_status": "development", "protocols": ["cli", "mcp", "rest"], "supported_schema_versions": {"game_spec": "^1", "job_request": "^1", "job_result": "^1", "studio_manifest": "^1"},
         "launch": {"adapter": "cli", "executables": {"python": "{studio_root}/.venv/Scripts/python.exe"}, "mcp": {"command": "uv", "args": ["run", "devstudio", "mcp"]}, "rest": {"command": "uv run devstudio serve", "base_url": "http://127.0.0.1:8750"}},
         "capabilities": caps, "health_check": {"type": "command", "command": ["{exe.python}", "-m", "devstudio.cli", "doctor"], "paths": ["Config/studio.toml", "Framework/registry.json"], "timeout_seconds": 90},
@@ -116,7 +118,7 @@ def _artifacts(name: str, project: str | None, out: dict[str, Any], folder: Path
         play = b.get("play", {})
         pack(f"{b.get('project', pid) or 'game'}-{platform}", "build", Path(b["output"]), "passed" if play.get("ok") else "failed", platform=platform, started=play.get("ok"))
     if name == "build_prototype":
-        pack(f"{pid}-source", "source_code", Path(out["path"]), "passed" if out.get("ok") else "warning", ("Library", "Temp", "obj", "Logs", "UserSettings"), kit=out.get("kit"))
+        pack(f"{pid}-source", "source_code", Path(out["path"]), "passed" if out.get("ok") else "warning", ("Library", "Temp", "obj", "Logs", "UserSettings", "Binaries", "Intermediate", "Saved", "DerivedDataCache"), kit=out.get("kit"))
     return rows
 
 

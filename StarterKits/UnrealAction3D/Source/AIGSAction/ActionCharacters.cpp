@@ -1,8 +1,14 @@
 #include "ActionCharacters.h"
 
+#include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
+#include "Components/SkyAtmosphereComponent.h"
+#include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Engine/SkyLight.h"
 #include "EngineUtils.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
@@ -13,7 +19,11 @@
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/CommandLine.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Parse.h"
 #include "UObject/ConstructorHelpers.h"
+#include "UnrealClient.h"
 
 namespace
 {
@@ -180,6 +190,16 @@ void AEnemyCharacter::BeginPlay()
 	Health->OnDied.AddDynamic(this, &AEnemyCharacter::HandleDied);
 }
 
+void AEnemyCharacter::MakeBoss()
+{
+	SetActorScale3D(FVector(1.6f));
+	Health->MaxHealth = 400.f;
+	Health->Revive();
+	Damage = 20.f;
+	Reach = 230.f;
+	WindupSeconds = 0.8f;
+}
+
 void AEnemyCharacter::HandleDied(AActor*)
 {
 	Destroy();
@@ -190,6 +210,11 @@ void AEnemyCharacter::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	APlayerCharacter* P = Target.Get();
 	if (!P || P->Health->IsDead())
+	{
+		return;
+	}
+	bNoticed = bNoticed || SightRange <= 0.f || FVector::Dist(P->GetActorLocation(), GetActorLocation()) <= SightRange || Health->GetHealth() < Health->MaxHealth;
+	if (!bNoticed)
 	{
 		return;
 	}
@@ -233,23 +258,186 @@ int32 AActionGameMode::Alive() const
 	return N;
 }
 
+TArray<FActionMarker> AActionGameMode::TakeMarkers(UWorld& World)
+{
+	TArray<FActionMarker> Out;
+	for (TActorIterator<AActor> It(&World); It; ++It)
+	{
+		const bool bBoss = It->ActorHasTag(TEXT("boss"));
+		if (!It->ActorHasTag(TEXT("worldstudio")) || !(bBoss || It->ActorHasTag(TEXT("enemy"))))
+		{
+			continue;
+		}
+		Out.Add({It->GetActorLocation(), It->GetActorRotation(), bBoss});
+		It->SetActorHiddenInGame(true);
+		It->SetActorEnableCollision(false);
+	}
+	return Out;
+}
+
+bool AActionGameMode::EnsureSky(UWorld& World)
+{
+	if (TActorIterator<ASkyAtmosphere>(&World))
+	{
+		return false;
+	}
+	World.SpawnActor<ASkyAtmosphere>();
+	if (!TActorIterator<AExponentialHeightFog>(&World))
+	{
+		World.SpawnActor<AExponentialHeightFog>()->GetComponent()->SetVolumetricFog(true);
+	}
+	TActorIterator<ASkyLight> Found(&World);
+	USkyLightComponent* Light = (Found ? *Found : World.SpawnActor<ASkyLight>())->GetLightComponent();
+	Light->SetMobility(EComponentMobility::Movable);
+	Light->SetRealTimeCaptureEnabled(true);
+	return true;
+}
+
+void AActionGameMode::BeginPlay()
+{
+	Super::BeginPlay();
+	EnsureSky(*GetWorld());
+	Markers = TakeMarkers(*GetWorld());
+	FParse::Value(FCommandLine::Get(), TEXT("AIGSShot="), ShotFile);
+	FParse::Value(FCommandLine::Get(), TEXT("AIGSShotAt="), ShotAt);
+	FString List;
+	if (FParse::Value(FCommandLine::Get(), TEXT("AIGSViews="), List, false))
+	{
+		List.ParseIntoArray(Views, TEXT(";"));
+	}
+}
+
+bool AActionGameMode::NextView()
+{
+	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
+	if (!PC)
+	{
+		return false;
+	}
+	if (Views.IsEmpty())
+	{
+		if (ViewCamera)
+		{
+			if (PC->GetPawn())
+			{
+				PC->GetPawn()->SetActorHiddenInGame(false);
+				PC->SetViewTarget(PC->GetPawn());
+			}
+			ViewCamera->Destroy();
+			ViewCamera = nullptr;
+		}
+		ViewName.Reset();
+		return false;
+	}
+	TArray<FString> V;
+	Views[0].ParseIntoArray(V, TEXT(","));
+	Views.RemoveAt(0);
+	if (V.Num() != 8)
+	{
+		return NextView();
+	}
+	auto At = [&V](int32 I) { return FVector(FCString::Atof(*V[I]), FCString::Atof(*V[I + 1]), FCString::Atof(*V[I + 2])); };
+	if (!ViewCamera)
+	{
+		ViewCamera = GetWorld()->SpawnActor<ACameraActor>();
+	}
+	ViewCamera->SetActorLocationAndRotation(At(1), (At(4) - At(1)).Rotation());
+	ViewCamera->GetCameraComponent()->SetFieldOfView(FCString::Atof(*V[7]));
+	ViewCamera->GetCameraComponent()->SetConstraintAspectRatio(false);
+	PC->SetViewTarget(ViewCamera);
+	if (PC->GetPawn())
+	{
+		PC->GetPawn()->SetActorHiddenInGame(true);
+	}
+	ViewName = V[0];
+	return true;
+}
+
+void AActionGameMode::Observe(float DeltaTime)
+{
+	if (ShotFile.IsEmpty())
+	{
+		return;
+	}
+	if (Watched == 0.f)
+	{
+		NextView();
+	}
+	if (ViewName == TEXT("-"))	// the picture of the last view was taken in the frame before
+	{
+		if (--Frames < -4)
+		{
+			Watched = 0.f;
+			Frames = 0;
+			NextView();
+			Watched = 0.001f;
+		}
+		return;
+	}
+	Watched += DeltaTime;
+	Frames += Watched > 2.f;	// the first seconds still load
+	if (Watched < ShotAt)
+	{
+		return;
+	}
+	if (!ViewName.IsEmpty())
+	{
+		ViewReport += FString::Printf(TEXT("%s\"%s\": %.1f"), ViewReport.IsEmpty() ? TEXT("") : TEXT(", "), *ViewName, Frames / FMath::Max(Watched - 2.f, 0.01f));
+		FScreenshotRequest::RequestScreenshot(FPaths::GetPath(ShotFile) / FPaths::GetBaseFilename(ShotFile) + TEXT("_") + ViewName + TEXT(".png"), false, false);
+		ViewName = TEXT("-");
+		Watched = ShotAt;
+		Frames = -1;
+		return;
+	}
+	const APawn* P = UGameplayStatics::GetPlayerPawn(this, 0);
+	const FString Report = FString::Printf(TEXT("{\"map\": \"%s\", \"fps\": %.1f, \"frames\": %d, \"enemies\": %d, \"markers\": %d, \"player\": %s, \"player_z_cm\": %.0f, \"views_fps\": {%s}}"),
+		*GetWorld()->GetMapName(), Frames / FMath::Max(Watched - 2.f, 0.01f), Frames, Alive(), Markers.Num(), P ? TEXT("true") : TEXT("false"), P ? P->GetActorLocation().Z : 0.f, *ViewReport);
+	FFileHelper::SaveStringToFile(Report, *FPaths::ChangeExtension(ShotFile, TEXT("json")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	FScreenshotRequest::RequestScreenshot(ShotFile, true, false);
+	ShotFile.Reset();
+}
+
+AEnemyCharacter* AActionGameMode::SpawnEnemy(const FVector& At, const FRotator& Facing, APlayerCharacter* Player)
+{
+	FActorSpawnParameters S;
+	S.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	AEnemyCharacter* E = GetWorld()->SpawnActor<AEnemyCharacter>(At, Facing, S);
+	if (E)
+	{
+		E->Target = Player;
+	}
+	return E;
+}
+
 void AActionGameMode::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	Observe(DeltaTime);
 	APlayerCharacter* P = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
 	if (!P || P->Health->IsDead() || Alive() > 0)
 	{
+		return;
+	}
+	if (Markers.Num() > 0)
+	{
+		if (Wave++ > 0)
+		{
+			return;	// the level is cleared
+		}
+		for (const FActionMarker& M : Markers)
+		{
+			if (AEnemyCharacter* E = SpawnEnemy(M.At + FVector(0.f, 0.f, 100.f), M.Facing, P))
+			{
+				E->SightRange = 2000.f;
+				if (M.bBoss) E->MakeBoss();
+			}
+		}
 		return;
 	}
 	const int32 Count = FMath::Min(2 + ++Wave, 10);
 	for (int32 I = 0; I < Count; ++I)
 	{
 		const FVector Offset = FRotator(0.f, 360.f * I / Count, 0.f).RotateVector(FVector(900.f, 0.f, 0.f));
-		FActorSpawnParameters S;
-		S.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-		if (AEnemyCharacter* E = GetWorld()->SpawnActor<AEnemyCharacter>(P->GetActorLocation() + Offset, (-Offset).Rotation(), S))
-		{
-			E->Target = P;
-		}
+		SpawnEnemy(P->GetActorLocation() + Offset, (-Offset).Rotation(), P);
 	}
 }

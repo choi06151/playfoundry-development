@@ -11,6 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from devstudio import cli, jobs, ops
+from devstudio.engines import unreal
 from devstudio.interfaces import api, corejob, mcp_server
 from devstudio.util import ROOT, StudioError, read_json, write_json
 
@@ -26,13 +27,16 @@ def run(capsys, *a):
     return code, json.loads(capsys.readouterr().out)
 
 
-def test_cli_answers_and_exit_codes(capsys, store, spec_path):
+def test_cli_answers_and_exit_codes(capsys, store, spec_path, monkeypatch):
     assert run(capsys, "framework", "search", "--query", "전투")[1]["modules"][0]["module_id"] == "combat"
     assert run(capsys, "plan", "generate", "--spec", str(spec_path))[0] == 0
     assert run(capsys, "knowledge", "search", "--query", "async cancellation")[1]["entries"]
     code, d = run(capsys, "project", "analyze", "--path", "no_such_project")
     assert code == 3 and d["error"]["code"] == "PROJECT_NOT_FOUND"
-    assert run(capsys, "project", "create", "--project", "x", "--engine", "unreal")[0] == 4
+    monkeypatch.setattr(unreal, "root", lambda: None)
+    code, d = run(capsys, "project", "create", "--project", "x_no_engine", "--engine", "unreal")
+    assert code == 4 and d["error"]["code"] == "ENGINE_MISSING", "without Unreal nothing may be made"
+    assert not (ops.projects.PROJECTS / "x_no_engine").exists()
     assert run(capsys, "build", "--project", "../../etc")[0] in (2, 3)
 
 

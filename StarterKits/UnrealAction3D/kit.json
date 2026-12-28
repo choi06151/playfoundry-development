@@ -1,5 +1,8 @@
 {
-  "kit_id": "unreal_action3d", "name": "Unreal Action 3D", "engine": "unreal", "dimension": "3D",
-  "description": "C++ third-person player with movement, dash, melee attack and chasing enemies. A first extension for Unreal, not used by the automatic pipeline.",
-  "plugins": ["AIGSFoundation"], "tests": "AIGS."
+  "kit_id": "unreal_action3d", "name": "Unreal Action 3D", "engine": "unreal", "genre": ["action", "third_person", "soulslike", "boss"], "dimension": "3D",
+  "description": "C++ third-person player with movement, dash, melee attack and chasing enemies. Lumen, Nanite and virtual shadow maps are on. Placeholder shapes, no animation.",
+  "modules": [], "plugins": ["AIGSFoundation"], "covers": ["player", "movement", "combat", "enemy"],
+  "features": ["camera-relative movement, jump, dash with invincibility", "orbit camera with collision", "melee swing that hits each target once", "enemies with chase, wind-up and recovery", "waves, or enemies and a boss at the markers of a World Studio map"],
+  "platforms": ["windows"], "tests": "AIGS.", "module": "AIGSAction", "map": "/Game/Maps/Arena", "setup_script": "Python/make_arena.py",
+  "accepts": {"world_map": {"folder": "/Game/Maps/World"}}
 }

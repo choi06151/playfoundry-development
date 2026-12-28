@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError, create_model
 
 from . import framework, knowledge, learning, projects
 from .adapters import presentation, studios
-from .engines import unity
+from .engines import unity, unreal
 from .store import Store
 from .util import KNOWLEDGE, OUTPUT, StudioError, config
 
@@ -60,16 +60,23 @@ def op(title: str, effect: Effect, group: str, long: bool = False, produces: tup
     return deco
 
 
-def _p(project: str, write: bool = False, allow_external: bool = False) -> Path:
+def _p(project: str, write: bool = False, allow_external: bool = False, engine: str | None = "unity") -> Path:
+    """The project folder. Operations that work with both engines pass engine=None and look at engine_of."""
     p = projects.path_of(project)
+    if engine:
+        projects.need_engine(p, engine)
     return projects.writable(p, allow_external) if write else p
 
 
 # --- project --------------------------------------------------------------------------------------------------------
 
 @op("프로젝트 생성", "engine", "project", long=True)
-def create_game_project(project: str, title: str | None = None, modules: list[str] = ["foundation"], dimension: Literal["2D", "3D"] = "3D", embed: bool = False) -> Any:  # noqa: B006
-    """Create a Unity project with the chosen framework modules, render pipeline and input settings."""
+def create_game_project(project: str, title: str | None = None, modules: list[str] = ["foundation"], dimension: Literal["2D", "3D"] = "3D", embed: bool = False, engine: Literal["unity", "unreal"] = "unity") -> Any:  # noqa: B006
+    """Create a project. Unity: with the chosen framework modules, render pipeline and input settings. Unreal: the C++ action kit, compiled, with its map; framework modules are C# and do not apply."""
+    if engine == "unreal":
+        if dimension == "2D" or set(modules) - {"foundation"}:
+            raise StudioError("ENGINE_UNSUPPORTED", "Unreal 프로젝트는 3D C++ 키트로 만든다. 2D와 Framework 모듈은 Unity만 지원한다", "unavailable")
+        return projects.create_from_kit(unreal.KIT, project, title)
     return projects.create(project, title, modules, dimension, embed=embed)
 
 
@@ -103,9 +110,9 @@ def get_project_status(project: str | None = None) -> Any:
     def last(pid: str) -> dict[str, Any]:
         return {k: ({"ok": bool(r[0]["ok"]), "at": r[0]["created"], **{x: r[0]["data"].get(x) for x in ("total", "passed", "platform", "bytes") if x in r[0]["data"]}} if (r := store().records(pid, k, 1)) else None) for k in ("test", "build", "review", "profile", "feature")}
     if project is None:
-        return {"projects": [{**{k: m.get(k) for k in ("project_id", "title", "kit", "engine_version", "modules")}, **last(m["project_id"])} for m in projects.listing()]}
-    p = _p(project)
-    return {**projects.meta(p), **last(p.name), "jobs": [{k: j[k] for k in ("id", "kind", "status", "progress", "created")} for j in store().jobs(p.name, 10)]}
+        return {"projects": [{**{k: m.get(k) for k in ("project_id", "title", "engine", "kit", "engine_version", "modules")}, **last(m["project_id"])} for m in projects.listing()]}
+    p = _p(project, engine=None)
+    return {**projects.meta(p), "engine": projects.engine_of(p), **last(p.name), "jobs": [{k: j[k] for k in ("id", "kind", "status", "progress", "created")} for j in store().jobs(p.name, 10)]}
 
 
 @op("코드 검색", "read", "project")
@@ -125,8 +132,8 @@ def analyze_change_impact(project: str, files: list[str]) -> Any:
 
 @op("캐시 정리", "write", "project")
 def clean_project(project: str) -> Any:
-    """Delete the folders that Unity regenerates, in a project of this studio."""
-    return projects.clean(_p(project, True))
+    """Delete the folders that the engine regenerates, in a project of this studio."""
+    return projects.clean(_p(project, True, engine=None))
 
 
 # --- framework ------------------------------------------------------------------------------------------------------
@@ -158,8 +165,8 @@ def install_framework_module(project: str, modules: list[str], embed: bool = Fal
 
 @op("Starter Kit 목록", "read", "framework")
 def list_starter_kits() -> Any:
-    """Playable starting points with their features and modules."""
-    return {"kits": list(projects.kits().values())}
+    """Playable starting points of both engines with their features and modules."""
+    return {"kits": list(projects.kits(None).values())}
 
 
 @op("Starter Kit로 생성", "engine", "framework", long=True)
@@ -198,25 +205,32 @@ def list_module_candidates() -> Any:
 # --- development ----------------------------------------------------------------------------------------------------
 
 @op("기획 분석", "read", "development")
-def analyze_game_spec(spec: str) -> Any:
-    """Check a Design Studio game_spec.json and list requirements, module coverage, open questions and feasibility."""
+def analyze_game_spec(spec: str, engine: Literal["auto", "unity", "unreal"] = "auto") -> Any:
+    """Check a Design Studio game_spec.json, choose the engine and list requirements, module coverage, open questions and feasibility."""
     from .pipeline import spec as sp
-    return sp.analyze(sp.load(Path(spec)))
+    return sp.analyze(sp.load(Path(spec)), engine)
+
+
+@op("엔진 추천", "read", "development")
+def recommend_engine(spec: str) -> Any:
+    """Unity or Unreal for a finished design: points with reasons, what blocks an engine, what it costs, and whether a person has to decide."""
+    from .pipeline import engine_choice, spec as sp
+    return engine_choice.decide(sp.load(Path(spec)))
 
 
 @op("기술 설계 생성", "write", "development", produces=("document", "data"))
-def generate_technical_design(spec: str, project: str) -> Any:
+def generate_technical_design(spec: str, project: str, engine: Literal["auto", "unity", "unreal"] = "auto") -> Any:
     """Write the technical design and plan of a specification to Output/<project>/design."""
     from .pipeline import prototype as pt
-    d = pt.plan_only(Path(spec))
+    d = pt.plan_only(Path(spec), engine=engine)
     return {"design": d["design"], "files": pt.save_documents(projects.check_id(project, "project id"), d)}
 
 
 @op("구현 계획 생성", "read", "development")
-def create_implementation_plan(spec: str, release: Literal["prototype", "mvp", "full", "post_launch"] | None = None) -> Any:
+def create_implementation_plan(spec: str, release: Literal["prototype", "mvp", "full", "post_launch"] | None = None, engine: Literal["auto", "unity", "unreal"] = "auto") -> Any:
     """Tasks with dependencies, agents, write limits, acceptance criteria, and which of them may run at the same time."""
     from .pipeline import prototype as pt
-    return pt.plan_only(Path(spec), release)["plan"]
+    return pt.plan_only(Path(spec), release, engine)["plan"]
 
 
 def _implement(project: str, feature: Any, job_id: str | None, max_calls: int | None, max_usd: float | None) -> Any:
@@ -243,11 +257,11 @@ def implement_game_system(project: str, spec: str, system: str, max_calls: int |
 
 
 @op("시제품 제작", "agents", "development", long=True, produces=("prototype", "source_code", "build"))
-def build_prototype(spec: str, project: str, systems: list[str] | None = None, assets: list[str] | None = None, level: str | None = None, ui: str | None = None, audio: str | None = None, platforms: list[str] | None = None, max_calls: int | None = None, max_usd: float | None = None, job_id: str | None = None) -> Any:
-    """From a game specification to a tested, built game. `systems` limits what agents implement; an empty list uses only the kit."""
+def build_prototype(spec: str, project: str, systems: list[str] | None = None, assets: list[str] | None = None, level: str | None = None, level_quality: Literal["graybox", "high"] = "graybox", ui: str | None = None, audio: str | None = None, platforms: list[str] | None = None, max_calls: int | None = None, max_usd: float | None = None, engine: Literal["auto", "unity", "unreal"] = "auto", job_id: str | None = None) -> Any:
+    """From a game specification to a tested, built game. `engine` auto follows the design, then the rules of recommend_engine. `systems` limits what agents implement; an empty list uses only the kit, and Unreal supports only that."""
     from .pipeline import prototype as pt
     s = store()
-    return pt.build_prototype(s, job_id or s.start_job("build_prototype", project, {}), spec, project, systems, assets, level, platforms, max_calls, max_usd, ui=ui, audio=audio)
+    return pt.build_prototype(s, job_id or s.start_job("build_prototype", project, {}), spec, project, systems, assets, level, platforms, max_calls, max_usd, ui=ui, audio=audio, engine=engine, level_quality=level_quality)
 
 
 @op("기능 통합 확인", "engine", "development", long=True)
@@ -274,7 +288,6 @@ def get_development_job_status(job: str | None = None) -> Any:
 @op("엔진 상태", "read", "engine")
 def get_engine_status() -> Any:
     """Installed editors and platforms, editors that are open and reachable, and the Unreal state."""
-    from .engines import unreal
     return {"unity": {"editors": unity.editors(), "default": config()["unity"]["version"], "connected": unity.cli_status()}, "unreal": unreal.status()}
 
 
@@ -315,9 +328,9 @@ def integrate_asset(project: str, artifact: str) -> Any:
 
 
 @op("World Studio 맵 통합", "engine", "engine", produces=("unity_scene",))
-def integrate_level(project: str, level: str, scene: str | None = None) -> Any:
-    """Put a World Studio map into the game scene as collision, markers and NavMesh."""
-    return studios.integrate_level(_p(project, True), level, scene)
+def integrate_level(project: str, level: str, scene: str | None = None, quality: Literal["graybox", "high"] = "graybox") -> Any:
+    """Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall."""
+    return studios.integrate_level(_p(project, True, engine=None), level, scene, quality=quality)
 
 
 @op("UI Studio 화면 통합", "engine", "engine", long=True, produces=("unity_scene",))
@@ -340,7 +353,8 @@ def run_game(project: str, platform: Literal["windows", "webgl", "android"] = "w
     if not stay_open:
         return pt.play(pid, platform, seconds)
     import subprocess
-    exe = next((f for f in sorted((OUTPUT / pid / "windows").glob("*.exe")) if not f.name.startswith("UnityCrashHandler")), None)
+    folder = OUTPUT / pid / "windows"
+    exe = unreal.game_exe(folder) if unreal.is_build(folder) else next((f for f in sorted(folder.glob("*.exe")) if not f.name.startswith("UnityCrashHandler")), None)
     if platform != "windows" or exe is None:
         raise StudioError("BUILD_NOT_FOUND", "열어 둘 Windows 빌드가 없다", "not_found")
     q = subprocess.Popen([str(exe)])
@@ -363,9 +377,15 @@ def stop_game(project: str) -> Any:
 
 @op("엔진 로그", "read", "engine")
 def get_engine_logs(project: str, limit: int = 5) -> Any:
-    """The newest Unity logs of a project with the problems found in them."""
+    """The newest engine logs of a project with the problems found in them."""
     from .util import LOGS, redact
     rows = []
+    p = projects.path_of(project)
+    if projects.engine_of(p) == "unreal":
+        for f in sorted((LOGS / "unreal").glob(f"{p.name}-*.log"), key=lambda f: -f.stat().st_mtime)[:limit]:
+            t = unreal.read_log(f)
+            rows.append({"log": str(f), "errors": unreal.parse_errors(t, p)[:20], "problems": [x.strip()[:300] for x in t.splitlines() if ": Error: " in x or "Fatal error" in x][:20], "tail": redact(t[-600:])})
+        return {"logs": rows}
     for f in sorted((LOGS / "unity").glob(f"{projects.path_of(project).name}-*.log"), key=lambda f: -f.stat().st_mtime)[:limit]:
         t = f.read_text(encoding="utf-8", errors="replace")
         rows.append({"log": str(f), "errors": [d.__dict__ for d in unity.parse_log(t) if d.level == "error"][:20], "problems": unity.log_problems(t), "tail": redact(t[-600:])})
@@ -377,8 +397,8 @@ def get_engine_logs(project: str, limit: int = 5) -> Any:
 @op("컴파일", "engine", "quality")
 def compile_project(project: str) -> Any:
     """Compile in the real editor. No errors here does not mean that the game works."""
-    p = _p(project)
-    r = unity.compile_project(p)
+    p = _p(project, engine=None)
+    r = unreal.compile_project(p) if projects.engine_of(p) == "unreal" else unity.compile_project(p)
     store().record(p.name, "compile", r["ok"], r)
     return r
 
@@ -387,10 +407,10 @@ def compile_project(project: str) -> Any:
 def analyze_compile_errors(project: str, log: str | None = None) -> Any:
     """Errors of the last compile, grouped by kind, with the code around them."""
     from .util import LOGS, inside
-    p = _p(project)
+    p = _p(project, engine=None)
     if log:
-        text = inside(log, LOGS).read_text(encoding="utf-8", errors="replace")
-        errors = [d.__dict__ for d in unity.parse_log(text) if d.level == "error"]
+        text = unreal.read_log(inside(log, LOGS))
+        errors = unreal.parse_errors(text, p) if projects.engine_of(p) == "unreal" else [d.__dict__ for d in unity.parse_log(text) if d.level == "error"]
     else:
         r = store().records(p.name, "compile", 1)
         if not r:
@@ -399,7 +419,7 @@ def analyze_compile_errors(project: str, log: str | None = None) -> Any:
     groups: dict[str, list[Any]] = {}
     for e in errors:
         f = p / e["file"]
-        lines = f.read_text(encoding="utf-8-sig").splitlines() if f.exists() else []
+        lines = f.read_text(encoding="utf-8-sig", errors="replace").splitlines() if f.is_file() else []
         groups.setdefault(e["category"], []).append({**e, "code_around": lines[max(0, e["line"] - 3):e["line"] + 2]})
     return {"total": len(errors), "groups": groups, "first": errors[0] if errors else None, "hint": "한 오류가 다른 오류를 만든다. 첫 오류부터 고친다" if len(errors) > 1 else ""}
 
@@ -417,8 +437,12 @@ def run_code_review(project: str, files: list[str] | None = None) -> Any:
 
 @op("테스트 실행", "engine", "quality", long=True)
 def run_tests(project: str, mode: Literal["EditMode", "PlayMode"] = "PlayMode", filter: str | None = None) -> Any:
-    """Run the tests in the real editor. Zero tests is not a pass."""
-    p = _p(project)
+    """Run the tests in the real editor. Zero tests is not a pass. Unreal has one kind of test: `mode` is ignored and `filter` is the start of the test names."""
+    p = _p(project, engine=None)
+    if projects.engine_of(p) == "unreal":
+        r = unreal.run_tests(p, filter or "AIGS.")
+        store().record(p.name, "test", r["ok"], r)
+        return r
     r = unity.run_tests(p, mode, filter)
     store().record(p.name, "test", r["ok"], r)
     if r["ok"] and mode == "PlayMode" and not filter and projects.PROJECTS in p.parents and (kit := projects.meta(p).get("kit")):
@@ -461,9 +485,9 @@ def generate_optimization_report(project: str) -> Any:
 
 @op("빌드", "engine", "build", long=True, produces=("build",))
 def build_game(project: str, platform: Literal["windows", "webgl", "android", "ios"] = "windows", development: bool = False) -> Any:
-    """Build and then start the result once. Nothing is uploaded to a store."""
+    """Build and then start the result once. Nothing is uploaded to a store. Unreal builds for Windows only."""
     from .pipeline import prototype as pt
-    return pt.build_and_play(_p(project, True), platform, store(), development)
+    return pt.build_and_play(_p(project, True, engine=None), platform, store(), development)
 
 
 @op("빌드 기록", "read", "build")
@@ -532,7 +556,7 @@ def check_integrations() -> Any:
 def doctor() -> Any:
     """What works on this computer."""
     import shutil
-    from .engines import unreal, web
+    from .engines import web
     rows = []
 
     def add(name: str, ok: bool, detail: str, need: bool = True) -> None:
