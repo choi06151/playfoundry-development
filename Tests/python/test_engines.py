@@ -294,3 +294,59 @@ def test_cli_recommends(capsys, store, spec_path):
 def test_kits_of_both_engines(store):
     k = {x["kit_id"]: x["engine"] for x in ops.OPS["list_starter_kits"].call({})["kits"]}
     assert k[unreal.KIT] == "unreal" and k["action3d"] == "unity" and unreal.KIT not in projects.kits()
+
+
+def scan_run(monkeypatch, tmp_path, fetched=0, message="", built=True):
+    """Stand-ins for the download, Blender and Unreal."""
+    did, world = [], tmp_path / "world"
+    for x in ("Assets/scans.py", "Blender/scan_scene.py", "Unreal/import_scene.py"):
+        (world / "Adapters" / x).parent.mkdir(parents=True, exist_ok=True)
+        (world / "Adapters" / x).write_text("")
+    (world / "Templates" / "Scenes").mkdir(parents=True)
+    write_json(world / "Templates" / "Scenes" / "old_mill.json", {"format": "worldstudio.layout", "name": "old_mill", "theme": "mill", "markers": [{"kind": "enemy"}]})
+    monkeypatch.setenv("DEVSTUDIO_WORLD_ROOT", str(world))
+    monkeypatch.setenv("DEVSTUDIO_SCANS", str(tmp_path / "scans"))
+    monkeypatch.setattr(studios, "OUTPUT", tmp_path / "out")
+    monkeypatch.setattr(studios, "LOGS", tmp_path / "logs")
+    monkeypatch.setattr(studios, "blender", lambda: tmp_path / "blender.exe")
+    monkeypatch.setattr(unreal, "project_file", lambda p: p / "x.uproject")
+
+    def start(cmd, **k):
+        tool = next(Path(x).stem for x in cmd if x.endswith(".py"))
+        did.append(tool)
+        if tool == "scans":
+            (tmp_path / "scans").mkdir(exist_ok=True)
+            (tmp_path / "scans" / "CREDITS.md").write_text("credits")
+            return type("R", (), {"returncode": fetched, "stderr": message})
+        for x in ("scene.json", "result.json"):
+            write_json(Path(cmd[-2]) / x, {"seconds": 1})
+        return type("R", (), {"returncode": 0})
+
+    def run(project, script, timeout, env, var):
+        did.append(script.stem)
+        return {"success": built, "level": env["WORLDSTUDIO_LEVEL"], "meshes": 1, "imported": 1, "nanite_meshes": 1, "instances": 2, "lights": 0, "triangles_shown": 3, "seconds": 1, "log": "l"}
+    monkeypatch.setattr(studios.subprocess, "run", start)
+    monkeypatch.setattr(unreal, "run_python", run)
+    return did
+
+
+def test_a_scanned_scene(ue, tmp_path, monkeypatch):
+    did = scan_run(monkeypatch, tmp_path)
+    for _ in range(2):                                                       # again: the same level is filled again, not listed twice
+        r = studios.integrate_level(ue, "Old_Mill", quality="scan")
+    assert did == ["scans", "scan_scene", "import_scene"] * 2 and r["level"] == "/Game/Maps/World/Old_Mill" and r["enemies"] == 1
+    assert unreal.default_map(ue) == r["level"] and [x["quality"] for x in projects.meta(ue)["levels"] if x["level"] == r["level"]] == ["scan"]
+    assert Path(r["credits"]).read_text() == "credits" and any("임시 도형" in w for w in r["warnings"])
+
+
+@pytest.mark.parametrize(("run", "level", "code", "tools"), [
+    ({}, "nowhere", "LEVEL_NOT_FOUND", []),
+    ({"fetched": 1, "message": "MISFIT parts[0]: unknown part"}, "old_mill", "LEVEL_UNSUITABLE", ["scans"]),
+    ({"fetched": 1, "message": "no network"}, "old_mill", "SCANS_FAILED", ["scans"]),
+    ({"built": False}, "old_mill", "LEVEL_IMPORT_FAILED", ["scans", "scan_scene", "import_scene"]),
+])
+def test_a_scanned_scene_that_fails_leaves_the_start_map(ue, tmp_path, monkeypatch, run, level, code, tools):
+    did, before = scan_run(monkeypatch, tmp_path, **run), unreal.default_map(ue)
+    with pytest.raises(StudioError) as e:
+        studios.integrate_level(ue, level, quality="scan")
+    assert e.value.code == code and did == tools and unreal.default_map(ue) == before

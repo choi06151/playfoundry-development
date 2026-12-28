@@ -1917,7 +1917,8 @@
             "default": "graybox",
             "enum": [
               "graybox",
-              "high"
+              "high",
+              "scan"
             ],
             "title": "Level Quality",
             "type": "string"
@@ -2064,6 +2065,124 @@
       "engines": [
         "unity",
         "unreal"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "estimated_cost": {
+        "api_cost_usd": 3.0,
+        "execution_seconds": 1800,
+        "measurement": "estimated"
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.make_scene",
+      "name": "한 문장으로 배경 만들기",
+      "description": "From one sentence to an Unreal scene of CC0 scans: an artist writes layout and theme, the studio builds and photographs it, a separate critic scores the pictures, and the artist improves it until `target` (0-10) or `rounds`. The best version is built in full detail, and as a Windows game unless `build` is false. Makes the project when it does not exist. Needs Unreal, Blender and the signed-in Claude account; takes hours. Suits places that the parts of World Studio can make, today mostly stone and ruins.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "brief": {
+            "title": "Brief",
+            "type": "string"
+          },
+          "rounds": {
+            "default": 3,
+            "title": "Rounds",
+            "type": "integer"
+          },
+          "target": {
+            "default": 8.0,
+            "title": "Target",
+            "type": "number"
+          },
+          "build": {
+            "default": true,
+            "title": "Build",
+            "type": "boolean"
+          },
+          "max_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Calls"
+          },
+          "max_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Usd"
+          }
+        },
+        "required": [
+          "project",
+          "brief"
+        ],
+        "title": "make_scene",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [
+        "prototype",
+        "build"
+      ],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "external_or_destructive",
+      "approval_policy": "always",
+      "timeout_seconds": 7200,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "development"
+      ],
+      "engines": [
+        "unity"
       ],
       "execution": {
         "command": [
@@ -2615,7 +2734,7 @@
     {
       "id": "development.integrate_level",
       "name": "World Studio 맵 통합",
-      "description": "Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall.",
+      "description": "Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall. `quality` scan (Unreal, needs Blender, downloads CC0 scans once) builds a scene layout of World Studio, for example chapel_shrine, with wind, water, mist and weather.",
       "version": "0.1.0",
       "input_schema": {
         "additionalProperties": false,
@@ -2644,7 +2763,8 @@
             "default": "graybox",
             "enum": [
               "graybox",
-              "high"
+              "high",
+              "scan"
             ],
             "title": "Quality",
             "type": "string"

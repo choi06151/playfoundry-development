@@ -257,11 +257,22 @@ def implement_game_system(project: str, spec: str, system: str, max_calls: int |
 
 
 @op("시제품 제작", "agents", "development", long=True, produces=("prototype", "source_code", "build"))
-def build_prototype(spec: str, project: str, systems: list[str] | None = None, assets: list[str] | None = None, level: str | None = None, level_quality: Literal["graybox", "high"] = "graybox", ui: str | None = None, audio: str | None = None, platforms: list[str] | None = None, max_calls: int | None = None, max_usd: float | None = None, engine: Literal["auto", "unity", "unreal"] = "auto", job_id: str | None = None) -> Any:
+def build_prototype(spec: str, project: str, systems: list[str] | None = None, assets: list[str] | None = None, level: str | None = None, level_quality: Literal["graybox", "high", "scan"] = "graybox", ui: str | None = None, audio: str | None = None, platforms: list[str] | None = None, max_calls: int | None = None, max_usd: float | None = None, engine: Literal["auto", "unity", "unreal"] = "auto", job_id: str | None = None) -> Any:
     """From a game specification to a tested, built game. `engine` auto follows the design, then the rules of recommend_engine. `systems` limits what agents implement; an empty list uses only the kit, and Unreal supports only that."""
     from .pipeline import prototype as pt
     s = store()
     return pt.build_prototype(s, job_id or s.start_job("build_prototype", project, {}), spec, project, systems, assets, level, platforms, max_calls, max_usd, ui=ui, audio=audio, engine=engine, level_quality=level_quality)
+
+
+@op("한 문장으로 배경 만들기", "agents", "development", long=True, produces=("prototype", "build"))
+def make_scene(project: str, brief: str, rounds: int = 3, target: float = 8.0, build: bool = True, max_calls: int | None = None, max_usd: float | None = None, job_id: str | None = None) -> Any:
+    """From one sentence to an Unreal scene of CC0 scans: an artist writes layout and theme, the studio builds and photographs it, a separate critic scores the pictures, and the artist improves it until `target` (0-10) or `rounds`. The best version is built in full detail, and as a Windows game unless `build` is false. Makes the project when it does not exist. Needs Unreal, Blender and the signed-in Claude account; takes hours. Suits places that the parts of World Studio can make, today mostly stone and ruins."""
+    from .agents.runtime import Budget, Team
+    from .pipeline.scene import make_scene as run
+    s = store()
+    jid = job_id or s.start_job("make_scene", project, {})
+    budget = Budget.from_config(max_calls=max_calls, max_usd=max_usd, max_seconds=config().get("budget", {}).get("scene_max_seconds", 14400))
+    return run(s, jid, project, brief, Team(s, None, budget, jid), rounds, target, build)
 
 
 @op("기능 통합 확인", "engine", "development", long=True)
@@ -328,8 +339,8 @@ def integrate_asset(project: str, artifact: str) -> Any:
 
 
 @op("World Studio 맵 통합", "engine", "engine", produces=("unity_scene",))
-def integrate_level(project: str, level: str, scene: str | None = None, quality: Literal["graybox", "high"] = "graybox") -> Any:
-    """Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall."""
+def integrate_level(project: str, level: str, scene: str | None = None, quality: Literal["graybox", "high", "scan"] = "graybox") -> Any:
+    """Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall. `quality` scan (Unreal, needs Blender, downloads CC0 scans once) builds a scene layout of World Studio, for example chapel_shrine, with wind, water, mist and weather."""
     return studios.integrate_level(_p(project, True, engine=None), level, scene, quality=quality)
 
 

@@ -31,7 +31,7 @@ devstudio prototype build --spec <game_spec.json> --project my_ue --engine unrea
 | 작업 | Unity | Unreal |
 |---|---|---|
 | 키트로 생성, 컴파일, 자동 시험, Windows 빌드, 실행 | O | O |
-| World Studio 맵 | O | O (새 레벨이 시작 맵이 된다. 박스 형태 또는 고품질) |
+| World Studio 맵 | O | O (새 레벨이 시작 맵이 된다. 박스 형태, 고품질 성당, 스캔 배경) |
 | 기획 시스템의 에이전트 구현 | O | X |
 | UI·소리·Art Studio 통합, 성능 측정, 정적 리뷰 | O | X |
 | Web, Android | O | X |
@@ -49,5 +49,37 @@ Blender로 고밀도 모델을 만들고 길이 막히지 않는지 검사한 �
 - 지금은 `boss_arena` 맵의 성당 하나, 정해진 크기(x 2..37, z 2..90)에만 맞는다. 다른 맵은 `LEVEL_UNSUITABLE`로 거절한다.
 - 배경만 바뀐다. 플레이어와 적은 키트의 임시 도형이다.
 - 하드웨어 레이트레이싱을 쓰므로 그래픽카드 성능에 크게 좌우된다.
+
+## 스캔 배경 (Unreal)
+
+```powershell
+devstudio level integrate --project my_ue --level chapel_shrine --quality scan
+devstudio prototype build --spec <game_spec.json> --project my_ue --engine unreal --level chapel_shrine --level-quality scan --systems
+```
+
+`--level`에는 맵이 아니라 World Studio의 배치 이름(`Templates/Scenes`)이나 배치 파일 경로를 준다. 실제 돌과 식물을 스캔한 CC0 재질을 내려받아 Blender로 장면을 만들고, 바람·물·안개·구름 그림자가 움직이는 레벨로 가져온다. 같은 배치를 다시 넣으면 그 레벨을 새로 채운다.
+
+- 배치와 테마를 새로 쓰는 방법, 아직 부족한 점은 World Studio의 `Docs/Guides/SCENES.md`에 있다.
+- 스캔은 `Output/scans`에 한 번만 받는다(약 1GB). 다른 곳에 두려면 `DEVSTUDIO_SCANS`에 폴더를 적는다.
+- `Output/<프로젝트>/CREDITS.md`에 스캔 출처가 생긴다. 게임과 함께 둔다.
+- 함께 들어 있는 배치는 폐허 성당 `chapel_shrine` 하나다. 길이 막히지 않는지는 검사하지 않는다.
+
+### 한 문장으로 새 배경 만들기
+
+```powershell
+devstudio scene make --project my_abbey --brief "비 온 뒤의 무너진 수도원, 해 질 녘" --background
+devstudio job status <작업 번호>
+```
+
+1. `scene-artist`가 문장과 World Studio의 안내서, 스캔 목록을 보고 배치와 테마를 쓴다. 목록에 없는 스캔이나 잘못된 값은 제작 전에 거절한다.
+2. 초안을 Blender와 Unreal로 만들고 실행해서 여러 시점의 화면을 찍는다.
+3. 다른 모델을 쓰는 `art-critic`이 화면만 보고 7가지를 0~10점으로 매기고 고칠 점을 적는다. 총점은 평균이지만 가장 낮은 항목보다 2점 넘게 높을 수 없다.
+4. `scene-artist`가 고친다. `--target`(기본 8점)에 닿거나 `--rounds`(기본 3회)를 채우면 끝난다. 나빠진 회차는 버리고 가장 좋은 것을 이어서 고친다.
+5. 가장 좋은 것을 완성 품질로 다시 만들고 Windows 게임으로 빌드해 실행한다(`--no-build`면 빌드하지 않는다).
+
+- 프로젝트가 없으면 새로 만든다. 결과는 `Output/<프로젝트>/scene/<작업>/result.json`, 배치와 테마는 프로젝트의 `Specs/Scenes`, `Specs/Themes`에 남는다.
+- 로그인한 Claude 계정의 사용량을 쓴다. 한도는 `--max-calls`, `--max-usd`(정가 기준)로 정한다. 시간 한도는 `Config/studio.toml`의 `scene_max_seconds`(기본 4시간)이고 새 AI 호출을 막을 뿐 진행 중인 제작을 끊지는 않는다. 멈춘 작업은 `devstudio job resume <작업 번호>`로 잇는다.
+- 점수는 AI의 판단이다. 완성 화면은 사람이 직접 본다. 부품이 없어 만들지 못한 것은 결과의 `unmet`에 적힌다.
+- 부품은 돌과 폐허, 자연에 맞춰져 있다. 현대 도시, 실내 가구, 기계 같은 장소는 아직 부품이 없다. 캐릭터는 만들지 않는다.
 
 Unreal에는 5.8, Visual Studio C++ 도구, 빌드 때 10GB 여유가 필요하다.

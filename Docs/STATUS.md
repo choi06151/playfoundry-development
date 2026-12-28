@@ -40,6 +40,8 @@ Fully Verified: 실제 엔진/도구에서 시험했고 게임에서 사용까�
 | 엔진 추천(`engine recommend`) | Partially | 고정 규칙. 점수는 경험 규칙이며 실제 출시작으로 맞춰 보지 않았다. 시험용 기획만 사용 |
 | Unreal 게임 제작 | Partially | 기획(시험용) → 키트 생성 → World 맵(AAA_Cathedral) → Automation 7/7 → Windows Shipping 빌드(691MB, 104초) → 실행 화면 1회(약 184 FPS, 이 PC, 1280x720) 확인. 기획 시스템의 C++ 구현, UI·소리·Art 통합, Web·모바일 빌드 없음. 캐릭터는 임시 도형 |
 | Unreal 고품질 배경 | Partially | `--level-quality high`로 빈 프로젝트에서 생성 → Blender → 가져오기(인스턴스 16,338개, 화면 삼각형 약 2,870만) → Automation 7/7 → Shipping 빌드(802MB) → 실행까지 한 번에 확인. 1920x1080 고정 카메라 5곳 131~140 FPS(RTX 4070 SUPER). 성당 `boss_arena` 한 크기만 된다 |
+| Unreal 스캔 배경 | Partially | `--level-quality scan`으로 빈 프로젝트에서 생성 → Blender → 가져오기(인스턴스 17,247개, 화면 삼각형 약 9,240만) → Automation 7/7 → Shipping 빌드(1.69GB) → 실행(1280x720 약 116 FPS, RTX 4070 SUPER)까지 한 번에 확인. 이때 스캔과 돌 쌓기 결과는 미리 받아 둔 것을 썼다. 배치는 `chapel_shrine` 하나이고 다른 테마는 시험하지 않았다. 길 막힘 검사 없음 |
+| 한 문장으로 배경 만들기 | Partially | `scene make`. 반복, 채점, 되돌리기, 예산, 이어하기는 대본 답으로 시험했다. 화면 촬영은 실제 Unreal 레벨에서, 그림 전달은 실제 `claude` 프로그램과 가짜 서버로 확인했다. **진짜 AI가 새 배경을 끝까지 만든 기록은 아직 없다.** 결과의 품질은 모른다 |
 
 ## 시험 게임 (§44)
 A Incremental Laser: Fully (laser_lab 일부는 에이전트 구현) · B Physics Web: Fully (WebGL 17.7MB, 헤드리스 Chrome에서 탭·보상·새로고침 후 저장 확인, 60fps는 실기기 성능 아님) · C 2D Boss Rush: Fully (타임슬로우·피격 연출 포함, Animator 애니메이션 없음) · D 3D Action: Partially (애니메이션은 임시 도형) · E Roguelite: Fully · F Cross-Studio: Partially (Design 실제 기획, Core를 통한 빌드 없음) · G Unreal: Partially
