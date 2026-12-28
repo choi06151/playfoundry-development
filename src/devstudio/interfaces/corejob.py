@@ -149,8 +149,9 @@ def run_job(request: Path, output: Path) -> dict[str, Any]:
         out = json.loads(json.dumps(out if isinstance(out, dict) else {"result": out}, ensure_ascii=False, default=str))
         failed = out.get("ok") is False
         review = any(f.get("status") == "needs_review" for f in out.get("features", [])) or out.get("status") == "needs_review"
+        said = out.get("warnings")                          # texts; a build gives the number of compiler warnings instead
         arts = _artifacts(name, data.get("project"), out, output, {r: [i.get("artifact_id") for i in x] for r, x in refs.items()})
-        res: dict[str, Any] = {"status": "failed" if failed else "needs_review" if review else "succeeded", "output": out, "artifacts": arts, "warnings": [f"기획 변경 요청: {c.get('request') if isinstance(c, dict) else c}" for c in out.get("change_requests", [])] + [str(w) for w in out.get("warnings", [])]}
+        res: dict[str, Any] = {"status": "failed" if failed else "needs_review" if review else "succeeded", "output": out, "artifacts": arts, "warnings": [f"기획 변경 요청: {c.get('request') if isinstance(c, dict) else c}" for c in out.get("change_requests", [])] + [str(w) for w in (said if isinstance(said, list) else [])]}
         if failed:                                          # the tool ran and the answer is no: tests failed, the build does not start
             res["error"] = {"code": "CHECK_FAILED", "message": f"{o.title}: 확인을 통과하지 못했다", "category": "validation", "retryable": False, "source": STUDIO_ID, "details": {}}
     except StudioError as e:

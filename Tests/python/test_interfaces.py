@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import zipfile
+from dataclasses import replace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -133,6 +134,18 @@ def test_a_finished_build_becomes_an_artifact(tmp_path):
     rows = corejob._artifacts("build_game", "marbles", {"platform": "webgl", "output": str(game), "play": {"ok": True}}, tmp_path / "out", {})
     assert [(r["artifact_type"], r["qa_status"]) for r in rows] == [("build", "passed")]
     assert zipfile.ZipFile(tmp_path / "out" / rows[0]["file_path"]).namelist() == ["index.html"]
+
+
+@pytest.mark.parametrize(("said", "expected"), [(3, []), (["no sound"], ["no sound"])])
+def test_a_build_job_with_warnings_reaches_core(tmp_path, store, monkeypatch, said, expected):
+    """Unity's build counts its warnings, other work lists them. The count broke every build job at its last step."""
+    game = tmp_path / "windows"
+    game.mkdir()
+    (game / "game.exe").write_bytes(b"x")
+    done = {"platform": "windows", "output": str(game), "warnings": said, "play": {"ok": True}}
+    monkeypatch.setitem(ops.OPS, "build_game", replace(ops.OPS["build_game"], fn=lambda **_: done))
+    res = corejob.run_job(write_json(tmp_path / "r.json", {"capability_id": "development.build_game", "input": {"project": "x"}}), tmp_path / "out")
+    assert (res["status"], res["warnings"], [a["artifact_type"] for a in res["artifacts"]]) == ("succeeded", expected, ["build"])
 
 
 @pytest.mark.real_studio
