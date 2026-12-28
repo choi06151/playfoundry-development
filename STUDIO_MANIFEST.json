@@ -1917,7 +1917,8 @@
             "default": "graybox",
             "enum": [
               "graybox",
-              "high"
+              "high",
+              "scan"
             ],
             "title": "Level Quality",
             "type": "string"
@@ -2615,7 +2616,7 @@
     {
       "id": "development.integrate_level",
       "name": "World Studio 맵 통합",
-      "description": "Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall.",
+      "description": "Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall. `quality` scan (Unreal, needs Blender, downloads CC0 scans once) builds a scene layout of World Studio, for example chapel_shrine, with wind, water, mist and weather.",
       "version": "0.1.0",
       "input_schema": {
         "additionalProperties": false,
@@ -2644,7 +2645,8 @@
             "default": "graybox",
             "enum": [
               "graybox",
-              "high"
+              "high",
+              "scan"
             ],
             "title": "Quality",
             "type": "string"

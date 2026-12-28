@@ -257,7 +257,7 @@ def implement_game_system(project: str, spec: str, system: str, max_calls: int |
 
 
 @op("시제품 제작", "agents", "development", long=True, produces=("prototype", "source_code", "build"))
-def build_prototype(spec: str, project: str, systems: list[str] | None = None, assets: list[str] | None = None, level: str | None = None, level_quality: Literal["graybox", "high"] = "graybox", ui: str | None = None, audio: str | None = None, platforms: list[str] | None = None, max_calls: int | None = None, max_usd: float | None = None, engine: Literal["auto", "unity", "unreal"] = "auto", job_id: str | None = None) -> Any:
+def build_prototype(spec: str, project: str, systems: list[str] | None = None, assets: list[str] | None = None, level: str | None = None, level_quality: Literal["graybox", "high", "scan"] = "graybox", ui: str | None = None, audio: str | None = None, platforms: list[str] | None = None, max_calls: int | None = None, max_usd: float | None = None, engine: Literal["auto", "unity", "unreal"] = "auto", job_id: str | None = None) -> Any:
     """From a game specification to a tested, built game. `engine` auto follows the design, then the rules of recommend_engine. `systems` limits what agents implement; an empty list uses only the kit, and Unreal supports only that."""
     from .pipeline import prototype as pt
     s = store()
@@ -328,8 +328,8 @@ def integrate_asset(project: str, artifact: str) -> Any:
 
 
 @op("World Studio 맵 통합", "engine", "engine", produces=("unity_scene",))
-def integrate_level(project: str, level: str, scene: str | None = None, quality: Literal["graybox", "high"] = "graybox") -> Any:
-    """Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall."""
+def integrate_level(project: str, level: str, scene: str | None = None, quality: Literal["graybox", "high", "scan"] = "graybox") -> Any:
+    """Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall. `quality` scan (Unreal, needs Blender, downloads CC0 scans once) builds a scene layout of World Studio, for example chapel_shrine, with wind, water, mist and weather."""
     return studios.integrate_level(_p(project, True, engine=None), level, scene, quality=quality)
 
 

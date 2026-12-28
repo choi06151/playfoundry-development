@@ -31,7 +31,7 @@ devstudio prototype build --spec <game_spec.json> --project my_ue --engine unrea
 | 작업 | Unity | Unreal |
 |---|---|---|
 | 키트로 생성, 컴파일, 자동 시험, Windows 빌드, 실행 | O | O |
-| World Studio 맵 | O | O (새 레벨이 시작 맵이 된다. 박스 형태 또는 고품질) |
+| World Studio 맵 | O | O (새 레벨이 시작 맵이 된다. 박스 형태, 고품질 성당, 스캔 배경) |
 | 기획 시스템의 에이전트 구현 | O | X |
 | UI·소리·Art Studio 통합, 성능 측정, 정적 리뷰 | O | X |
 | Web, Android | O | X |
@@ -49,5 +49,19 @@ Blender로 고밀도 모델을 만들고 길이 막히지 않는지 검사한 �
 - 지금은 `boss_arena` 맵의 성당 하나, 정해진 크기(x 2..37, z 2..90)에만 맞는다. 다른 맵은 `LEVEL_UNSUITABLE`로 거절한다.
 - 배경만 바뀐다. 플레이어와 적은 키트의 임시 도형이다.
 - 하드웨어 레이트레이싱을 쓰므로 그래픽카드 성능에 크게 좌우된다.
+
+## 스캔 배경 (Unreal)
+
+```powershell
+devstudio level integrate --project my_ue --level chapel_shrine --quality scan
+devstudio prototype build --spec <game_spec.json> --project my_ue --engine unreal --level chapel_shrine --level-quality scan --systems
+```
+
+`--level`에는 맵이 아니라 World Studio의 배치 이름(`Templates/Scenes`)이나 배치 파일 경로를 준다. 실제 돌과 식물을 스캔한 CC0 재질을 내려받아 Blender로 장면을 만들고, 바람·물·안개·구름 그림자가 움직이는 레벨로 가져온다. 같은 배치를 다시 넣으면 그 레벨을 새로 채운다.
+
+- 배치와 테마를 새로 쓰는 방법, 아직 부족한 점은 World Studio의 `Docs/Guides/SCENES.md`에 있다.
+- 스캔은 `Output/scans`에 한 번만 받는다(약 1GB). 다른 곳에 두려면 `DEVSTUDIO_SCANS`에 폴더를 적는다.
+- `Output/<프로젝트>/CREDITS.md`에 스캔 출처가 생긴다. 게임과 함께 둔다.
+- 지금 있는 배치는 폐허 성당 `chapel_shrine` 하나다. 길이 막히지 않는지는 검사하지 않는다.
 
 Unreal에는 5.8, Visual Studio C++ 도구, 빌드 때 10GB 여유가 필요하다.
