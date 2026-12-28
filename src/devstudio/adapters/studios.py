@@ -102,13 +102,13 @@ def world_maps() -> list[dict[str, Any]]:
     return out
 
 
-def integrate_level(p: Path, level: str, scene: str | None = None, bind: dict[str, str] | None = None, disable: list[str] | None = None, quality: str = "graybox") -> dict[str, Any]:
-    """`level` is the name of a World Studio output or a map file. The kit says which scene, start object and placeholder level belong to it."""
+def integrate_level(p: Path, level: str, scene: str | None = None, bind: dict[str, str] | None = None, disable: list[str] | None = None, quality: str = "graybox", detail: int = 1) -> dict[str, Any]:
+    """`detail` 1 is the full scan scene, 2 a faster draft. `level` is the name of a World Studio output or a map file. The kit says which scene, start object and placeholder level belong to it."""
     projects.writable(p)
     if quality == "scan":
         if scene or bind or disable:
             raise StudioError("ENGINE_UNSUPPORTED", "스캔 배경은 새 레벨을 만든다. scene, bind, disable은 Unity에서만 쓴다", "unavailable")
-        return _scan_level(p, level, projects.meta(p))
+        return _scan_level(p, level, projects.meta(p), detail)
     f = Path(level) if any(c in level for c in "/\\") else next((Path(m["path"]) for m in world_maps() if m["name"].lower() == level.lower()), None)
     if f is None or not f.exists():
         raise StudioError("LEVEL_NOT_FOUND", f"맵 '{level}'이 없다", "not_found", known=[m["name"] for m in world_maps()])
@@ -189,7 +189,7 @@ def scans_folder() -> Path:
     return Path(os.environ.get("DEVSTUDIO_SCANS") or OUTPUT / "scans").resolve()
 
 
-def _scan_level(p: Path, level: str, d: dict[str, Any]) -> dict[str, Any]:
+def _scan_level(p: Path, level: str, d: dict[str, Any], detail: int = 1) -> dict[str, Any]:
     """Layout -> scans (downloaded once) -> Blender -> a new or refilled Unreal level that becomes the start map."""
     if projects.engine_of(p) != "unreal":
         raise StudioError("ENGINE_UNSUPPORTED", "스캔 배경은 Unreal 프로젝트에만 넣을 수 있다", "unavailable")
@@ -214,7 +214,7 @@ def _scan_level(p: Path, level: str, d: dict[str, Any]) -> dict[str, Any]:
     if f.resolve() != copy.resolve():
         shutil.copyfile(f, copy)
     out = OUTPUT / p.name / "level" / head["name"]
-    made, blend_log = _blender(build, [str(f.resolve()), str(scans), str(out), "1"], out, 1800)
+    made, blend_log = _blender(build, [str(f.resolve()), str(scans), str(out), str(detail)], out, 1800)
     folder = projects.kits("unreal").get(d.get("kit"), {}).get("accepts", {}).get("world_map", {}).get("folder", "/Game/Maps/World")
     r = unreal.run_python(unreal.project_file(p), dress, 3000, {"WORLDSTUDIO_SCENE": str(out / "scene.json"), "WORLDSTUDIO_LEVEL": f"{folder}/{name}"}, "WORLDSTUDIO_RESULT")
     if not r.get("success"):

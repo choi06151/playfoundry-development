@@ -19,7 +19,7 @@ COMMANDS: dict[str, dict[str, str]] = {
     "plan": {"generate": "create_implementation_plan"},
     "feature": {"implement": "implement_feature", "system": "implement_game_system", "integrate": "integrate_feature"},
     "prototype": {"build": "build_prototype"},
-    "scene": {"assemble": "assemble_scene", "structure": "get_scene_structure"},
+    "scene": {"make": "make_scene", "assemble": "assemble_scene", "structure": "get_scene_structure"},
     "asset": {"integrate": "integrate_asset", "import": "import_asset"},
     "level": {"integrate": "integrate_level"},
     "ui": {"integrate": "integrate_ui"},

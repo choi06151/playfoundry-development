@@ -20,11 +20,13 @@ timeout_seconds = 900
 
 [agents.models]                  # the reviewer uses another model than the author
 code-review = "opus"
+art-critic = "opus"
 
 [budget]                         # one run; reaching a limit stops the run and keeps its state
 max_calls = 20
 max_usd = 6.0
 max_seconds = 3600
+scene_max_seconds = 14400        # "scene make" builds and photographs between the calls
 max_repairs = 3                  # compile or test repair rounds per feature
 
 [studios]                        # other studios; missing ones are reported, never faked

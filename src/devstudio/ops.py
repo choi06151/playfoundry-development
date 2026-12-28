@@ -264,6 +264,17 @@ def build_prototype(spec: str, project: str, systems: list[str] | None = None, a
     return pt.build_prototype(s, job_id or s.start_job("build_prototype", project, {}), spec, project, systems, assets, level, platforms, max_calls, max_usd, ui=ui, audio=audio, engine=engine, level_quality=level_quality)
 
 
+@op("한 문장으로 배경 만들기", "agents", "development", long=True, produces=("prototype", "build"))
+def make_scene(project: str, brief: str, rounds: int = 3, target: float = 8.0, build: bool = True, max_calls: int | None = None, max_usd: float | None = None, job_id: str | None = None) -> Any:
+    """From one sentence to an Unreal scene of CC0 scans: an artist writes layout and theme, the studio builds and photographs it, a separate critic scores the pictures, and the artist improves it until `target` (0-10) or `rounds`. The best version is built in full detail, and as a Windows game unless `build` is false. Makes the project when it does not exist. Needs Unreal, Blender and the signed-in Claude account; takes hours. Suits places that the parts of World Studio can make, today mostly stone and ruins."""
+    from .agents.runtime import Budget, Team
+    from .pipeline.scene import make_scene as run
+    s = store()
+    jid = job_id or s.start_job("make_scene", project, {})
+    budget = Budget.from_config(max_calls=max_calls, max_usd=max_usd, max_seconds=config().get("budget", {}).get("scene_max_seconds", 14400))
+    return run(s, jid, project, brief, Team(s, None, budget, jid), rounds, target, build)
+
+
 @op("기능 통합 확인", "engine", "development", long=True)
 def integrate_feature(project: str) -> Any:
     """After changes: rebuild the scenes from their specs, run all play tests and the static review. Says whether the project is whole."""

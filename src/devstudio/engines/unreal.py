@@ -272,6 +272,44 @@ def play(folder: Path, seconds: float = 8, screenshot: Path | None = None) -> di
     return out
 
 
+def editor() -> Path:
+    """The editor program, when this computer can also compile a project."""
+    if not (r := ready())["ok"]:
+        raise StudioError("ENGINE_MISSING", r["reason"], "unavailable")
+    return _need() / "Engine" / "Binaries" / "Win64" / "UnrealEditor.exe"
+
+
+def pictures(p: Path, level: str, views: dict[str, dict[str, Any]], folder: Path, wait: float = 9, timeout: float = 600) -> dict[str, Any]:
+    """Run the level uncooked in a window and photograph it: from the player, from every view, and from the first view twice, some seconds apart.
+    `views` are in metres on the axes of Unreal, as in scene.json."""
+    exe, first = editor(), next(iter(views))
+    order = [first, *list(views)[1:], first, first]            # the first one is thrown away: shaders still compile
+    names = ["warmup", *list(views)[1:], first, f"{first}_later"]
+    cams = ";".join(",".join([f"v{i}", *(f"{c * 100:.0f}" for c in (*views[v]["at"], *views[v]["to"])), str(views[v]["fov"])]) for i, v in enumerate(order))
+    folder.mkdir(parents=True, exist_ok=True)
+    for x in folder.glob("shot*"):
+        x.unlink()                                             # a picture of an earlier run must not pass for this one
+    shot, log = folder / "shot.png", _log(p, "pictures")
+    log.parent.mkdir(parents=True, exist_ok=True)
+    cmd = f'"{exe}" "{project_file(p)}" {level} -game -windowed -ResX=1280 -ResY=720 -nosplash -unattended -nosound -AIGSShot="{shot.as_posix()}" -AIGSShotAt={wait:g} -AIGSViews="{cams}" -abslog="{log.as_posix()}"'
+    q, t0 = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL), time.monotonic()
+    try:
+        while not shot.exists() and q.poll() is None and time.monotonic() - t0 < timeout:
+            time.sleep(0.4)
+        time.sleep(1.5)                                        # the last file is still being written
+    finally:
+        if q.poll() is None:
+            subprocess.run(["taskkill", "/PID", str(q.pid), "/T", "/F"], capture_output=True)
+            q.wait(15)
+    lines = [x for x in read_log(log).splitlines() if "Error:" in x or "Failed to compile" in x]
+    errors = list(dict.fromkeys(re.sub(r"^(\[[^\]]*\])+", "", x)[:300] for x in lines))[:10]
+    taken = {"player": shot, **{n: folder / f"shot_v{i}.png" for i, n in enumerate(names) if i}}
+    if missing := [n for n, f in taken.items() if not f.exists()]:
+        raise StudioError("PICTURES_FAILED", f"게임 화면을 찍지 못했다: {', '.join(missing)}", "tool_failure", log=str(log), errors=errors)
+    report = shot.with_suffix(".json")
+    return {"pictures": {n: str(f) for n, f in taken.items()}, "fps": read_json(report).get("fps") if report.exists() else None, "errors": errors, "log": str(log)}
+
+
 def clean(p: Path) -> dict[str, Any]:
     """Delete only what Unreal makes again from the sources. Saved stays: it holds settings and backups."""
     if b"UnrealEditor" in subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True).stdout:

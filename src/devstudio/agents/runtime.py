@@ -2,6 +2,8 @@
 the disk. It answers with JSON that this studio checks; only the studio writes files, and only where the task allows it."""
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 import os
 import re
@@ -12,7 +14,8 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from typing import Any, Callable, TypeVar
+from pathlib import Path
+from typing import Any, Callable, Sequence, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
@@ -61,23 +64,27 @@ class ClaudeCli:
     def available(self) -> bool:
         return bool(self.exe)
 
-    def ask(self, system: str, prompt: str, schema: dict, timeout: float, max_usd: float) -> Reply:
+    def ask(self, system: str, prompt: str, schema: dict, timeout: float, max_usd: float, images: Sequence[Path] = ()) -> Reply:
         if not self.exe:
             raise StudioError("AGENT_UNAVAILABLE", "claude CLI를 찾지 못했다", "unavailable")
-        args = [self.exe, "-p", "--model", self.model, "--output-format", "json", "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence",
+        args = [self.exe, "-p", "--model", self.model, "--output-format", *(("stream-json", "--verbose", "--input-format", "stream-json") if images else ("json",)), "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence",
                 "--max-budget-usd", f"{max_usd:.2f}", "--system-prompt", system]
         text = json.dumps(schema, ensure_ascii=False, separators=(",", ":"))
         if len(text) + sum(map(len, args)) < 30_000:                          # Windows limits a command line to 32767 characters
             args += ["--json-schema", text]
         else:
             prompt += f"\n\nReply with one JSON object that matches this JSON Schema, without a code block or any other text.\n{text}"
+        if images:                                           # pictures only fit into a message of the stream format; the agent still has no tools
+            blocks = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg" if f.suffix.lower() in (".jpg", ".jpeg") else "image/png", "data": base64.b64encode(f.read_bytes()).decode()}} for f in images]
+            prompt = json.dumps({"type": "user", "message": {"role": "user", "content": [*blocks, {"type": "text", "text": prompt}]}}, ensure_ascii=False) + "\n"
         try:
             p = subprocess.run(args, input=prompt.encode(), capture_output=True, timeout=timeout, cwd=tempfile.gettempdir(), creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
         except subprocess.TimeoutExpired:
             raise StudioError("AGENT_TIMEOUT", f"{timeout:.0f}초 안에 답이 없다", "tool_failure") from None
         try:
-            r = json.loads(p.stdout.decode("utf-8", "replace"))
-        except ValueError:
+            out = p.stdout.decode("utf-8", "replace")
+            r = next(x for x in map(json.loads, reversed(out.splitlines())) if x.get("type") == "result") if images else json.loads(out)
+        except (ValueError, StopIteration):
             raise StudioError("AGENT_FAILED", redact((p.stderr or p.stdout).decode("utf-8", "replace")[-500:]) or f"exit {p.returncode}", "tool_failure") from None
         u = r.get("usage", {})
         reply = Reply(r.get("structured_output"), self.model, r.get("total_cost_usd"), sum(u.get(k) or 0 for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")), u.get("output_tokens"))
@@ -100,7 +107,7 @@ class Scripted:
     def available(self) -> bool:
         return True
 
-    def ask(self, system: str, prompt: str, schema: dict, timeout: float, max_usd: float) -> Reply:
+    def ask(self, system: str, prompt: str, schema: dict, timeout: float, max_usd: float, images: Sequence[Path] = ()) -> Reply:
         return Reply(self.fn(system, prompt, schema), self.model, 0.0, 0, 0)
 
 
@@ -154,7 +161,7 @@ class Team:
         self.role_models = c.get("models", {}) if isinstance(self.provider, ClaudeCli) else {}
         self.parallel, self.timeout, self.roles = c.get("max_parallel", 2), c.get("timeout_seconds", 900), load_roles()
 
-    def call(self, role: str, task: str, model: type[T], key: str = "", check: Callable[[T], list[str]] | None = None, attempts: int = 2) -> T:
+    def call(self, role: str, task: str, model: type[T], key: str = "", check: Callable[[T], list[str]] | None = None, attempts: int = 2, images: Sequence[Path] = ()) -> T:
         if role not in self.roles:
             raise StudioError("UNKNOWN_ROLE", f"'{role}' 역할 파일이 없다", "not_found", known=list(self.roles))
         r = self.roles[role]
@@ -163,14 +170,15 @@ class Team:
             from ..knowledge import brief
             task = f"{task}\n\n<studio_knowledge>\n{brief(r.knowledge)}\n</studio_knowledge>"
         schema = model.model_json_schema()
-        dg, name = digest([r.prompt, task, schema, provider.name, provider.model]), f"agent:{role}:{key}"
+        seen = {"images": images} if images else {}
+        dg, name = digest([r.prompt, task, schema, provider.name, provider.model, *(hashlib.sha256(f.read_bytes()).hexdigest() for f in images)]), f"agent:{role}:{key}"
         if self.job_id and (hit := self.store.step(self.job_id, name, dg)) is not None:
             return model.model_validate(hit)
         prompt, problem = task, ""
         for n in range(attempts):
             left, t0, reply, error = self.budget.reserve(), time.monotonic(), None, None
             try:
-                reply = provider.ask(r.prompt, prompt, schema, min(self.timeout, left), max(0.05, self.budget.max_usd - self.budget.usd))
+                reply = provider.ask(r.prompt, prompt, schema, min(self.timeout, left), max(0.05, self.budget.max_usd - self.budget.usd), **seen)
                 out = model.model_validate(reply.data)
                 if problems := (check(out) if check else []):
                     raise ValueError("; ".join(problems[:12]))
