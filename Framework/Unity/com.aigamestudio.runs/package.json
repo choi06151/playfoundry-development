@@ -1,0 +1,9 @@
+{
+  "name": "com.aigamestudio.runs",
+  "version": "0.1.0",
+  "displayName": "AIGS Runs",
+  "description": "Roguelite runs: seeded rooms, perk drafts with stacking and exclusions, resume without save scumming, generated quests.",
+  "unity": "6000.0",
+  "dependencies": {"com.aigamestudio.foundation": "0.1.0", "com.aigamestudio.goals": "0.1.0"},
+  "license": "UNLICENSED"
+}

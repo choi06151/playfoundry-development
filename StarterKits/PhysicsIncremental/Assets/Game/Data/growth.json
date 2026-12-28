@@ -1,0 +1,10 @@
+{
+  "name": "marbles",
+  "stats": {"income_per_click": 1, "attack_speed": 0, "crit_chance": 0.02, "crit_mult": 10},
+  "upgrades": [
+    {"id": "value", "name": "Peg Value", "cost_base": 25, "cost_growth": 1.18, "effects": [{"stat": "income_per_click", "op": "add", "value": 1}]},
+    {"id": "auto", "name": "Dropper", "cost_base": 60, "cost_growth": 1.45, "max_level": 30, "effects": [{"stat": "attack_speed", "op": "add", "value": 0.4}]},
+    {"id": "gold", "name": "Golden Marbles", "cost_base": 300, "cost_growth": 1.8, "max_level": 20, "effects": [{"stat": "crit_chance", "op": "add", "value": 0.02}]},
+    {"id": "bins", "name": "Deep Bins", "cost_base": 800, "cost_growth": 3, "effects": [{"stat": "income_mult", "op": "mult", "value": 1.5}]}
+  ]
+}

@@ -1,0 +1,1 @@
+{ "name": "AIGS.Signals.UIStudio", "rootNamespace": "AIGameStudio.Signals", "references": ["AIGS.Signals", "UIStudio.Runtime", "Unity.TextMeshPro"], "autoReferenced": true, "defineConstraints": ["AIGS_UISTUDIO"], "versionDefines": [{ "name": "com.uistudio.core", "expression": "", "define": "AIGS_UISTUDIO" }] }

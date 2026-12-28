@@ -1,0 +1,13 @@
+{
+  "name": "AIGS.Tools.Editor", "rootNamespace": "AIGameStudio.Tools",
+  "references": ["AIGS.Tools.Runtime", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Universal.2D.Runtime", "Unity.AI.Navigation", "UnityEngine.UI", "Unity.InputSystem",
+    "AIGS.Signals", "AIGS.Signals.UIStudio", "AIGS.Signals.AudioStudio", "UIStudio.Runtime", "UIStudio.Editor", "AIGS.Audio", "AIGS.Audio.Core", "AIGS.Audio.Editor"],
+  "includePlatforms": ["Editor"], "autoReferenced": true,
+  "versionDefines": [
+    { "name": "com.unity.render-pipelines.universal", "expression": "", "define": "AIGS_URP" },
+    { "name": "com.unity.ai.navigation", "expression": "", "define": "AIGS_NAVIGATION" },
+    { "name": "com.aigamestudio.signals", "expression": "", "define": "AIGS_SIGNALS" },
+    { "name": "com.uistudio.core", "expression": "", "define": "AIGS_UISTUDIO" },
+    { "name": "com.aigamestudio.audio", "expression": "", "define": "AIGS_AUDIOSTUDIO" }
+  ]
+}

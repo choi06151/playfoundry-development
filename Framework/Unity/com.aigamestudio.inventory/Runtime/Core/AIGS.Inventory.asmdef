@@ -1,0 +1,1 @@
+{ "name": "AIGS.Inventory", "rootNamespace": "AIGameStudio.Inventory", "references": ["AIGS.Foundation"], "autoReferenced": true, "noEngineReferences": true }

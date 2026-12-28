@@ -1,0 +1,9 @@
+{
+  "name": "com.aigamestudio.signals",
+  "version": "0.1.0",
+  "displayName": "AIGS Signals",
+  "description": "One place where a game says what is true (state), what happened (cues) and what it can do (commands). Screens of UI Studio and sounds of Audio Studio attach to it without changing the game.",
+  "unity": "6000.0",
+  "dependencies": {},
+  "license": "UNLICENSED"
+}

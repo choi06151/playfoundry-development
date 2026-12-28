@@ -1,0 +1,1 @@
+{ "name": "AIGS.Feedback.Unity", "rootNamespace": "AIGameStudio.Feedback", "references": ["AIGS.Feedback", "AIGS.Foundation", "AIGS.Foundation.Unity", "UnityEngine.UI"], "autoReferenced": true }

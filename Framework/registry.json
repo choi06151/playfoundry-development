@@ -1,0 +1,362 @@
+{
+ "modules": {
+  "foundation": {
+   "category": "core",
+   "capabilities": [
+    "state machine",
+    "event channel",
+    "timer",
+    "cooldown",
+    "object pool",
+    "seeded random",
+    "weighted table",
+    "stat modifiers",
+    "service host",
+    "scene flow"
+   ],
+   "keywords": [
+    "fsm",
+    "rng",
+    "pool",
+    "bootstrap",
+    "상태",
+    "난수",
+    "풀",
+    "능력치"
+   ],
+   "use_when": "거의 모든 게임",
+   "avoid_when": "화면 하나짜리 실험",
+   "samples": [
+    "incremental",
+    "action2d",
+    "action3d"
+   ]
+  },
+  "progression": {
+   "category": "economy",
+   "capabilities": [
+    "big numbers",
+    "currency",
+    "upgrades",
+    "stages",
+    "offline reward",
+    "prestige",
+    "level track"
+   ],
+   "keywords": [
+    "idle",
+    "incremental",
+    "growth",
+    "economy",
+    "성장",
+    "재화",
+    "강화",
+    "환생",
+    "방치"
+   ],
+   "use_when": "성장 수치를 Design Studio와 맞춰야 할 때",
+   "avoid_when": "수치 성장이 없는 게임",
+   "configuration_schema": "simulations.growth (Design Studio game_design 1.x)",
+   "samples": [
+    "incremental"
+   ]
+  },
+  "combat": {
+   "category": "combat",
+   "capabilities": [
+    "health",
+    "damage",
+    "crit",
+    "status effects",
+    "skills",
+    "combo",
+    "boss patterns",
+    "hit stop",
+    "slow motion",
+    "projectile"
+   ],
+   "keywords": [
+    "attack",
+    "boss",
+    "skill",
+    "전투",
+    "보스",
+    "스킬",
+    "체력",
+    "피해"
+   ],
+   "use_when": "피해를 주고받는 게임",
+   "avoid_when": "전투가 없는 게임",
+   "samples": [
+    "action2d",
+    "action3d",
+    "incremental"
+   ]
+  },
+  "gameplay": {
+   "category": "character",
+   "capabilities": [
+    "platformer movement",
+    "third person movement",
+    "input buffer",
+    "dash",
+    "camera",
+    "interaction"
+   ],
+   "keywords": [
+    "jump",
+    "move",
+    "controller",
+    "이동",
+    "점프",
+    "대시",
+    "카메라",
+    "상호작용"
+   ],
+   "use_when": "직접 움직이는 캐릭터",
+   "avoid_when": "포인터만 쓰는 게임",
+   "samples": [
+    "action2d",
+    "action3d"
+   ]
+  },
+  "inventory": {
+   "category": "items",
+   "capabilities": [
+    "items",
+    "bag",
+    "equipment",
+    "nested sockets",
+    "synergy",
+    "loot table",
+    "pity",
+    "crafting"
+   ],
+   "keywords": [
+    "modular parts",
+    "gear",
+    "장비",
+    "인벤토리",
+    "파츠",
+    "제작",
+    "전리품"
+   ],
+   "use_when": "아이템 조합이 있는 게임",
+   "avoid_when": "아이템이 없는 게임",
+   "samples": [
+    "incremental"
+   ]
+  },
+  "persistence": {
+   "category": "data",
+   "capabilities": [
+    "atomic save",
+    "checksum",
+    "backup",
+    "migration",
+    "slots",
+    "autosave",
+    "webgl sync"
+   ],
+   "keywords": [
+    "save",
+    "load",
+    "저장",
+    "불러오기"
+   ],
+   "use_when": "진행을 남기는 게임",
+   "avoid_when": "한 판으로 끝나는 게임",
+   "samples": [
+    "incremental"
+   ]
+  },
+  "ai": {
+   "category": "ai",
+   "capabilities": [
+    "utility ai",
+    "think scheduler",
+    "waves",
+    "difficulty",
+    "attack turns",
+    "vision",
+    "navmesh chase"
+   ],
+   "keywords": [
+    "enemy",
+    "spawn",
+    "적",
+    "웨이브",
+    "인지",
+    "난이도"
+   ],
+   "use_when": "적이 스스로 움직일 때",
+   "avoid_when": "적이 없는 게임",
+   "optional_dependencies": [
+    "com.unity.ai.navigation"
+   ],
+   "samples": [
+    "action2d",
+    "action3d"
+   ]
+  },
+  "tools": {
+   "category": "editor",
+   "capabilities": [
+    "project setup",
+    "scene assembly",
+    "level integration",
+    "asset import",
+    "screenshots",
+    "builds"
+   ],
+   "keywords": [
+    "editor",
+    "automation",
+    "scene",
+    "build",
+    "씬",
+    "자동화",
+    "빌드"
+   ],
+   "use_when": "이 Studio가 만드는 모든 프로젝트",
+   "avoid_when": "",
+   "samples": [
+    "incremental",
+    "action2d",
+    "action3d"
+   ]
+  },
+  "goals": {
+   "category": "progression",
+   "capabilities": [
+    "achievements",
+    "quests",
+    "milestones"
+   ],
+   "keywords": [
+    "업적",
+    "퀘스트",
+    "목표",
+    "achievement",
+    "quest",
+    "milestone"
+   ],
+   "use_when": "The game has achievements, quests or a goal list",
+   "avoid_when": "Branching story quests with dialogue conditions",
+   "samples": [
+    "Projects/laser_lab (첫 사용처, 일반화 전 코드)"
+   ]
+  },
+  "net": {
+   "category": "network",
+   "capabilities": [
+    "multiplayer",
+    "lobby session",
+    "connection approval",
+    "reconnection",
+    "client prediction",
+    "interpolation",
+    "lag compensation",
+    "match state"
+   ],
+   "keywords": [
+    "network",
+    "multiplayer",
+    "netcode",
+    "online",
+    "co-op",
+    "pvp",
+    "멀티",
+    "네트워크",
+    "협동",
+    "대전"
+   ],
+   "use_when": "두 명 이상이 온라인으로 함께 하는 게임",
+   "avoid_when": "싱글플레이 게임 (의존성을 넣지 않는다)",
+   "samples": []
+  },
+  "runs": {
+   "category": "procedural",
+   "capabilities": [
+    "roguelite run",
+    "room selection",
+    "random upgrades",
+    "perk draft",
+    "quest generation",
+    "run resume"
+   ],
+   "keywords": [
+    "roguelite",
+    "roguelike",
+    "run",
+    "draft",
+    "procedural",
+    "로그라이트",
+    "랜덤",
+    "절차",
+    "증강"
+   ],
+   "use_when": "한 판마다 선택과 조합이 달라지는 게임",
+   "avoid_when": "고정된 순서의 게임",
+   "samples": []
+  },
+  "feedback": {
+   "category": "rendering",
+   "capabilities": [
+    "screen flash",
+    "material property",
+    "vfx pool",
+    "trajectory preview",
+    "damage feedback"
+   ],
+   "keywords": [
+    "vfx",
+    "effect",
+    "flash",
+    "particle",
+    "shader",
+    "juice",
+    "연출",
+    "이펙트",
+    "피드백",
+    "궤적"
+   ],
+   "use_when": "게임플레이 사건을 화면 효과로 보여 줄 때",
+   "avoid_when": "화면이 없는 서버",
+   "samples": []
+  },
+  "signals": {
+   "category": "presentation",
+   "capabilities": [
+    "game state for screens",
+    "named events for sound",
+    "commands from buttons",
+    "UI Studio screens",
+    "Audio Studio sounds",
+    "signal manifest"
+   ],
+   "keywords": [
+    "ui",
+    "hud",
+    "screen",
+    "sound",
+    "audio",
+    "sfx",
+    "music",
+    "화면",
+    "소리",
+    "신호",
+    "효과음"
+   ],
+   "use_when": "다른 Studio의 화면이나 소리를 게임에 붙일 때",
+   "avoid_when": "화면과 소리를 게임 코드가 직접 다루는 실험",
+   "samples": [
+    "incremental",
+    "action2d",
+    "action3d",
+    "roguelite",
+    "physics_incremental"
+   ]
+  }
+ }
+}

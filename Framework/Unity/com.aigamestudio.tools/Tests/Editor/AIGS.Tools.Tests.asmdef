@@ -1,0 +1,1 @@
+{ "name": "AIGS.Tools.Tests", "rootNamespace": "AIGameStudio.Tools.Tests", "references": ["AIGS.Tools.Editor", "AIGS.Tools.Runtime"], "includePlatforms": ["Editor"], "overrideReferences": true, "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"], "autoReferenced": false, "defineConstraints": ["UNITY_INCLUDE_TESTS"] }

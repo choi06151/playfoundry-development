@@ -1,0 +1,1453 @@
+{
+ "scene_name": "Marbles",
+ "path": "Assets/Game/Scenes/Marbles.unity",
+ "prefabs": [
+  {
+   "path": "Assets/Game/Prefabs/Marble.prefab",
+   "sprite": "circle",
+   "color": "#99D9FF",
+   "order": 3,
+   "scale": [
+    0.36,
+    0.36,
+    1
+   ],
+   "components": {
+    "Rigidbody2D": {
+     "gravityScale": 1,
+     "collisionDetectionMode": "Continuous"
+    },
+    "CircleCollider2D": {
+     "radius": 0.5
+    },
+    "Marble": {}
+   }
+  }
+ ],
+ "objects": [
+  {
+   "id": "camera",
+   "name": "Main Camera",
+   "tag": "MainCamera",
+   "position": [
+    0,
+    0,
+    -10
+   ],
+   "components": {
+    "Camera": {
+     "orthographic": true,
+     "orthographicSize": 5,
+     "backgroundColor": "#10131A",
+     "clearFlags": "SolidColor"
+    },
+    "AudioListener": {}
+   }
+  },
+  {
+   "id": "board",
+   "children": [
+    {
+     "id": "left",
+     "position": [
+      -8.3,
+      0,
+      0
+     ],
+     "scale": [
+      0.3,
+      10,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "right",
+     "position": [
+      2.95,
+      0,
+      0
+     ],
+     "scale": [
+      0.3,
+      10,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "divider_1",
+     "position": [
+      -5.85,
+      -4.35,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.9,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "divider_2",
+     "position": [
+      -4.1,
+      -4.35,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.9,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "divider_3",
+     "position": [
+      -2.35,
+      -4.35,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.9,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "divider_4",
+     "position": [
+      -0.6,
+      -4.35,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.9,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "divider_5",
+     "position": [
+      1.15,
+      -4.35,
+      0
+     ],
+     "scale": [
+      0.1,
+      0.9,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "components": {
+      "BoxCollider2D": {}
+     }
+    }
+   ]
+  },
+  {
+   "id": "pegs",
+   "children": [
+    {
+     "id": "peg_0_0",
+     "position": [
+      -7.6,
+      2.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_0_1",
+     "position": [
+      -6.3,
+      2.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_0_2",
+     "position": [
+      -5.0,
+      2.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_0_3",
+     "position": [
+      -3.7,
+      2.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_0_4",
+     "position": [
+      -2.4,
+      2.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_0_5",
+     "position": [
+      -1.1,
+      2.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_0_6",
+     "position": [
+      0.2,
+      2.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_0_7",
+     "position": [
+      1.5,
+      2.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_0_8",
+     "position": [
+      2.8,
+      2.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_1_0",
+     "position": [
+      -6.95,
+      1.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_1_1",
+     "position": [
+      -5.65,
+      1.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_1_2",
+     "position": [
+      -4.35,
+      1.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_1_3",
+     "position": [
+      -3.05,
+      1.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_1_4",
+     "position": [
+      -1.75,
+      1.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_1_5",
+     "position": [
+      -0.45,
+      1.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_1_6",
+     "position": [
+      0.85,
+      1.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_1_7",
+     "position": [
+      2.15,
+      1.6,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_2_0",
+     "position": [
+      -7.6,
+      0.6000000000000001,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_2_1",
+     "position": [
+      -6.3,
+      0.6000000000000001,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_2_2",
+     "position": [
+      -5.0,
+      0.6000000000000001,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_2_3",
+     "position": [
+      -3.7,
+      0.6000000000000001,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_2_4",
+     "position": [
+      -2.4,
+      0.6000000000000001,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_2_5",
+     "position": [
+      -1.1,
+      0.6000000000000001,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_2_6",
+     "position": [
+      0.2,
+      0.6000000000000001,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_2_7",
+     "position": [
+      1.5,
+      0.6000000000000001,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_2_8",
+     "position": [
+      2.8,
+      0.6000000000000001,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_3_0",
+     "position": [
+      -6.95,
+      -0.3999999999999999,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_3_1",
+     "position": [
+      -5.65,
+      -0.3999999999999999,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_3_2",
+     "position": [
+      -4.35,
+      -0.3999999999999999,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_3_3",
+     "position": [
+      -3.05,
+      -0.3999999999999999,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_3_4",
+     "position": [
+      -1.75,
+      -0.3999999999999999,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_3_5",
+     "position": [
+      -0.45,
+      -0.3999999999999999,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_3_6",
+     "position": [
+      0.85,
+      -0.3999999999999999,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_3_7",
+     "position": [
+      2.15,
+      -0.3999999999999999,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_4_0",
+     "position": [
+      -7.6,
+      -1.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_4_1",
+     "position": [
+      -6.3,
+      -1.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_4_2",
+     "position": [
+      -5.0,
+      -1.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_4_3",
+     "position": [
+      -3.7,
+      -1.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_4_4",
+     "position": [
+      -2.4,
+      -1.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_4_5",
+     "position": [
+      -1.1,
+      -1.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_4_6",
+     "position": [
+      0.2,
+      -1.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_4_7",
+     "position": [
+      1.5,
+      -1.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_4_8",
+     "position": [
+      2.8,
+      -1.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_5_0",
+     "position": [
+      -6.95,
+      -2.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_5_1",
+     "position": [
+      -5.65,
+      -2.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_5_2",
+     "position": [
+      -4.35,
+      -2.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_5_3",
+     "position": [
+      -3.05,
+      -2.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_5_4",
+     "position": [
+      -1.75,
+      -2.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_5_5",
+     "position": [
+      -0.45,
+      -2.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_5_6",
+     "position": [
+      0.85,
+      -2.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    },
+    {
+     "id": "peg_5_7",
+     "position": [
+      2.15,
+      -2.4,
+      0
+     ],
+     "scale": [
+      0.28,
+      0.28,
+      1
+     ],
+     "sprite": "circle",
+     "color": "#8FA3BF",
+     "components": {
+      "CircleCollider2D": {
+       "radius": 0.5
+      },
+      "Peg": {}
+     }
+    }
+   ]
+  },
+  {
+   "id": "bins",
+   "children": [
+    {
+     "id": "bin_0",
+     "position": [
+      -6.75,
+      -4.55,
+      0
+     ],
+     "scale": [
+      1.6,
+      0.5,
+      1
+     ],
+     "sprite": "square",
+     "color": "#E6734D",
+     "order": -4,
+     "components": {
+      "BoxCollider2D": {
+       "isTrigger": true
+      },
+      "Bin": {
+       "multiplier": 5
+      }
+     }
+    },
+    {
+     "id": "bin_1",
+     "position": [
+      -5.0,
+      -4.55,
+      0
+     ],
+     "scale": [
+      1.6,
+      0.5,
+      1
+     ],
+     "sprite": "square",
+     "color": "#C9A23A",
+     "order": -4,
+     "components": {
+      "BoxCollider2D": {
+       "isTrigger": true
+      },
+      "Bin": {
+       "multiplier": 2
+      }
+     }
+    },
+    {
+     "id": "bin_2",
+     "position": [
+      -3.25,
+      -4.55,
+      0
+     ],
+     "scale": [
+      1.6,
+      0.5,
+      1
+     ],
+     "sprite": "square",
+     "color": "#4C5A6B",
+     "order": -4,
+     "components": {
+      "BoxCollider2D": {
+       "isTrigger": true
+      },
+      "Bin": {
+       "multiplier": 1
+      }
+     }
+    },
+    {
+     "id": "bin_3",
+     "position": [
+      -1.5,
+      -4.55,
+      0
+     ],
+     "scale": [
+      1.6,
+      0.5,
+      1
+     ],
+     "sprite": "square",
+     "color": "#4C5A6B",
+     "order": -4,
+     "components": {
+      "BoxCollider2D": {
+       "isTrigger": true
+      },
+      "Bin": {
+       "multiplier": 1
+      }
+     }
+    },
+    {
+     "id": "bin_4",
+     "position": [
+      0.25,
+      -4.55,
+      0
+     ],
+     "scale": [
+      1.6,
+      0.5,
+      1
+     ],
+     "sprite": "square",
+     "color": "#C9A23A",
+     "order": -4,
+     "components": {
+      "BoxCollider2D": {
+       "isTrigger": true
+      },
+      "Bin": {
+       "multiplier": 2
+      }
+     }
+    },
+    {
+     "id": "bin_5",
+     "position": [
+      2.0,
+      -4.55,
+      0
+     ],
+     "scale": [
+      1.6,
+      0.5,
+      1
+     ],
+     "sprite": "square",
+     "color": "#E6734D",
+     "order": -4,
+     "components": {
+      "BoxCollider2D": {
+       "isTrigger": true
+      },
+      "Bin": {
+       "multiplier": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "spawn",
+   "position": [
+    -2.6,
+    4.2,
+    0
+   ]
+  },
+  {
+   "id": "flash",
+   "components": {
+    "ScreenFlash": {}
+   }
+  },
+  {
+   "id": "game",
+   "components": {
+    "MarbleGame": {
+     "growthData": "Assets/Game/Data/growth.json",
+     "marblePrefab": "Assets/Game/Prefabs/Marble.prefab",
+     "spawn": "@spawn:Transform",
+     "flash": "@flash:ScreenFlash",
+     "spread": 4.8
+    }
+   }
+  },
+  {
+   "id": "hud",
+   "components": {
+    "MarbleHud": {
+     "game": "@game:MarbleGame"
+    }
+   }
+  },
+  {
+   "id": "signals",
+   "components": {
+    "MarbleSignals": {
+     "game": "@game:MarbleGame"
+    }
+   }
+  }
+ ]
+}

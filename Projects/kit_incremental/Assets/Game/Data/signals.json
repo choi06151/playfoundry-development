@@ -1,0 +1,15 @@
+{
+ "signals_version": "1.0",
+ "state": ["wallet.gold", "wallet.gold_rate", "stage.index", "stage.progress", "enemy.name", "enemy.hp", "enemy.hp01", "laser.power", "laser.dps", "prestige.gain", "prestige.mult", "prestige.mult_next", "prestige.ready", "offline.gold", "offline.seconds", "selected.icon", "selected.name", "selected.rarity", "selected.tag", "selected.desc", "currency_tier", "weapon_level"],
+ "lists": [
+  {"key": "quick", "fields": ["id", "icon", "name", "short", "level", "effect", "cost", "affordable"]},
+  {"key": "upgrades", "fields": ["id", "icon", "name", "short", "level", "effect", "cost", "affordable"]},
+  {"key": "ship.stats", "fields": ["id", "name", "value", "delta"]},
+  {"key": "parts", "fields": ["id", "icon", "name", "rarity", "stars", "level"]}
+ ],
+ "reads": ["upgrade.amount", "upgrade.tab"],
+ "commands": ["purchase_upgrade", "prestige", "claim_offline", "select_item", "equip"],
+ "screens": ["offline_reward"],
+ "cues": ["combat.laser.fire", "combat.enemy.hit", "combat.hit.critical", "combat.enemy.destroy", "combat.boss.appear", "combat.boss.escape", "reward.currency.gain", "reward.upgrade.success", "reward.stage.clear", "reward.unlock", "reward.part.equip", "reward.prestige"],
+ "texts": ["@stat.damage", "@stat.rate"]
+}

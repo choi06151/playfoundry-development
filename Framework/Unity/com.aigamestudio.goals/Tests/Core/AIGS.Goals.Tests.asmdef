@@ -1,0 +1,19 @@
+{
+  "name": "AIGS.Goals.Tests",
+  "rootNamespace": "AIGameStudio.Goals.Tests",
+  "references": [
+    "AIGS.Goals"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": false,
+  "includePlatforms": [
+    "Editor"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "Id": "sentinel", "MaxHealth": 420,
+  "Phases": [
+    {"Id": "calm", "AtHealth": 1, "Speed": 1, "TransitionSeconds": 0.5, "Patterns": [
+      {"Id": "slam", "Telegraph": 0.8, "Active": 0.25, "Recovery": 0.9, "Weight": 2, "Damage": 20, "MaxRange": 5, "Params": {"radius": 2.4}},
+      {"Id": "charge", "Telegraph": 0.7, "Active": 0.7, "Recovery": 1.0, "Weight": 2, "Damage": 18, "MinRange": 3, "Params": {"speed": 14}},
+      {"Id": "volley", "Telegraph": 0.6, "Active": 0.6, "Recovery": 0.8, "Weight": 1, "Damage": 12, "Params": {"count": 3, "speed": 9, "spread": 24}}
+    ]},
+    {"Id": "enraged", "AtHealth": 0.5, "Speed": 1.3, "TransitionSeconds": 1.2, "Patterns": [
+      {"Id": "slam", "Telegraph": 0.75, "Active": 0.25, "Recovery": 0.7, "Weight": 2, "Damage": 24, "MaxRange": 6, "Params": {"radius": 3}},
+      {"Id": "charge", "Telegraph": 0.65, "Active": 0.7, "Recovery": 0.7, "Weight": 2, "Damage": 22, "Params": {"speed": 17}},
+      {"Id": "volley", "Telegraph": 0.6, "Active": 0.8, "Recovery": 0.6, "Weight": 2, "Damage": 14, "Params": {"count": 7, "speed": 10, "spread": 80}}
+    ]}
+  ]
+}

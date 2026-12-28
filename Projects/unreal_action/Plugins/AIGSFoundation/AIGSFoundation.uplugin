@@ -1,0 +1,5 @@
+{
+  "FileVersion": 3, "Version": 1, "VersionName": "0.1.0", "FriendlyName": "AIGS Foundation", "Description": "Health, damage rules and melee hits for Unreal. The same rules as the Unity combat module, written for Unreal's component model.",
+  "Category": "Gameplay", "CreatedBy": "AI Game Development Studio", "CanContainContent": false,
+  "Modules": [{ "Name": "AIGSFoundation", "Type": "Runtime", "LoadingPhase": "Default" }]
+}

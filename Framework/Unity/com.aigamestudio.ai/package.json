@@ -1,0 +1,8 @@
+{
+  "name": "com.aigamestudio.ai",
+  "version": "0.1.0",
+  "displayName": "AIGS AI",
+  "description": "Utility selection, perception, waves and encounter direction.",
+  "unity": "6000.0",
+  "dependencies": {"com.aigamestudio.foundation": "0.1.0", "com.unity.modules.ai": "1.0.0", "com.unity.modules.physics": "1.0.0"}
+}

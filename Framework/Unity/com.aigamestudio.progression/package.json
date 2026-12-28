@@ -1,0 +1,8 @@
+{
+  "name": "com.aigamestudio.progression",
+  "version": "0.1.0",
+  "displayName": "AIGS Progression",
+  "description": "Large numbers, currencies, upgrades, stages, offline rewards and prestige; formulas match Design Studio.",
+  "unity": "6000.0",
+  "dependencies": {"com.aigamestudio.foundation": "0.1.0", "com.unity.nuget.newtonsoft-json": "3.2.2"}
+}

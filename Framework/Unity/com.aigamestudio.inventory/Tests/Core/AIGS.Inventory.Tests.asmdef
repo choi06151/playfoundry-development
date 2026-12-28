@@ -1,0 +1,1 @@
+{ "name": "AIGS.Inventory.Tests", "rootNamespace": "AIGameStudio.Inventory.Tests", "references": ["AIGS.Inventory", "AIGS.Foundation"], "includePlatforms": ["Editor"], "overrideReferences": true, "precompiledReferences": ["nunit.framework.dll"], "autoReferenced": false, "defineConstraints": ["UNITY_INCLUDE_TESTS"] }

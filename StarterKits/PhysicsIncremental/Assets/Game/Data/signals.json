@@ -1,0 +1,13 @@
+{
+ "signals_version": "1.0",
+ "state": ["wallet.gold", "wallet.gold_rate", "marbles.live", "marbles.max", "offline.gold", "offline.seconds", "currency_tier"],
+ "lists": [
+  {"key": "quick", "fields": ["id", "icon", "name", "short", "level", "effect", "cost", "affordable"]},
+  {"key": "upgrades", "fields": ["id", "icon", "name", "short", "level", "effect", "cost", "affordable"]}
+ ],
+ "reads": ["upgrade.amount"],
+ "commands": ["purchase_upgrade", "claim_offline"],
+ "screens": ["offline_reward"],
+ "cues": ["world.marble.drop", "world.peg.hit", "reward.currency.gain", "reward.jackpot", "reward.upgrade.success"],
+ "texts": []
+}

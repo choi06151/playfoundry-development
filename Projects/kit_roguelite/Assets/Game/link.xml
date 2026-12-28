@@ -1,0 +1,8 @@
+<linker>
+  <assembly fullname="Game" preserve="all" />
+  <assembly fullname="AIGS.Runs" preserve="all" />
+  <assembly fullname="AIGS.Combat" preserve="all" />
+  <assembly fullname="AIGS.Foundation" preserve="all" />
+  <assembly fullname="AIGS.Inventory" preserve="all" />
+  <assembly fullname="AIGS.Goals" preserve="all" />
+</linker>

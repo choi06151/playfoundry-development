@@ -1,0 +1,28 @@
+{
+  "run": {
+    "route": {"floors": 6, "choices": 2, "fallback": "fight", "fixed": {"6": "boss"},
+      "rooms": [{"kind": "fight", "weight": 5}, {"kind": "elite", "weight": 2, "from_floor": 3, "min_floors_between": 1}, {"kind": "treasure", "weight": 2, "from_floor": 2, "max_per_run": 2}]},
+    "draft": {"choices": 3, "rerolls": 1, "banishes": 1, "tag_affinity": 0.25, "pity_after": 3, "pity_rarity": "rare"},
+    "perk_rooms": ["fight", "elite"],
+    "perks": [
+      {"id": "power", "name": "Sharp Shots", "text": "+25% damage", "max_stacks": 5, "tags": ["attack"], "modifiers": [{"stat": "damage", "op": "Percent", "value": 0.25}]},
+      {"id": "rate", "name": "Quick Hands", "text": "+20% fire rate", "max_stacks": 5, "tags": ["attack"], "modifiers": [{"stat": "rate", "op": "Percent", "value": 0.2}]},
+      {"id": "pierce", "name": "Needle", "text": "Shots pierce 1 more", "max_stacks": 2, "tags": ["attack"], "modifiers": [{"stat": "pierce", "op": "Add", "value": 1}]},
+      {"id": "multi", "name": "Split Shot", "text": "+1 projectile, -15% damage", "max_stacks": 3, "rarity": "rare", "weight": 0.4, "requires": ["power"], "modifiers": [{"stat": "shots", "op": "Add", "value": 1}, {"stat": "damage", "op": "Multiply", "value": 0.85}]},
+      {"id": "speed", "name": "Light Feet", "text": "+15% movement", "max_stacks": 3, "tags": ["body"], "modifiers": [{"stat": "speed", "op": "Percent", "value": 0.15}]},
+      {"id": "vigor", "name": "Vigor", "text": "+25 max health", "max_stacks": 4, "tags": ["body"], "modifiers": [{"stat": "health", "op": "Add", "value": 25}]},
+      {"id": "nova", "name": "Nova", "text": "Right click: hit everything near you", "grants": "nova", "rarity": "rare", "weight": 0.5},
+      {"id": "glass", "name": "Glass Cannon", "text": "+60% damage, half health", "rarity": "rare", "weight": 0.3, "excludes": ["vigor"], "modifiers": [{"stat": "damage", "op": "Multiply", "value": 1.6}, {"stat": "health", "op": "Multiply", "value": 0.5}]}
+    ]
+  },
+  "player": {"health": 100, "damage": 10, "rate": 3, "speed": 5, "shots": 1, "pierce": 0},
+  "skills": [{"skill_id": "nova", "cooldown": 6, "damage_multiplier": 3, "radius": 3.5}],
+  "enemies": {"chaser": {"health": 20, "speed": 2, "damage": 8, "scale": 0.7}, "brute": {"health": 70, "speed": 1.3, "damage": 16, "scale": 1.1}, "boss": {"health": 600, "speed": 1.6, "damage": 24, "scale": 2.2}},
+  "rooms": {"fight": {"chaser": 5}, "elite": {"chaser": 4, "brute": 3}, "boss": {"boss": 1, "chaser": 4}},
+  "floor_health_growth": 1.2,
+  "relics": [
+    {"id": "ember", "name": "Ember Charm", "slot": "relic", "rarity": "rare", "modifiers": [{"stat": "damage", "op": "Percent", "value": 0.2}]},
+    {"id": "feather", "name": "Feather", "slot": "relic", "modifiers": [{"stat": "speed", "op": "Percent", "value": 0.2}]},
+    {"id": "heart", "name": "Old Heart", "slot": "relic", "modifiers": [{"stat": "health", "op": "Add", "value": 40}]}
+  ]
+}

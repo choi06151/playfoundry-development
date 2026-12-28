@@ -1,0 +1,5 @@
+{
+  "kit_id": "unreal_action3d", "name": "Unreal Action 3D", "engine": "unreal", "dimension": "3D",
+  "description": "C++ third-person player with movement, dash, melee attack and chasing enemies. A first extension for Unreal, not used by the automatic pipeline.",
+  "plugins": ["AIGSFoundation"], "tests": "AIGS."
+}

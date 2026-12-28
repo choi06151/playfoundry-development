@@ -1,0 +1,14 @@
+{
+  "kit_id": "roguelite",
+  "name": "Modular Roguelite",
+  "genre": ["roguelite", "action", "survivor"],
+  "dimension": "2D",
+  "description": "Top-down arena run: clear a room, draft a perk, choose the next room, open treasure for relics, beat the boss. Saving resumes the same run.",
+  "modules": ["foundation", "combat", "gameplay", "ai", "runs", "goals", "inventory", "persistence", "feedback", "signals"],
+  "features": ["seeded runs", "perk draft with stacking and exclusions", "active skill granted by a perk", "relics", "room choice", "boss", "achievements", "resume"],
+  "platforms": ["windows", "webgl"],
+  "layers": ["Ground", "Player", "Enemy"],
+  "data": {"run": "Assets/Game/Data/run.json", "signals": "Assets/Game/Data/signals.json"},
+  "accepts": {"ui": {"scene": "Assets/Game/Scenes/Roguelite.unity", "keys": {"q": "RMB"}}, "audio": {"scene": "Assets/Game/Scenes/Roguelite.unity"}},
+  "extend": ["Add perks, rooms and enemy waves in run.json; no code change is needed", "A new room kind needs one case in RogueGame.Begin"]
+}

@@ -1,0 +1,133 @@
+"""Connections to the sibling studios. Everything is read from their folders or done with their own tools; nothing is written there. A missing studio is reported as missing."""
+from __future__ import annotations
+
+import os
+import shutil
+from pathlib import Path
+from typing import Any
+
+from .. import projects
+from ..engines import unity
+from ..util import OUTPUT, ROOT, StudioError, config, read_json, write_json
+
+
+def root_of(name: str) -> Path:
+    p = os.environ.get(f"DEVSTUDIO_{name.upper()}_ROOT") or config().get("studios", {}).get(name)          # the variable is for a copy of this studio in another place
+    if not p or not (r := (ROOT / p).resolve()).is_dir():
+        raise StudioError("STUDIO_MISSING", f"{name} Studio를 찾지 못했다", "unavailable")
+    return r
+
+
+def check() -> dict[str, Any]:
+    from . import presentation
+    out: dict[str, Any] = {}
+    for name in ("core", "design", "art", "world", "ui", "audio", "qa", "marketing"):
+        try:
+            r = root_of(name)
+        except StudioError as e:
+            out[name] = {"state": "missing", "reason": e.message}
+            continue
+        m = read_json(r / "STUDIO_MANIFEST.json") if (r / "STUDIO_MANIFEST.json").exists() else {}
+        out[name] = {"state": "found", "path": str(r), "manifest": bool(m), "capabilities": len(m.get("capabilities", []))}
+    if out["design"]["state"] == "found":
+        out["design"]["spec_schema"] = (root_of("design") / "Schemas" / "game_design.schema.json").exists()
+    if out["art"]["state"] == "found":
+        out["art"].update(unity_importer=art_importer().exists(), packages=[a["name"] for a in art_packages()])
+    if out["world"]["state"] == "found":
+        out["world"]["maps"] = [m["name"] for m in world_maps()]
+    if out["ui"]["state"] == "found":
+        out["ui"]["projects"] = [x["name"] for x in presentation.ui_projects()]
+    if out["audio"]["state"] == "found":
+        out["audio"]["builds"] = [x["name"] for x in presentation.audio_builds()]
+    return out
+
+
+# --- Art Studio -----------------------------------------------------------------------------------------------------
+
+def art_importer() -> Path:
+    return root_of("art") / "Adapters" / "Unity" / "com.artstudio.importer"
+
+
+def art_packages() -> list[dict[str, Any]]:
+    out = []
+    for f in sorted((root_of("art") / "Output").glob("Assets*/*/Metadata/import.json")):
+        d = read_json(f)
+        out.append({"name": d["asset"], "type": d.get("asset_type"), "schema": d.get("schema"), "path": str(f.parent.parent)})
+    return out
+
+
+def integrate_art(p: Path, artifact: str) -> dict[str, Any]:
+    """`artifact` is the name of an Art Studio package or a package folder. Art Studio's own importer does the import."""
+    projects.writable(p)
+    folder = Path(artifact) if any(c in artifact for c in "/\\") else next((Path(a["path"]) for a in art_packages() if a["name"].lower() == artifact.lower()), None)
+    if folder is None or not (folder / "Metadata" / "import.json").exists():
+        raise StudioError("ASSET_NOT_FOUND", f"Art Studio 패키지 '{artifact}'가 없다", "not_found", known=[a["name"] for a in art_packages()])
+    meta = read_json(folder / "Metadata" / "import.json")
+    if not str(meta.get("schema", "")).startswith("artstudio/import@1"):
+        raise StudioError("ASSET_SCHEMA", f"지원하지 않는 형식이다: {meta.get('schema')}")
+    dst = p / "Packages" / "com.artstudio.importer"
+    if not dst.exists():
+        shutil.copytree(art_importer(), dst)                 # a copy, because Unity writes .meta files next to package sources
+    name = meta["asset"]
+    report = OUTPUT / p.name / "art" / f"{name}.json"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.unlink(missing_ok=True)
+    r = unity.batch(p, ["-executeMethod", "ArtStudio.Importer.ArtStudioImporter.ImportFromCommandLine", "-artstudioPackage", str(folder), "-artstudioReport", str(report), "-artstudioPreview", str(report.with_suffix(".png"))], f"art-{name}")
+    if not report.exists():
+        errors = unity.compile_errors(r)
+        raise StudioError("ASSET_IMPORT_FAILED", f"가져오기 결과가 없다 (exit {r.exit_code})", "tool_failure", errors=errors[:20], log=r.log_file, tail=r.log[-1200:])
+    result = read_json(report)
+    prefabs = [f.relative_to(p).as_posix() for f in sorted((p / "Assets" / "ArtStudio" / name).rglob("*.prefab"))]
+    ok = r.exit_code == 0 and result.get("ok", result.get("success", True)) is not False
+    d = projects.meta(p)
+    d["assets"] = sorted({*d.get("assets", []), name}) if ok else d.get("assets", [])
+    write_json(p / projects.META, d)
+    return {"ok": ok, "asset": name, "type": meta.get("asset_type"), "prefabs": prefabs, "folder": f"Assets/ArtStudio/{name}", "report": result, "seconds": r.seconds, "log": r.log_file}
+
+
+# --- World Studio ---------------------------------------------------------------------------------------------------
+
+def world_maps() -> list[dict[str, Any]]:
+    out = []
+    for f in sorted((root_of("world") / "Output").glob("*/Source/map_data.json")):
+        with open(f, encoding="utf-8-sig") as fh:
+            head = fh.read(4000)
+        import re
+        kind = re.search(r'"map_type"\s*:\s*"([^"]+)"', head)
+        out.append({"name": f.parent.parent.name, "map_type": kind.group(1) if kind else None, "path": str(f)})
+    return out
+
+
+def integrate_level(p: Path, level: str, scene: str | None = None, bind: dict[str, str] | None = None, disable: list[str] | None = None) -> dict[str, Any]:
+    """`level` is the name of a World Studio output or a map file. The kit says which scene, start object and placeholder level belong to it."""
+    projects.writable(p)
+    f = Path(level) if any(c in level for c in "/\\") else next((Path(m["path"]) for m in world_maps() if m["name"].lower() == level.lower()), None)
+    if f is None or not f.exists():
+        raise StudioError("LEVEL_NOT_FOUND", f"맵 '{level}'이 없다", "not_found", known=[m["name"] for m in world_maps()])
+    d = projects.meta(p)
+    cfg = dict(projects.kits().get(d.get("kit"), {}).get("accepts", {}).get("world_map") or {})
+    if scene:
+        cfg["scene"] = scene
+    if "scene" not in cfg:
+        raise StudioError("NO_SCENE", f"'{d.get('kit')}' 키트는 맵을 받지 않는다. 맵을 받는 키트: {', '.join(k for k, v in projects.kits().items() if 'world_map' in v.get('accepts', {}))}. 다른 씬에 넣으려면 scene을 지정한다")
+    head = read_json(f)
+    if head.get("format") != "worldstudio.map" or str(head.get("format_version", "")).split(".")[0] != "1":                # World Studio also registers drafts and reports as level_specification
+        raise StudioError("LEVEL_FORMAT", f"{f.name}은 완성된 맵이 아니다(format={head.get('format') or head.get('schema')}). World Studio가 만든 map_data.json을 준다")
+    cfg.update({k: v for k, v in (("bind", bind), ("disable", disable)) if v is not None})
+    copy = p / "Specs" / "Levels" / f"{f.parent.parent.name if f.name == 'map_data.json' else f.stem}.map.json"
+    copy.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(f, copy)                                 # the project keeps its own copy, so it can be rebuilt without World Studio
+    cmd = {"map_file": str(copy), **cfg}
+    out = unity.commands(p, [{"command": "integrate_level", **cmd}], "level")
+    d["levels"] = [x for x in d.get("levels", []) if x["scene"] != cfg["scene"]] + [{**cmd, "map_file": copy.relative_to(p).as_posix()}]
+    write_json(p / projects.META, d)
+    return {**out["results"][0]["output"], "seconds": out["seconds"], "map": str(f)}
+
+
+# --- Core -----------------------------------------------------------------------------------------------------------
+
+def core_schemas() -> Path:
+    return root_of("core") / "src" / "gamestudio" / "schemas"
+
+
+

@@ -1,0 +1,391 @@
+{
+ "scene_name": "Action2D",
+ "path": "Assets/Game/Scenes/Action2D.unity",
+ "layers": [
+  "Ground",
+  "Player",
+  "Enemy"
+ ],
+ "prefabs": [
+  {
+   "path": "Assets/Game/Prefabs/Bullet.prefab",
+   "sprite": "circle",
+   "color": "#FF7A5C",
+   "order": 5,
+   "scale": [
+    0.35,
+    0.35,
+    1
+   ],
+   "components": {
+    "Projectile": {
+     "is2D": true,
+     "radius": 0.16,
+     "layers": [
+      "Player",
+      "Ground"
+     ]
+    }
+   }
+  },
+  {
+   "path": "Assets/Game/Prefabs/Walker.prefab",
+   "layer": "Enemy",
+   "components": {
+    "Rigidbody2D": {
+     "gravityScale": 3,
+     "freezeRotation": true
+    },
+    "CapsuleCollider2D": {
+     "size": [
+      0.8,
+      1.2
+     ]
+    },
+    "Damageable": {
+     "maxHealth": 45,
+     "team": 2
+    },
+    "WalkerEnemy": {
+     "body": "@walker_visual:SpriteRenderer"
+    }
+   },
+   "children": [
+    {
+     "id": "walker_visual",
+     "name": "Visual",
+     "sprite": "square",
+     "color": "#E6804D",
+     "scale": [
+      0.8,
+      1.2,
+      1
+     ],
+     "components": {
+      "HitFlash": {}
+     }
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "id": "camera",
+   "name": "Main Camera",
+   "tag": "MainCamera",
+   "position": [
+    -7,
+    3,
+    -10
+   ],
+   "components": {
+    "Camera": {
+     "orthographic": true,
+     "orthographicSize": 6,
+     "backgroundColor": "#141822",
+     "clearFlags": "SolidColor"
+    },
+    "AudioListener": {},
+    "CameraRig": {
+     "target": "@player:Transform",
+     "mode": "SideView2D",
+     "offset": [
+      0,
+      2.5,
+      -10
+     ],
+     "boundsMin": [
+      -4,
+      3
+     ],
+     "boundsMax": [
+      4,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "id": "systems",
+   "components": {
+    "PlayerInputSource": {},
+    "TimeControl": {}
+   }
+  },
+  {
+   "id": "level",
+   "children": [
+    {
+     "id": "ground",
+     "position": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      32,
+      1,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "layer": "Ground",
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "wall_left",
+     "position": [
+      -14.5,
+      5,
+      0
+     ],
+     "scale": [
+      1,
+      12,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "layer": "Ground",
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "wall_right",
+     "position": [
+      14.5,
+      5,
+      0
+     ],
+     "scale": [
+      1,
+      12,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "layer": "Ground",
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "platform_a",
+     "position": [
+      -6,
+      2.4,
+      0
+     ],
+     "scale": [
+      4,
+      0.4,
+      1
+     ],
+     "sprite": "square",
+     "color": "#4C5A6B",
+     "order": -5,
+     "layer": "Ground",
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "platform_b",
+     "position": [
+      6,
+      2.4,
+      0
+     ],
+     "scale": [
+      4,
+      0.4,
+      1
+     ],
+     "sprite": "square",
+     "color": "#4C5A6B",
+     "order": -5,
+     "layer": "Ground",
+     "components": {
+      "BoxCollider2D": {}
+     }
+    }
+   ]
+  },
+  {
+   "id": "player",
+   "layer": "Player",
+   "position": [
+    -9,
+    0.7,
+    0
+   ],
+   "components": {
+    "Rigidbody2D": {},
+    "CapsuleCollider2D": {
+     "size": [
+      0.7,
+      1.3
+     ]
+    },
+    "Damageable": {
+     "maxHealth": 100,
+     "invincibilityAfterHit": 0.8,
+     "team": 1
+    },
+    "PlatformerBody2D": {
+     "groundLayers": [
+      "Ground"
+     ]
+    },
+    "PlayerActor": {
+     "input": "@systems:PlayerInputSource",
+     "time": "@systems:TimeControl",
+     "rig": "@camera:CameraRig",
+     "visual": "@player_visual:Transform",
+     "slash": "@player_slash:SpriteRenderer",
+     "hitArea": {
+      "Layers": [
+       "Enemy"
+      ],
+      "Radius": 1.1,
+      "Team": 1
+     }
+    }
+   },
+   "children": [
+    {
+     "id": "player_visual",
+     "name": "Visual",
+     "children": [
+      {
+       "id": "player_body",
+       "name": "Body",
+       "sprite": "square",
+       "color": "#5CC8FF",
+       "scale": [
+        0.7,
+        1.3,
+        1
+       ],
+       "components": {
+        "HitFlash": {
+         "color": "#FF5050"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "player_slash",
+     "name": "Slash",
+     "sprite": "circle",
+     "color": "#FFFFFF80",
+     "order": 4,
+     "scale": [
+      1.8,
+      0.9,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "walker_1",
+   "prefab": "Assets/Game/Prefabs/Walker.prefab",
+   "position": [
+    -1,
+    0.6,
+    0
+   ],
+   "components": {
+    "WalkerEnemy": {
+     "player": "@player:PlayerActor"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "layer": "Enemy",
+   "position": [
+    8,
+    1.1,
+    0
+   ],
+   "components": {
+    "Rigidbody2D": {
+     "bodyType": "Kinematic"
+    },
+    "BoxCollider2D": {
+     "size": [
+      1.8,
+      2.2
+     ]
+    },
+    "Damageable": {
+     "maxHealth": 420,
+     "team": 2
+    },
+    "BossActor": {
+     "data": "Assets/Game/Data/boss.json",
+     "player": "@player:PlayerActor",
+     "bulletPrefab": "Assets/Game/Prefabs/Bullet.prefab",
+     "body": "@boss_body:SpriteRenderer",
+     "telegraph": "@telegraph:SpriteRenderer"
+    }
+   },
+   "children": [
+    {
+     "id": "boss_body",
+     "name": "Visual",
+     "sprite": "square",
+     "color": "#A05CFF",
+     "scale": [
+      1.8,
+      2.2,
+      1
+     ],
+     "components": {
+      "HitFlash": {}
+     }
+    }
+   ]
+  },
+  {
+   "id": "telegraph",
+   "sprite": "circle",
+   "color": "#FF4D3359",
+   "order": -1
+  },
+  {
+   "id": "game",
+   "components": {
+    "ActionGame": {
+     "player": "@player:PlayerActor",
+     "boss": "@boss:BossActor",
+     "enemies": [
+      "@walker_1:WalkerEnemy"
+     ],
+     "input": "@systems:PlayerInputSource",
+     "time": "@systems:TimeControl"
+    }
+   }
+  },
+  {
+   "id": "signals",
+   "components": {
+    "ActionSignals": {
+     "game": "@game:ActionGame",
+     "input": "@systems:PlayerInputSource",
+     "time": "@systems:TimeControl",
+     "rig": "@camera:CameraRig"
+    }
+   }
+  }
+ ]
+}

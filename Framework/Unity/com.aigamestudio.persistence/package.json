@@ -1,0 +1,8 @@
+{
+  "name": "com.aigamestudio.persistence",
+  "version": "0.1.0",
+  "displayName": "AIGS Persistence",
+  "description": "Atomic saves with checksum, backup, migration and slots.",
+  "unity": "6000.0",
+  "dependencies": {"com.unity.nuget.newtonsoft-json": "3.2.2"}
+}

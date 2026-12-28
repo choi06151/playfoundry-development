@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="Game" preserve="all" />
+  <assembly fullname="AIGS.Progression" preserve="all" />
+  <assembly fullname="AIGS.Persistence" preserve="all" />
+</linker>

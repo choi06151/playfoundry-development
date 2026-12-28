@@ -1,0 +1,155 @@
+[
+  {
+    "knowledge_id": "awaitable-cancel",
+    "title": "Awaitables do not stop with the object",
+    "category": "engine",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "unity-lifecycle",
+      "async"
+    ],
+    "description": "Pass MonoBehaviour.destroyCancellationToken to async work. It is raised when the behaviour is destroyed. Read the token before the object is destroyed.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [
+      "MissingReferenceException after a scene change"
+    ],
+    "source": "https://docs.unity3d.com/ScriptReference/MonoBehaviour-destroyCancellationToken.html",
+    "verification_status": "official_docs",
+    "test_results": "",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "awaitable-once",
+    "title": "Do not await one Awaitable twice",
+    "category": "engine",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "unity-lifecycle",
+      "async"
+    ],
+    "description": "Awaitable instances are pooled. After it was awaited the object goes back to the pool, so a second await sees another operation.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "https://docs.unity3d.com/Manual/async-awaitable-introduction.html",
+    "verification_status": "official_docs",
+    "test_results": "",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "static-state-domain-reload",
+    "title": "Static state survives Play Mode without domain reload",
+    "category": "engine",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "unity-lifecycle"
+    ],
+    "description": "With domain reload off, static fields and static event handlers keep their values between Play Mode runs. Reset them in a method with RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration).",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [
+      "OnDisable and OnDestroy are not a replacement: they can be skipped"
+    ],
+    "known_failure_cases": [],
+    "source": "https://docs.unity3d.com/Manual/domain-reloading.html",
+    "verification_status": "official_docs",
+    "test_results": "",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "webgl-persist",
+    "title": "Browser saves need a file system sync",
+    "category": "engine",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "persistence",
+      "build"
+    ],
+    "description": "persistentDataPath lives in memory backed by IndexedDB. The data is safe only after FS.syncfs or with the autoSyncPersistentDataPath option of the page.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "https://issuetracker.unity3d.com/issues/webgl-streamwriter-not-triggering-syncfs-when-writing-a-file-to-slash-idbfs",
+    "verification_status": "community",
+    "test_results": "",
+    "related_skills": [],
+    "related_modules": [
+      "persistence"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "physics-fixed-step",
+    "title": "Move rigidbodies in the physics step",
+    "category": "engine",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "unity-physics",
+      "input"
+    ],
+    "description": "Apply forces and velocities in FixedUpdate and read input in Update. Keep short presses in a buffer, because a press can fall between two physics steps.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "https://docs.unity3d.com/ScriptReference/MonoBehaviour.FixedUpdate.html",
+    "verification_status": "official_docs",
+    "test_results": "",
+    "related_skills": [],
+    "related_modules": [
+      "gameplay"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "input-virtual",
+    "title": "Tests drive input through the input component",
+    "category": "testing",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "input",
+      "testing"
+    ],
+    "description": "PlayerInputSource merges keyboard, gamepad and virtual input. PressVirtual and SetVirtualMove play the same path as a key, without a device.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 kit_action2d 7/7, kit_action3d 7/7",
+    "related_skills": [],
+    "related_modules": [
+      "gameplay"
+    ],
+    "added": "2026-12-24"
+  }
+]

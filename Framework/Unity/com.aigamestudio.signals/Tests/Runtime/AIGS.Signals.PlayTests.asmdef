@@ -1,0 +1,1 @@
+{ "name": "AIGS.Signals.PlayTests", "rootNamespace": "AIGameStudio.Signals.PlayTests", "references": ["AIGS.Signals", "UnityEngine.TestRunner"], "overrideReferences": true, "precompiledReferences": ["nunit.framework.dll"], "autoReferenced": false, "defineConstraints": ["UNITY_INCLUDE_TESTS"] }

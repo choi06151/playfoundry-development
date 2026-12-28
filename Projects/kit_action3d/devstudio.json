@@ -1,0 +1,38 @@
+{
+  "project_id": "kit_action3d",
+  "title": "3D Action Arena",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "dimension": "3D",
+  "kit": "action3d",
+  "modules": [
+    "ai",
+    "combat",
+    "foundation",
+    "gameplay",
+    "signals",
+    "tools"
+  ],
+  "created": "2026-12-24T06:11:45+00:00",
+  "assets": [
+    "Stylized_Sword"
+  ],
+  "levels": [
+    {
+      "map_file": "Specs/Levels/Combat_Arena.map.json",
+      "scene": "Assets/Game/Scenes/Action3D.unity",
+      "bind": {
+        "player_spawn": "player"
+      },
+      "bind_offset": [
+        0,
+        0.1,
+        0
+      ],
+      "disable": [
+        "arena"
+      ],
+      "bake_navmesh": true
+    }
+  ]
+}

@@ -1,0 +1,2550 @@
+{
+ "source": "Design Studio sim/progression.py",
+ "growth": {
+  "name": "laser_lab_test",
+  "stats": {
+   "attack": 6,
+   "attack_speed": 1,
+   "crit_chance": 0.05,
+   "crit_mult": 2,
+   "income_per_click": 1
+  },
+  "upgrades": [
+   {
+    "id": "power",
+    "name": "Laser Power",
+    "cost_base": 10,
+    "cost_growth": 1.12,
+    "effects": [
+     {
+      "stat": "attack",
+      "op": "add",
+      "value": 4
+     }
+    ],
+    "tags": [
+     "attack"
+    ]
+   },
+   {
+    "id": "rate",
+    "name": "Pulse Rate",
+    "cost_base": 60,
+    "cost_growth": 1.35,
+    "max_level": 40,
+    "effects": [
+     {
+      "stat": "attack_speed",
+      "op": "add",
+      "value": 0.1
+     }
+    ],
+    "tags": [
+     "attack"
+    ]
+   },
+   {
+    "id": "crit",
+    "name": "Focus Lens",
+    "cost_base": 200,
+    "cost_growth": 1.6,
+    "max_level": 15,
+    "effects": [
+     {
+      "stat": "crit_chance",
+      "op": "add",
+      "value": 0.03
+     }
+    ],
+    "unlock": {
+     "stage": 5
+    },
+    "tags": [
+     "attack"
+    ]
+   },
+   {
+    "id": "core",
+    "name": "Core Overdrive",
+    "cost_base": 1500,
+    "cost_growth": 4,
+    "effects": [
+     {
+      "stat": "power",
+      "op": "mult",
+      "value": 1.5
+     }
+    ],
+    "unlock": {
+     "stage": 10
+    },
+    "tags": [
+     "attack"
+    ]
+   },
+   {
+    "id": "drone",
+    "name": "Salvage Drone",
+    "cost_base": 25,
+    "cost_growth": 1.17,
+    "effects": [
+     {
+      "stat": "income",
+      "op": "add",
+      "value": 1
+     }
+    ],
+    "tags": [
+     "income"
+    ]
+   },
+   {
+    "id": "tap",
+    "name": "Tap Value",
+    "cost_base": 15,
+    "cost_growth": 1.25,
+    "effects": [
+     {
+      "stat": "income_per_click",
+      "op": "add",
+      "value": 1
+     }
+    ],
+    "tags": [
+     "income"
+    ]
+   }
+  ],
+  "stages": {
+   "hp_base": 12,
+   "hp_growth": 1.19,
+   "reward_base": 3,
+   "reward_growth": 1.16,
+   "enemies": 8,
+   "boss_every": 10,
+   "boss_hp_mult": 8,
+   "boss_reward_mult": 10,
+   "boss_time_limit_s": 30,
+   "kill_overhead_s": 0.3
+  },
+  "offline": {
+   "rate": 0.5,
+   "cap_hours": 8
+  },
+  "prestige": {
+   "divisor": 50000,
+   "exponent": 0.5,
+   "bonus_per_point": 0.05,
+   "bonus_stat": "power"
+  },
+  "horizon_minutes": 30,
+  "players": [
+   {
+    "id": "casual",
+    "clicks_per_s": 1
+   }
+  ]
+ },
+ "cases": [
+  {
+   "levels": {
+    "power": 20,
+    "rate": 9,
+    "crit": 12,
+    "core": 41,
+    "drone": 3,
+    "tap": 4
+   },
+   "stage": 69,
+   "clicks": 0,
+   "points": 3,
+   "lifetime": 175829626.32305935,
+   "stats": {
+    "attack": 86.0,
+    "attack_speed": 1.9,
+    "crit_chance": 0.41,
+    "crit_mult": 2.0,
+    "power": 19073898.253621522,
+    "click_damage": 0.0,
+    "income": 3.0,
+    "income_per_click": 5.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 4394511714.244877,
+   "income": 241327.51724480363,
+   "hp": 1645790.7638424532,
+   "reward": 72487.73373820468,
+   "boss": false,
+   "costs": {
+    "power": 96.46293093274952,
+    "rate": 893.6247052719145,
+    "crit": 56294.99534213123,
+    "core": 7.253554917687775e+27,
+    "drone": 40.040324999999996,
+    "tap": 36.62109375
+   },
+   "prestige": 59
+  },
+  {
+   "levels": {
+    "power": 58,
+    "rate": 32,
+    "crit": 6,
+    "core": 2,
+    "drone": 5,
+    "tap": 27
+   },
+   "stage": 54,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 6552.6522437328,
+   "stats": {
+    "attack": 238.0,
+    "attack_speed": 4.2,
+    "crit_chance": 0.22999999999999998,
+    "crit_mult": 2.0,
+    "power": 2.25,
+    "click_damage": 0.0,
+    "income": 5.0,
+    "income_per_click": 28.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 2766.393,
+   "income": 182.4893913089501,
+   "hp": 121107.26595021973,
+   "reward": 7823.384652687829,
+   "boss": false,
+   "costs": {
+    "power": 7155.587798876448,
+    "rate": 888856.887976074,
+    "crit": 3355.443200000001,
+    "core": 24000.0,
+    "drone": 54.811200892499976,
+    "tap": 6203.854594147708
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 27,
+    "rate": 3,
+    "crit": 3,
+    "core": 60,
+    "drone": 14,
+    "tap": 40
+   },
+   "stage": 75,
+   "clicks": 0,
+   "points": 250,
+   "lifetime": 2794.4981118136175,
+   "stats": {
+    "attack": 114.0,
+    "attack_speed": 1.3,
+    "crit_chance": 0.14,
+    "crit_mult": 2.0,
+    "power": 496374327678.59576,
+    "click_damage": 0.0,
+    "income": 14.0,
+    "income_per_click": 41.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 83861449912643.42,
+   "income": 588710.0504020669,
+   "hp": 4673652.187142814,
+   "reward": 176608.8479290271,
+   "boss": false,
+   "costs": {
+    "power": 213.24880791692635,
+    "rate": 147.62250000000003,
+    "crit": 819.2000000000002,
+    "core": 1.9938419936773738e+39,
+    "drone": 225.1863559817676,
+    "tap": 112847.45767893961
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 14,
+    "rate": 2,
+    "crit": 4,
+    "core": 18,
+    "drone": 26,
+    "tap": 9
+   },
+   "stage": 70,
+   "clicks": 0,
+   "points": 3,
+   "lifetime": 110233981.32187708,
+   "stats": {
+    "attack": 62.0,
+    "attack_speed": 1.2,
+    "crit_chance": 0.16999999999999998,
+    "crit_mult": 2.0,
+    "power": 1699.5756620407103,
+    "click_damage": 0.0,
+    "income": 26.0,
+    "income_per_click": 10.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 147944.66222931974,
+   "income": 6371.0107814532275,
+   "hp": 15667928.071780153,
+   "reward": 840857.7113631743,
+   "boss": true,
+   "costs": {
+    "power": 48.87112285050933,
+    "rate": 109.35000000000001,
+    "crit": 1310.7200000000003,
+    "core": 103079215104000.0,
+    "drone": 1481.7413958754432,
+    "tap": 111.75870895385742
+   },
+   "prestige": 46
+  },
+  {
+   "levels": {
+    "power": 43,
+    "rate": 11,
+    "crit": 3,
+    "core": 37,
+    "drone": 36,
+    "tap": 40
+   },
+   "stage": 25,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 85055067.07198909,
+   "stats": {
+    "attack": 178.0,
+    "attack_speed": 2.1,
+    "crit_chance": 0.14,
+    "crit_mult": 2.0,
+    "power": 3276246.6136118555,
+    "click_damage": 0.0,
+    "income": 36.0,
+    "income_per_click": 41.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 1396113521.9516475,
+   "income": 429.36351387946405,
+   "hp": 780.3839332914051,
+   "reward": 105.70925112405813,
+   "boss": false,
+   "costs": {
+    "power": 1307.2991380024475,
+    "rate": 1628.6310253580646,
+    "crit": 819.2000000000002,
+    "core": 2.833419889721787e+25,
+    "drone": 7122.476607213277,
+    "tap": 112847.45767893961
+   },
+   "prestige": 41
+  },
+  {
+   "levels": {
+    "power": 4,
+    "rate": 36,
+    "crit": 1,
+    "core": 39,
+    "drone": 13,
+    "tap": 31
+   },
+   "stage": 69,
+   "clicks": 1,
+   "points": 3,
+   "lifetime": 15503037.322082786,
+   "stats": {
+    "attack": 22.0,
+    "attack_speed": 4.6,
+    "crit_chance": 0.08,
+    "crit_mult": 2.0,
+    "power": 8477288.112720676,
+    "click_damage": 0.0,
+    "income": 13.0,
+    "income_per_click": 32.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 926533681.5679189,
+   "income": 240248.54346503963,
+   "hp": 1645790.7638424532,
+   "reward": 72487.73373820468,
+   "boss": false,
+   "costs": {
+    "power": 15.735193600000006,
+    "rate": 2952343.7087680805,
+    "crit": 320.0,
+    "core": 4.5334718235548594e+26,
+    "drone": 192.46697092458768,
+    "tap": 15146.129380243427
+   },
+   "prestige": 17
+  },
+  {
+   "levels": {
+    "power": 59,
+    "rate": 29,
+    "crit": 11,
+    "core": 19,
+    "drone": 15,
+    "tap": 50
+   },
+   "stage": 24,
+   "clicks": 2.5,
+   "points": 0,
+   "lifetime": 5453.748382151705,
+   "stats": {
+    "attack": 242.0,
+    "attack_speed": 3.9000000000000004,
+    "crit_chance": 0.37999999999999995,
+    "crit_mult": 2.0,
+    "power": 2216.8378200531006,
+    "click_damage": 0.0,
+    "income": 15.0,
+    "income_per_click": 51.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 2887307.1177012403,
+   "income": 446.0324147231551,
+   "hp": 655.7848178919371,
+   "reward": 91.12866476211909,
+   "boss": false,
+   "costs": {
+    "power": 8014.258334741622,
+    "rate": 361268.86672806944,
+    "crit": 35184.372088832024,
+    "core": 412316860416000.0,
+    "drone": 263.468036498668,
+    "tap": 1050973.8482436128
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 19,
+    "rate": 33,
+    "crit": 15,
+    "core": 56,
+    "drone": 21,
+    "tap": 46
+   },
+   "stage": 58,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 11550.266485318023,
+   "stats": {
+    "attack": 82.0,
+    "attack_speed": 4.300000000000001,
+    "crit_chance": 0.49999999999999994,
+    "crit_mult": 2.0,
+    "power": 7262907400.875659,
+    "click_damage": 0.0,
+    "income": 21.0,
+    "income_per_click": 47.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 3841351724323.1367,
+   "income": 47285.75065112138,
+   "hp": 242861.14902587348,
+   "reward": 14165.328180576507,
+   "boss": false,
+   "costs": {
+    "power": 86.12761690424064,
+    "rate": 1199956.7987676999,
+    "crit": 230584.3009213696,
+    "core": 7.788445287802241e+36,
+    "drone": 675.8387755367513,
+    "tap": 430478.8882405838
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 26,
+    "rate": 10,
+    "crit": 10,
+    "core": 9,
+    "drone": 59,
+    "tap": 31
+   },
+   "stage": 54,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 7605675567.225487,
+   "stats": {
+    "attack": 110.0,
+    "attack_speed": 2.0,
+    "crit_chance": 0.35,
+    "crit_mult": 2.0,
+    "power": 38.443359375,
+    "click_damage": 0.0,
+    "income": 59.0,
+    "income_per_click": 32.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 11417.677734375,
+   "income": 776.281312669276,
+   "hp": 121107.26595021973,
+   "reward": 7823.384652687829,
+   "boss": false,
+   "costs": {
+    "power": 190.4007213543985,
+    "rate": 1206.3933521170848,
+    "crit": 21990.23255552001,
+    "core": 393216000.0,
+    "drone": 263575.99320341164,
+    "tap": 15146.129380243427
+   },
+   "prestige": 390
+  },
+  {
+   "levels": {
+    "power": 36,
+    "rate": 20,
+    "crit": 10,
+    "core": 44,
+    "drone": 22,
+    "tap": 38
+   },
+   "stage": 64,
+   "clicks": 2.5,
+   "points": 250,
+   "lifetime": 4157.828240122937,
+   "stats": {
+    "attack": 150.0,
+    "attack_speed": 3.0,
+    "crit_chance": 0.35,
+    "crit_mult": 2.0,
+    "power": 755699555.8092439,
+    "click_damage": 0.0,
+    "income": 22.0,
+    "income_per_click": 39.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 459087480154.11566,
+   "income": 115160.10223345815,
+   "hp": 689667.5842722408,
+   "reward": 34512.35349063845,
+   "boss": false,
+   "costs": {
+    "power": 591.3557392860041,
+    "rate": 24256.415333871606,
+    "crit": 21990.23255552001,
+    "core": 4.642275147320176e+29,
+    "drone": 790.731367377999,
+    "tap": 72222.37291452134
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 5,
+    "rate": 17,
+    "crit": 15,
+    "core": 44,
+    "drone": 42,
+    "tap": 4
+   },
+   "stage": 8,
+   "clicks": 2.5,
+   "points": 3,
+   "lifetime": 667052000.1714677,
+   "stats": {
+    "attack": 26.0,
+    "attack_speed": 2.7,
+    "crit_chance": 0.49999999999999994,
+    "crit_mult": 2.0,
+    "power": 64374406.605972625,
+    "click_damage": 0.0,
+    "income": 42.0,
+    "income_per_click": 5.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 6778625015.608918,
+   "income": 82.76219678108889,
+   "hp": 40.55178501341267,
+   "reward": 8.478659203399676,
+   "boss": false,
+   "costs": {
+    "power": 17.623416832000007,
+    "rate": 9858.828566324892,
+    "crit": 230584.3009213696,
+    "core": 4.642275147320176e+29,
+    "drone": 18270.322020760614,
+    "tap": 36.62109375
+   },
+   "prestige": 115
+  },
+  {
+   "levels": {
+    "power": 43,
+    "rate": 28,
+    "crit": 9,
+    "core": 45,
+    "drone": 24,
+    "tap": 56
+   },
+   "stage": 45,
+   "clicks": 0,
+   "points": 250,
+   "lifetime": 1581892.5687155363,
+   "stats": {
+    "attack": 178.0,
+    "attack_speed": 3.8000000000000003,
+    "crit_chance": 0.32,
+    "crit_mult": 2.0,
+    "power": 1133549333.713866,
+    "click_damage": 0.0,
+    "income": 24.0,
+    "income_per_click": 57.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 1012087255507.758,
+   "income": 6881.273788766557,
+   "hp": 25307.40104144959,
+   "reward": 2057.182308097177,
+   "boss": false,
+   "costs": {
+    "power": 1307.2991380024475,
+    "rate": 267606.5679467181,
+    "crit": 13743.895347200007,
+    "core": 1.8569100589280704e+30,
+    "drone": 1082.4321688037428,
+    "tap": 4009147.065138294
+   },
+   "prestige": 5
+  },
+  {
+   "levels": {
+    "power": 39,
+    "rate": 7,
+    "crit": 15,
+    "core": 3,
+    "drone": 13,
+    "tap": 49
+   },
+   "stage": 37,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 3811352.41010154,
+   "stats": {
+    "attack": 162.0,
+    "attack_speed": 1.7000000000000002,
+    "crit_chance": 0.49999999999999994,
+    "crit_mult": 2.0,
+    "power": 3.375,
+    "click_damage": 0.0,
+    "income": 13.0,
+    "income_per_click": 50.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 1394.2125,
+   "income": 143.35277712404866,
+   "hp": 6293.204668709691,
+   "reward": 627.4929732441472,
+   "boss": false,
+   "costs": {
+    "power": 830.8122360836074,
+    "rate": 490.32905639062517,
+    "crit": 230584.3009213696,
+    "core": 96000.0,
+    "drone": 192.46697092458768,
+    "tap": 840779.0785948902
+   },
+   "prestige": 8
+  },
+  {
+   "levels": {
+    "power": 58,
+    "rate": 31,
+    "crit": 2,
+    "core": 10,
+    "drone": 28,
+    "tap": 25
+   },
+   "stage": 71,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 23632982888.721424,
+   "stats": {
+    "attack": 238.0,
+    "attack_speed": 4.1,
+    "crit_chance": 0.11,
+    "crit_mult": 2.0,
+    "power": 57.6650390625,
+    "click_damage": 0.0,
+    "income": 28.0,
+    "income_per_click": 26.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 62459.195080078134,
+   "income": 2647.1678583199123,
+   "hp": 2330604.3006772976,
+   "reward": 97539.49451812821,
+   "boss": false,
+   "costs": {
+    "power": 7155.587798876448,
+    "rate": 658412.5096119066,
+    "crit": 512.0000000000001,
+    "core": 1572864000.0,
+    "drone": 2028.355796813894,
+    "tap": 3970.4669402545333
+   },
+   "prestige": 687
+  },
+  {
+   "levels": {
+    "power": 55,
+    "rate": 35,
+    "crit": 8,
+    "core": 45,
+    "drone": 26,
+    "tap": 22
+   },
+   "stage": 49,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 5582.930891465389,
+   "stats": {
+    "attack": 226.0,
+    "attack_speed": 4.5,
+    "crit_chance": 0.29,
+    "crit_mult": 2.0,
+    "power": 83966617.31213821,
+    "click_damage": 0.0,
+    "income": 26.0,
+    "income_per_click": 23.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 110158324250.31349,
+   "income": 12442.031792241314,
+   "hp": 50749.92361161369,
+   "reward": 3724.8152577363953,
+   "boss": false,
+   "costs": {
+    "power": 5093.206056734897,
+    "rate": 2186921.2657541335,
+    "crit": 8589.934592000005,
+    "core": 1.8569100589280704e+30,
+    "drone": 1481.7413958754432,
+    "tap": 2032.8790734103209
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 9,
+    "rate": 14,
+    "crit": 7,
+    "core": 0,
+    "drone": 31,
+    "tap": 53
+   },
+   "stage": 76,
+   "clicks": 0,
+   "points": 3,
+   "lifetime": 344648.5859203719,
+   "stats": {
+    "attack": 42.0,
+    "attack_speed": 2.4000000000000004,
+    "crit_chance": 0.26,
+    "crit_mult": 2.0,
+    "power": 1.15,
+    "click_damage": 0.0,
+    "income": 31.0,
+    "income_per_click": 54.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 146.0592,
+   "income": 36.38012780216097,
+   "hp": 5561646.102699948,
+   "reward": 204866.26359767147,
+   "boss": false,
+   "costs": {
+    "power": 27.730787574501893,
+    "rate": 4007.043059015349,
+    "crit": 5368.709120000002,
+    "core": 1500.0,
+    "drone": 3248.641012802491,
+    "tap": 2052683.2973508062
+   },
+   "prestige": 2
+  },
+  {
+   "levels": {
+    "power": 9,
+    "rate": 26,
+    "crit": 11,
+    "core": 39,
+    "drone": 36,
+    "tap": 20
+   },
+   "stage": 17,
+   "clicks": 2.5,
+   "points": 0,
+   "lifetime": 12876371.549605036,
+   "stats": {
+    "attack": 42.0,
+    "attack_speed": 3.6,
+    "crit_chance": 0.37999999999999995,
+    "crit_mult": 2.0,
+    "power": 7371554.880626675,
+    "click_damage": 0.0,
+    "income": 36.0,
+    "income_per_click": 21.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 1538119155.1720395,
+   "income": 195.979996838538,
+   "hp": 194.0584813245682,
+   "reward": 32.24401261189246,
+   "boss": false,
+   "costs": {
+    "power": 27.730787574501893,
+    "rate": 146834.8795318069,
+    "crit": 35184.372088832024,
+    "core": 4.5334718235548594e+26,
+    "drone": 7122.476607213277,
+    "tap": 1301.0426069826053
+   },
+   "prestige": 16
+  },
+  {
+   "levels": {
+    "power": 55,
+    "rate": 35,
+    "crit": 12,
+    "core": 25,
+    "drone": 25,
+    "tap": 25
+   },
+   "stage": 14,
+   "clicks": 1,
+   "points": 250,
+   "lifetime": 3632.707199032579,
+   "stats": {
+    "attack": 226.0,
+    "attack_speed": 4.5,
+    "crit_chance": 0.41,
+    "crit_mult": 2.0,
+    "power": 340890.7719695717,
+    "click_damage": 0.0,
+    "income": 25.0,
+    "income_per_click": 26.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 488827140.2812067,
+   "income": 119.85785961370843,
+   "hp": 115.15737169285995,
+   "reward": 20.657374105573,
+   "boss": false,
+   "costs": {
+    "power": 5093.206056734897,
+    "rate": 2186921.2657541335,
+    "crit": 56294.99534213123,
+    "core": 1.688849860263936e+18,
+    "drone": 1266.445637500379,
+    "tap": 3970.4669402545333
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 4,
+    "rate": 13,
+    "crit": 14,
+    "core": 10,
+    "drone": 7,
+    "tap": 21
+   },
+   "stage": 77,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 1004.8460672423586,
+   "stats": {
+    "attack": 22.0,
+    "attack_speed": 2.3,
+    "crit_chance": 0.47,
+    "crit_mult": 2.0,
+    "power": 57.6650390625,
+    "click_damage": 0.0,
+    "income": 7.0,
+    "income_per_click": 22.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 4289.240935546874,
+   "income": 160.98348230091514,
+   "hp": 6618358.862212937,
+   "reward": 237644.86577329884,
+   "boss": false,
+   "costs": {
+    "power": 15.735193600000006,
+    "rate": 2968.1800437150728,
+    "crit": 144115.188075856,
+    "core": 1572864000.0,
+    "drone": 75.03105290174322,
+    "tap": 1626.3032587282567
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 9,
+    "rate": 34,
+    "crit": 3,
+    "core": 60,
+    "drone": 23,
+    "tap": 39
+   },
+   "stage": 4,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 336217945.5602576,
+   "stats": {
+    "attack": 42.0,
+    "attack_speed": 4.4,
+    "crit_chance": 0.14,
+    "crit_mult": 2.0,
+    "power": 36768468716.93302,
+    "click_damage": 0.0,
+    "income": 23.0,
+    "income_per_click": 40.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 7746086841533.715,
+   "income": 38.60895999986417,
+   "hp": 20.221908,
+   "reward": 4.682687999999999,
+   "boss": false,
+   "costs": {
+    "power": 27.730787574501893,
+    "rate": 1619941.6783363952,
+    "crit": 819.2000000000002,
+    "core": 1.9938419936773738e+39,
+    "drone": 925.1556998322588,
+    "tap": 90277.96614315167
+   },
+   "prestige": 82
+  },
+  {
+   "levels": {
+    "power": 9,
+    "rate": 40,
+    "crit": 8,
+    "core": 22,
+    "drone": 38,
+    "tap": 23
+   },
+   "stage": 61,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 43695059831.47893,
+   "stats": {
+    "attack": 42.0,
+    "attack_speed": 5.0,
+    "crit_chance": 0.29,
+    "crit_mult": 2.0,
+    "power": 7481.8276426792145,
+    "click_damage": 0.0,
+    "income": 38.0,
+    "income_per_click": 24.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 2026827.1084017993,
+   "income": 44089.93048650349,
+   "hp": 409259.6510312919,
+   "reward": 22110.604095749146,
+   "boss": false,
+   "costs": {
+    "power": 27.730787574501893,
+    "rate": 9806228.080821361,
+    "crit": 8589.934592000005,
+    "core": 2.6388279066624e+16,
+    "drone": 9749.958227614254,
+    "tap": 2541.0988417629014
+   },
+   "prestige": 934
+  },
+  {
+   "levels": {
+    "power": 29,
+    "rate": 30,
+    "crit": 15,
+    "core": 19,
+    "drone": 5,
+    "tap": 9
+   },
+   "stage": 14,
+   "clicks": 2.5,
+   "points": 3,
+   "lifetime": 4604272508.273309,
+   "stats": {
+    "attack": 122.0,
+    "attack_speed": 4.0,
+    "crit_chance": 0.49999999999999994,
+    "crit_mult": 2.0,
+    "power": 2549.3634930610656,
+    "click_damage": 0.0,
+    "income": 5.0,
+    "income_per_click": 10.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 1866134.0769207,
+   "income": 98.84375274200191,
+   "hp": 115.15737169285995,
+   "reward": 20.657374105573,
+   "boss": false,
+   "costs": {
+    "power": 267.4993046509925,
+    "rate": 487712.97008289373,
+    "crit": 230584.3009213696,
+    "core": 412316860416000.0,
+    "drone": 54.811200892499976,
+    "tap": 111.75870895385742
+   },
+   "prestige": 303
+  },
+  {
+   "levels": {
+    "power": 30,
+    "rate": 10,
+    "crit": 0,
+    "core": 13,
+    "drone": 60,
+    "tap": 60
+   },
+   "stage": 68,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 1624083196.2958474,
+   "stats": {
+    "attack": 126.0,
+    "attack_speed": 2.0,
+    "crit_chance": 0.05,
+    "crit_mult": 2.0,
+    "power": 194.6195068359375,
+    "click_damage": 0.0,
+    "income": 60.0,
+    "income_per_click": 61.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 51496.321508789064,
+   "income": 2422.074720059349,
+   "hp": 1383017.4486071034,
+   "reward": 62489.425636383356,
+   "boss": false,
+   "costs": {
+    "power": 299.5992212091116,
+    "rate": 1206.3933521170848,
+    "crit": 200.0,
+    "core": 100663296000.0,
+    "drone": 308383.91204799165,
+    "tap": 9787956.701997787
+   },
+   "prestige": 180
+  },
+  {
+   "levels": {
+    "power": 58,
+    "rate": 1,
+    "crit": 9,
+    "core": 41,
+    "drone": 55,
+    "tap": 5
+   },
+   "stage": 34,
+   "clicks": 2.5,
+   "points": 3,
+   "lifetime": 149391845723.13092,
+   "stats": {
+    "attack": 238.0,
+    "attack_speed": 1.1,
+    "crit_chance": 0.32,
+    "crit_mult": 2.0,
+    "power": 19073898.253621522,
+    "click_damage": 0.0,
+    "income": 55.0,
+    "income_per_click": 6.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 6591481462.893512,
+   "income": 1410.0247639805523,
+   "hp": 3734.487172254779,
+   "reward": 402.0081884021403,
+   "boss": false,
+   "costs": {
+    "power": 7155.587798876448,
+    "rate": 81.0,
+    "crit": 13743.895347200007,
+    "core": 7.253554917687775e+27,
+    "drone": 140657.34148610348,
+    "tap": 45.7763671875
+   },
+   "prestige": 1728
+  },
+  {
+   "levels": {
+    "power": 22,
+    "rate": 14,
+    "crit": 10,
+    "core": 40,
+    "drone": 14,
+    "tap": 39
+   },
+   "stage": 25,
+   "clicks": 0,
+   "points": 250,
+   "lifetime": 4558869740.448033,
+   "stats": {
+    "attack": 94.0,
+    "attack_speed": 2.4000000000000004,
+    "crit_chance": 0.35,
+    "crit_mult": 2.0,
+    "power": 149273986.33269015,
+    "click_damage": 0.0,
+    "income": 14.0,
+    "income_per_click": 40.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 45462885277.48412,
+   "income": 366.364150252076,
+   "hp": 780.3839332914051,
+   "reward": 105.70925112405813,
+   "boss": false,
+   "costs": {
+    "power": 121.00310056204103,
+    "rate": 4007.043059015349,
+    "crit": 21990.23255552001,
+    "core": 1.8133887294219438e+27,
+    "drone": 225.1863559817676,
+    "tap": 90277.96614315167
+   },
+   "prestige": 301
+  },
+  {
+   "levels": {
+    "power": 14,
+    "rate": 12,
+    "crit": 15,
+    "core": 22,
+    "drone": 46,
+    "tap": 1
+   },
+   "stage": 4,
+   "clicks": 1,
+   "points": 250,
+   "lifetime": 215064.76775167944,
+   "stats": {
+    "attack": 62.0,
+    "attack_speed": 2.2,
+    "crit_chance": 0.49999999999999994,
+    "crit_mult": 2.0,
+    "power": 101004.6731761694,
+    "click_damage": 0.0,
+    "income": 46.0,
+    "income_per_click": 2.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 20665556.13184426,
+   "income": 63.6089090872765,
+   "hp": 20.221908,
+   "reward": 4.682687999999999,
+   "boss": false,
+   "costs": {
+    "power": 48.87112285050933,
+    "rate": 2198.651884233387,
+    "crit": 230584.3009213696,
+    "core": 2.6388279066624e+16,
+    "drone": 34236.52275728466,
+    "tap": 18.75
+   },
+   "prestige": 2
+  },
+  {
+   "levels": {
+    "power": 44,
+    "rate": 38,
+    "crit": 11,
+    "core": 28,
+    "drone": 51,
+    "tap": 59
+   },
+   "stage": 45,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 96418.61903485372,
+   "stats": {
+    "attack": 182.0,
+    "attack_speed": 4.800000000000001,
+    "crit_chance": 0.37999999999999995,
+    "crit_mult": 2.0,
+    "power": 85222.69299239293,
+    "click_damage": 0.0,
+    "income": 51.0,
+    "income_per_click": 60.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 102741751.54545316,
+   "income": 6962.648688237031,
+   "hp": 25307.40104144959,
+   "reward": 2057.182308097177,
+   "boss": false,
+   "costs": {
+    "power": 1464.1750345627415,
+    "rate": 5380646.409229827,
+    "crit": 35184.372088832024,
+    "core": 1.080863910568919e+20,
+    "drone": 75061.79706840708,
+    "tap": 7830365.361598229
+   },
+   "prestige": 1
+  },
+  {
+   "levels": {
+    "power": 14,
+    "rate": 30,
+    "crit": 6,
+    "core": 21,
+    "drone": 13,
+    "tap": 30
+   },
+   "stage": 80,
+   "clicks": 2.5,
+   "points": 0,
+   "lifetime": 20666209.913792804,
+   "stats": {
+    "attack": 62.0,
+    "attack_speed": 4.0,
+    "crit_chance": 0.22999999999999998,
+    "crit_mult": 2.0,
+    "power": 4987.885095119476,
+    "click_damage": 0.0,
+    "income": 13.0,
+    "income_per_click": 31.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 1521504.469415245,
+   "income": 49592.31872212738,
+   "hp": 89223896.01510312,
+   "reward": 3709389.20406079,
+   "boss": true,
+   "costs": {
+    "power": 48.87112285050933,
+    "rate": 487712.97008289373,
+    "crit": 3355.443200000001,
+    "core": 6597069766656000.0,
+    "drone": 192.46697092458768,
+    "tap": 12116.90350419474
+   },
+   "prestige": 20
+  },
+  {
+   "levels": {
+    "power": 41,
+    "rate": 22,
+    "crit": 2,
+    "core": 53,
+    "drone": 42,
+    "tap": 7
+   },
+   "stage": 50,
+   "clicks": 2.5,
+   "points": 0,
+   "lifetime": 20058326.73421119,
+   "stats": {
+    "attack": 170.0,
+    "attack_speed": 3.2,
+    "crit_chance": 0.11,
+    "crit_mult": 2.0,
+    "power": 2151972563.2224174,
+    "click_damage": 0.0,
+    "income": 42.0,
+    "income_per_click": 8.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 1299447112576.2246,
+   "income": 144088.0114677836,
+   "hp": 483139.2727825623,
+   "reward": 43207.85698974218,
+   "boss": true,
+   "costs": {
+    "power": 1042.1708689432776,
+    "rate": 44207.31694598101,
+    "crit": 512.0000000000001,
+    "core": 1.2169445762191002e+35,
+    "drone": 18270.322020760614,
+    "tap": 71.52557373046875
+   },
+   "prestige": 20
+  },
+  {
+   "levels": {
+    "power": 11,
+    "rate": 27,
+    "crit": 10,
+    "core": 5,
+    "drone": 51,
+    "tap": 60
+   },
+   "stage": 51,
+   "clicks": 1,
+   "points": 250,
+   "lifetime": 4899755366.412878,
+   "stats": {
+    "attack": 50.0,
+    "attack_speed": 3.7,
+    "crit_chance": 0.35,
+    "crit_mult": 2.0,
+    "power": 102.515625,
+    "click_damage": 0.0,
+    "income": 51.0,
+    "income_per_click": 61.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 25603.277343750004,
+   "income": 1725.1965497678489,
+   "hp": 71866.96682640615,
+   "reward": 5012.111410810092,
+   "boss": false,
+   "costs": {
+    "power": 34.78549993345518,
+    "rate": 198227.0873679393,
+    "crit": 21990.23255552001,
+    "core": 1536000.0,
+    "drone": 75061.79706840708,
+    "tap": 9787956.701997787
+   },
+   "prestige": 313
+  },
+  {
+   "levels": {
+    "power": 5,
+    "rate": 10,
+    "crit": 5,
+    "core": 8,
+    "drone": 1,
+    "tap": 9
+   },
+   "stage": 76,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 319271413.4608268,
+   "stats": {
+    "attack": 26.0,
+    "attack_speed": 2.0,
+    "crit_chance": 0.2,
+    "crit_mult": 2.0,
+    "power": 25.62890625,
+    "click_damage": 0.0,
+    "income": 1.0,
+    "income_per_click": 10.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 1599.2437499999999,
+   "income": 69.90393330874338,
+   "hp": 5561646.102699948,
+   "reward": 204866.26359767147,
+   "boss": false,
+   "costs": {
+    "power": 17.623416832000007,
+    "rate": 1206.3933521170848,
+    "crit": 2097.1520000000005,
+    "core": 98304000.0,
+    "drone": 29.25,
+    "tap": 111.75870895385742
+   },
+   "prestige": 79
+  },
+  {
+   "levels": {
+    "power": 38,
+    "rate": 30,
+    "crit": 11,
+    "core": 9,
+    "drone": 35,
+    "tap": 35
+   },
+   "stage": 17,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 15639148565.157827,
+   "stats": {
+    "attack": 158.0,
+    "attack_speed": 4.0,
+    "crit_chance": 0.37999999999999995,
+    "crit_mult": 2.0,
+    "power": 38.443359375,
+    "click_damage": 0.0,
+    "income": 35.0,
+    "income_per_click": 36.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 33528.7603125,
+   "income": 140.4457056168721,
+   "hp": 194.0584813245682,
+   "reward": 32.24401261189246,
+   "boss": false,
+   "costs": {
+    "power": 741.7966393603638,
+    "rate": 487712.97008289373,
+    "crit": 35184.372088832024,
+    "core": 393216000.0,
+    "drone": 6087.586843772032,
+    "tap": 36977.85493223493
+   },
+   "prestige": 559
+  },
+  {
+   "levels": {
+    "power": 46,
+    "rate": 6,
+    "crit": 4,
+    "core": 27,
+    "drone": 55,
+    "tap": 12
+   },
+   "stage": 28,
+   "clicks": 0,
+   "points": 3,
+   "lifetime": 82227.6978002461,
+   "stats": {
+    "attack": 190.0,
+    "attack_speed": 1.6,
+    "crit_chance": 0.16999999999999998,
+    "crit_mult": 2.0,
+    "power": 65337.397960834576,
+    "click_damage": 0.0,
+    "income": 55.0,
+    "income_per_click": 13.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 23239205.70670964,
+   "income": 604.9000974647063,
+   "hp": 1315.071008641411,
+   "reward": 165.0011472425378,
+   "boss": false,
+   "costs": {
+    "power": 1836.661163355503,
+    "rate": 363.20670843750014,
+    "crit": 1310.7200000000003,
+    "core": 2.7021597764222976e+19,
+    "drone": 140657.34148610348,
+    "tap": 218.27872842550278
+   },
+   "prestige": 1
+  },
+  {
+   "levels": {
+    "power": 32,
+    "rate": 15,
+    "crit": 10,
+    "core": 16,
+    "drone": 34,
+    "tap": 26
+   },
+   "stage": 17,
+   "clicks": 0,
+   "points": 3,
+   "lifetime": 120042770712.71167,
+   "stats": {
+    "attack": 134.0,
+    "attack_speed": 2.5,
+    "crit_chance": 0.35,
+    "crit_mult": 2.0,
+    "power": 755.3669609069824,
+    "click_damage": 0.0,
+    "income": 34.0,
+    "income_per_click": 27.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 341614.7080701828,
+   "income": 141.27690876790882,
+   "hp": 194.0584813245682,
+   "reward": 32.24401261189246,
+   "boss": false,
+   "costs": {
+    "power": 375.8172630847096,
+    "rate": 5409.508129670721,
+    "crit": 21990.23255552001,
+    "core": 6442450944000.0,
+    "drone": 5203.065678437635,
+    "tap": 4963.083675318167
+   },
+   "prestige": 1549
+  },
+  {
+   "levels": {
+    "power": 42,
+    "rate": 37,
+    "crit": 13,
+    "core": 52,
+    "drone": 58,
+    "tap": 56
+   },
+   "stage": 65,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 51470604.66632735,
+   "stats": {
+    "attack": 174.0,
+    "attack_speed": 4.7,
+    "crit_chance": 0.44,
+    "crit_mult": 2.0,
+    "power": 1434648375.4816115,
+    "click_damage": 0.0,
+    "income": 58.0,
+    "income_per_click": 57.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 1689487835715.1611,
+   "income": 133505.5507472409,
+   "hp": 820704.4252839665,
+   "reward": 40034.3300491406,
+   "boss": false,
+   "costs": {
+    "power": 1167.231373216471,
+    "rate": 3985664.006836909,
+    "crit": 90071.99254740997,
+    "core": 3.0423614405477506e+34,
+    "drone": 225278.62666958262,
+    "tap": 4009147.065138294
+   },
+   "prestige": 32
+  },
+  {
+   "levels": {
+    "power": 1,
+    "rate": 28,
+    "crit": 5,
+    "core": 38,
+    "drone": 0,
+    "tap": 49
+   },
+   "stage": 20,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 18257293.286654558,
+   "stats": {
+    "attack": 10.0,
+    "attack_speed": 3.8000000000000003,
+    "crit_chance": 0.2,
+    "crit_mult": 2.0,
+    "power": 4914369.920417783,
+    "click_damage": 0.0,
+    "income": 0.0,
+    "income_per_click": 50.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 224095268.3710509,
+   "income": 1677.5863948444305,
+   "hp": 2616.1551706434234,
+   "reward": 503.2955030985248,
+   "boss": true,
+   "costs": {
+    "power": 11.200000000000001,
+    "rate": 267606.5679467181,
+    "crit": 2097.1520000000005,
+    "core": 1.1333679558887149e+26,
+    "drone": 25.0,
+    "tap": 840779.0785948902
+   },
+   "prestige": 19
+  },
+  {
+   "levels": {
+    "power": 46,
+    "rate": 7,
+    "crit": 1,
+    "core": 20,
+    "drone": 43,
+    "tap": 33
+   },
+   "stage": 68,
+   "clicks": 2.5,
+   "points": 250,
+   "lifetime": 11440691588.155205,
+   "stats": {
+    "attack": 190.0,
+    "attack_speed": 1.7000000000000002,
+    "crit_chance": 0.08,
+    "crit_mult": 2.0,
+    "power": 44890.96585607529,
+    "click_damage": 0.0,
+    "income": 43.0,
+    "income_per_click": 34.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 15659764.529233307,
+   "income": 161051.90248269358,
+   "hp": 1383017.4486071034,
+   "reward": 62489.425636383356,
+   "boss": false,
+   "costs": {
+    "power": 1836.661163355503,
+    "rate": 490.32905639062517,
+    "crit": 320.0,
+    "core": 1649267441664000.0,
+    "drone": 21376.276764289916,
+    "tap": 23665.827156630352
+   },
+   "prestige": 478
+  },
+  {
+   "levels": {
+    "power": 6,
+    "rate": 35,
+    "crit": 1,
+    "core": 15,
+    "drone": 12,
+    "tap": 17
+   },
+   "stage": 6,
+   "clicks": 0,
+   "points": 250,
+   "lifetime": 113648701.9910243,
+   "stats": {
+    "attack": 30.0,
+    "attack_speed": 4.5,
+    "crit_chance": 0.08,
+    "crit_mult": 2.0,
+    "power": 5911.567520141602,
+    "click_damage": 0.0,
+    "income": 12.0,
+    "income_per_click": 18.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 861906.5444366456,
+   "income": 33.001090754013546,
+   "hp": 28.63624391879999,
+   "reward": 6.301024972799997,
+   "boss": false,
+   "costs": {
+    "power": 19.73822685184001,
+    "rate": 2186921.2657541335,
+    "crit": 320.0,
+    "core": 1610612736000.0,
+    "drone": 164.50168455092967,
+    "tap": 666.1338147750939
+   },
+   "prestige": 47
+  },
+  {
+   "levels": {
+    "power": 48,
+    "rate": 4,
+    "crit": 14,
+    "core": 20,
+    "drone": 39,
+    "tap": 32
+   },
+   "stage": 78,
+   "clicks": 2.5,
+   "points": 0,
+   "lifetime": 1716243964.366182,
+   "stats": {
+    "attack": 198.0,
+    "attack_speed": 1.4,
+    "crit_chance": 0.47,
+    "crit_mult": 2.0,
+    "power": 3325.256730079651,
+    "click_damage": 0.0,
+    "income": 39.0,
+    "income_per_click": 33.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 1354988.9133997764,
+   "income": 45220.70819836062,
+   "hp": 7875847.0460333945,
+   "reward": 275668.04429702664,
+   "boss": false,
+   "costs": {
+    "power": 2303.9077633131437,
+    "rate": 199.29037500000007,
+    "crit": 144115.188075856,
+    "core": 1649267441664000.0,
+    "drone": 11407.451126308677,
+    "tap": 18932.661725304286
+   },
+   "prestige": 185
+  },
+  {
+   "levels": {
+    "power": 28,
+    "rate": 32,
+    "crit": 15,
+    "core": 32,
+    "drone": 60,
+    "tap": 15
+   },
+   "stage": 67,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 36307642498.892166,
+   "stats": {
+    "attack": 118.0,
+    "attack_speed": 4.2,
+    "crit_chance": 0.49999999999999994,
+    "crit_mult": 2.0,
+    "power": 431439.8832739892,
+    "click_damage": 0.0,
+    "income": 60.0,
+    "income_per_click": 16.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 320732409.2258836,
+   "income": 177500.2781732339,
+   "hp": 1162199.5366446248,
+   "reward": 53870.19451412359,
+   "boss": false,
+   "costs": {
+    "power": 238.83866486695754,
+    "rate": 888856.887976074,
+    "crit": 230584.3009213696,
+    "core": 2.7670116110564327e+22,
+    "drone": 308383.91204799165,
+    "tap": 426.3256414560601
+   },
+   "prestige": 852
+  },
+  {
+   "levels": {
+    "power": 8,
+    "rate": 26,
+    "crit": 3,
+    "core": 25,
+    "drone": 28,
+    "tap": 20
+   },
+   "stage": 10,
+   "clicks": 2.5,
+   "points": 0,
+   "lifetime": 7162227.22554644,
+   "stats": {
+    "attack": 38.0,
+    "attack_speed": 3.6,
+    "crit_chance": 0.14,
+    "crit_mult": 2.0,
+    "power": 25251.16829404235,
+    "click_damage": 0.0,
+    "income": 28.0,
+    "income_per_click": 21.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 3937970.1977924933,
+   "income": 460.6483006414628,
+   "hp": 459.40306205994943,
+   "reward": 114.08883824094602,
+   "boss": true,
+   "costs": {
+    "power": 24.759631762948114,
+    "rate": 146834.8795318069,
+    "crit": 819.2000000000002,
+    "core": 1.688849860263936e+18,
+    "drone": 2028.355796813894,
+    "tap": 1301.0426069826053
+   },
+   "prestige": 11
+  },
+  {
+   "levels": {
+    "power": 13,
+    "rate": 19,
+    "crit": 3,
+    "core": 57,
+    "drone": 49,
+    "tap": 9
+   },
+   "stage": 47,
+   "clicks": 0,
+   "points": 3,
+   "lifetime": 88205466848.03961,
+   "stats": {
+    "attack": 58.0,
+    "attack_speed": 2.9000000000000004,
+    "crit_chance": 0.14,
+    "crit_mult": 2.0,
+    "power": 12528515266.51051,
+    "click_damage": 0.0,
+    "income": 49.0,
+    "income_per_click": 10.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 2402317745322.858,
+   "income": 9276.147920416122,
+   "hp": 35837.81061479676,
+   "reward": 2768.144513775562,
+   "boss": false,
+   "costs": {
+    "power": 43.63493111652619,
+    "rate": 17967.715062127118,
+    "crit": 819.2000000000002,
+    "core": 3.1153781151208966e+37,
+    "drone": 54833.65992286294,
+    "tap": 111.75870895385742
+   },
+   "prestige": 1328
+  },
+  {
+   "levels": {
+    "power": 29,
+    "rate": 14,
+    "crit": 3,
+    "core": 25,
+    "drone": 56,
+    "tap": 31
+   },
+   "stage": 21,
+   "clicks": 2.5,
+   "points": 0,
+   "lifetime": 28391.90537562858,
+   "stats": {
+    "attack": 122.0,
+    "attack_speed": 2.4000000000000004,
+    "crit_chance": 0.14,
+    "crit_mult": 2.0,
+    "power": 25251.16829404235,
+    "click_damage": 0.0,
+    "income": 56.0,
+    "income_per_click": 32.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 8428637.967204986,
+   "income": 330.5776488106832,
+   "hp": 389.15308163320924,
+   "reward": 58.38227835942888,
+   "boss": false,
+   "costs": {
+    "power": 267.4993046509925,
+    "rate": 4007.043059015349,
+    "crit": 819.2000000000002,
+    "core": 1.688849860263936e+18,
+    "drone": 164569.08953874107,
+    "tap": 15146.129380243427
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 27,
+    "rate": 32,
+    "crit": 12,
+    "core": 21,
+    "drone": 26,
+    "tap": 12
+   },
+   "stage": 46,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 3157602929.2212358,
+   "stats": {
+    "attack": 114.0,
+    "attack_speed": 4.2,
+    "crit_chance": 0.41,
+    "crit_mult": 2.0,
+    "power": 4987.885095119476,
+    "click_damage": 0.0,
+    "income": 26.0,
+    "income_per_click": 13.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 3367361.1307959193,
+   "income": 7763.169326811081,
+   "hp": 30115.80723932501,
+   "reward": 2386.3314773927254,
+   "boss": false,
+   "costs": {
+    "power": 213.24880791692635,
+    "rate": 888856.887976074,
+    "crit": 56294.99534213123,
+    "core": 6597069766656000.0,
+    "drone": 1481.7413958754432,
+    "tap": 218.27872842550278
+   },
+   "prestige": 251
+  },
+  {
+   "levels": {
+    "power": 1,
+    "rate": 21,
+    "crit": 14,
+    "core": 28,
+    "drone": 45,
+    "tap": 1
+   },
+   "stage": 50,
+   "clicks": 1,
+   "points": 3,
+   "lifetime": 40771863.36874546,
+   "stats": {
+    "attack": 10.0,
+    "attack_speed": 3.1,
+    "crit_chance": 0.47,
+    "crit_mult": 2.0,
+    "power": 98006.09694125186,
+    "click_damage": 0.0,
+    "income": 45.0,
+    "income_per_click": 2.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 4466137.837612847,
+   "income": 105902.3461493191,
+   "hp": 483139.2727825623,
+   "reward": 43207.85698974218,
+   "boss": true,
+   "costs": {
+    "power": 11.200000000000001,
+    "rate": 32746.160700726672,
+    "crit": 144115.188075856,
+    "core": 1.080863910568919e+20,
+    "drone": 29261.985262636466,
+    "tap": 18.75
+   },
+   "prestige": 28
+  },
+  {
+   "levels": {
+    "power": 4,
+    "rate": 7,
+    "crit": 7,
+    "core": 56,
+    "drone": 6,
+    "tap": 5
+   },
+   "stage": 34,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 142261766518.06674,
+   "stats": {
+    "attack": 22.0,
+    "attack_speed": 1.7000000000000002,
+    "crit_chance": 0.26,
+    "crit_mult": 2.0,
+    "power": 7262907400.875659,
+    "click_damage": 0.0,
+    "income": 6.0,
+    "income_per_click": 6.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 342257248358.8646,
+   "income": 1352.0272459354658,
+   "hp": 3734.487172254779,
+   "reward": 402.0081884021403,
+   "boss": false,
+   "costs": {
+    "power": 15.735193600000006,
+    "rate": 490.32905639062517,
+    "crit": 5368.709120000002,
+    "core": 7.788445287802241e+36,
+    "drone": 64.12910504422497,
+    "tap": 45.7763671875
+   },
+   "prestige": 1686
+  },
+  {
+   "levels": {
+    "power": 11,
+    "rate": 17,
+    "crit": 4,
+    "core": 52,
+    "drone": 27,
+    "tap": 54
+   },
+   "stage": 34,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 67513405.28342967,
+   "stats": {
+    "attack": 50.0,
+    "attack_speed": 2.7,
+    "crit_chance": 0.16999999999999998,
+    "crit_mult": 2.0,
+    "power": 1434648375.4816115,
+    "click_damage": 0.0,
+    "income": 27.0,
+    "income_per_click": 55.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 226602710907.32053,
+   "income": 1422.0272210601706,
+   "hp": 3734.487172254779,
+   "reward": 402.0081884021403,
+   "boss": false,
+   "costs": {
+    "power": 34.78549993345518,
+    "rate": 9858.828566324892,
+    "crit": 1310.7200000000003,
+    "core": 3.0423614405477506e+34,
+    "drone": 1733.6374331742686,
+    "tap": 2565854.121688508
+   },
+   "prestige": 36
+  },
+  {
+   "levels": {
+    "power": 32,
+    "rate": 36,
+    "crit": 15,
+    "core": 44,
+    "drone": 20,
+    "tap": 5
+   },
+   "stage": 36,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 6727494.744425783,
+   "stats": {
+    "attack": 134.0,
+    "attack_speed": 4.6,
+    "crit_chance": 0.49999999999999994,
+    "crit_mult": 2.0,
+    "power": 55977744.87475881,
+    "click_damage": 0.0,
+    "income": 20.0,
+    "income_per_click": 6.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 51757022911.20199,
+   "income": 1823.1401135780968,
+   "hp": 5288.407284629992,
+   "reward": 540.94221831392,
+   "boss": false,
+   "costs": {
+    "power": 375.8172630847096,
+    "rate": 2952343.7087680805,
+    "crit": 230584.3009213696,
+    "core": 4.642275147320176e+29,
+    "drone": 577.6399790912404,
+    "tap": 45.7763671875
+   },
+   "prestige": 11
+  },
+  {
+   "levels": {
+    "power": 4,
+    "rate": 17,
+    "crit": 0,
+    "core": 40,
+    "drone": 5,
+    "tap": 51
+   },
+   "stage": 34,
+   "clicks": 0,
+   "points": 0,
+   "lifetime": 3977.4324614496254,
+   "stats": {
+    "attack": 22.0,
+    "attack_speed": 2.7,
+    "crit_chance": 0.05,
+    "crit_mult": 2.0,
+    "power": 11057332.320940012,
+    "click_damage": 0.0,
+    "income": 5.0,
+    "income_per_click": 52.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 689645816.8570287,
+   "income": 1345.0031072610136,
+   "hp": 3734.487172254779,
+   "reward": 402.0081884021403,
+   "boss": false,
+   "costs": {
+    "power": 15.735193600000006,
+    "rate": 9858.828566324892,
+    "crit": 200.0,
+    "core": 1.8133887294219438e+27,
+    "drone": 54.811200892499976,
+    "tap": 1313717.310304516
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 55,
+    "rate": 7,
+    "crit": 14,
+    "core": 0,
+    "drone": 21,
+    "tap": 35
+   },
+   "stage": 54,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 2448.2243243367134,
+   "stats": {
+    "attack": 226.0,
+    "attack_speed": 1.7000000000000002,
+    "crit_chance": 0.47,
+    "crit_mult": 2.0,
+    "power": 1.0,
+    "click_damage": 0.0,
+    "income": 21.0,
+    "income_per_click": 36.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 564.774,
+   "income": 93.4327551065432,
+   "hp": 121107.26595021973,
+   "reward": 7823.384652687829,
+   "boss": false,
+   "costs": {
+    "power": 5093.206056734897,
+    "rate": 490.32905639062517,
+    "crit": 144115.188075856,
+    "core": 1500.0,
+    "drone": 675.8387755367513,
+    "tap": 36977.85493223493
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 45,
+    "rate": 15,
+    "crit": 3,
+    "core": 10,
+    "drone": 16,
+    "tap": 3
+   },
+   "stage": 24,
+   "clicks": 0,
+   "points": 3,
+   "lifetime": 455029835.41480315,
+   "stats": {
+    "attack": 186.0,
+    "attack_speed": 2.5,
+    "crit_chance": 0.14,
+    "crit_mult": 2.0,
+    "power": 66.31479492187499,
+    "click_damage": 0.0,
+    "income": 16.0,
+    "income_per_click": 4.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 35153.472788085935,
+   "income": 301.9791653439827,
+   "hp": 655.7848178919371,
+   "reward": 91.12866476211909,
+   "boss": false,
+   "costs": {
+    "power": 1639.8760387102702,
+    "rate": 5409.508129670721,
+    "crit": 819.2000000000002,
+    "core": 1572864000.0,
+    "drone": 308.2576027034416,
+    "tap": 29.296875
+   },
+   "prestige": 95
+  },
+  {
+   "levels": {
+    "power": 33,
+    "rate": 13,
+    "crit": 9,
+    "core": 28,
+    "drone": 32,
+    "tap": 43
+   },
+   "stage": 23,
+   "clicks": 1,
+   "points": 3,
+   "lifetime": 17104504734.093887,
+   "stats": {
+    "attack": 138.0,
+    "attack_speed": 2.3,
+    "crit_chance": 0.32,
+    "crit_mult": 2.0,
+    "power": 98006.09694125186,
+    "click_damage": 0.0,
+    "income": 32.0,
+    "income_per_click": 44.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 41061418.423282415,
+   "income": 337.8522649234163,
+   "hp": 551.0796789007876,
+   "reward": 78.5591937604475,
+   "boss": false,
+   "costs": {
+    "power": 420.91533465487487,
+    "rate": 2968.1800437150728,
+    "crit": 13743.895347200007,
+    "core": 1.080863910568919e+20,
+    "drone": 3800.9099849789136,
+    "tap": 220405.1907791789
+   },
+   "prestige": 584
+  },
+  {
+   "levels": {
+    "power": 16,
+    "rate": 2,
+    "crit": 0,
+    "core": 1,
+    "drone": 46,
+    "tap": 32
+   },
+   "stage": 71,
+   "clicks": 0,
+   "points": 250,
+   "lifetime": 162598.1785504654,
+   "stats": {
+    "attack": 70.0,
+    "attack_speed": 1.2,
+    "crit_chance": 0.05,
+    "crit_mult": 2.0,
+    "power": 20.25,
+    "click_damage": 0.0,
+    "income": 46.0,
+    "income_per_click": 33.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 1786.05,
+   "income": 120.73185031329066,
+   "hp": 2330604.3006772976,
+   "reward": 97539.49451812821,
+   "boss": false,
+   "costs": {
+    "power": 61.30393650367892,
+    "rate": 109.35000000000001,
+    "crit": 200.0,
+    "core": 6000.0,
+    "drone": 34236.52275728466,
+    "tap": 18932.661725304286
+   },
+   "prestige": 1
+  },
+  {
+   "levels": {
+    "power": 28,
+    "rate": 6,
+    "crit": 13,
+    "core": 42,
+    "drone": 31,
+    "tap": 34
+   },
+   "stage": 51,
+   "clicks": 2.5,
+   "points": 3,
+   "lifetime": 1547660224.5906003,
+   "stats": {
+    "attack": 118.0,
+    "attack_speed": 1.6,
+    "crit_chance": 0.44,
+    "crit_mult": 2.0,
+    "power": 28610847.38043228,
+    "click_damage": 0.0,
+    "income": 31.0,
+    "income_per_click": 35.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 7778488299.012886,
+   "income": 16825.02351996255,
+   "hp": 71866.96682640615,
+   "reward": 5012.111410810092,
+   "boss": false,
+   "costs": {
+    "power": 238.83866486695754,
+    "rate": 363.20670843750014,
+    "crit": 90071.99254740997,
+    "core": 2.90142196707511e+28,
+    "drone": 3248.641012802491,
+    "tap": 29582.28394578794
+   },
+   "prestige": 175
+  },
+  {
+   "levels": {
+    "power": 14,
+    "rate": 21,
+    "crit": 6,
+    "core": 53,
+    "drone": 56,
+    "tap": 45
+   },
+   "stage": 18,
+   "clicks": 1,
+   "points": 3,
+   "lifetime": 686969390440.5188,
+   "stats": {
+    "attack": 62.0,
+    "attack_speed": 3.1,
+    "crit_chance": 0.22999999999999998,
+    "crit_mult": 2.0,
+    "power": 2474768447.7057796,
+    "click_damage": 0.0,
+    "income": 56.0,
+    "income_per_click": 46.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 585050109648.3325,
+   "income": 226.67684860194368,
+   "hp": 230.92959277623612,
+   "reward": 37.40305462979526,
+   "boss": false,
+   "costs": {
+    "power": 48.87112285050933,
+    "rate": 32746.160700726672,
+    "crit": 3355.443200000001,
+    "core": 1.2169445762191002e+35,
+    "drone": 164569.08953874107,
+    "tap": 344383.110592467
+   },
+   "prestige": 3706
+  },
+  {
+   "levels": {
+    "power": 53,
+    "rate": 8,
+    "crit": 0,
+    "core": 4,
+    "drone": 40,
+    "tap": 47
+   },
+   "stage": 33,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 3152.171128652012,
+   "stats": {
+    "attack": 218.0,
+    "attack_speed": 1.8,
+    "crit_chance": 0.05,
+    "crit_mult": 2.0,
+    "power": 5.0625,
+    "click_damage": 0.0,
+    "income": 40.0,
+    "income_per_click": 48.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 2085.85125,
+   "income": 280.0493977545442,
+   "hp": 3138.2245144998146,
+   "reward": 346.5587831052934,
+   "boss": false,
+   "costs": {
+    "power": 4060.2726855348346,
+    "rate": 661.9442261273441,
+    "crit": 200.0,
+    "core": 384000.0,
+    "drone": 13346.71781778115,
+    "tap": 538098.6103007297
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 42,
+    "rate": 24,
+    "crit": 9,
+    "core": 38,
+    "drone": 15,
+    "tap": 44
+   },
+   "stage": 38,
+   "clicks": 0,
+   "points": 250,
+   "lifetime": 46576.650898716056,
+   "stats": {
+    "attack": 174.0,
+    "attack_speed": 3.4000000000000004,
+    "crit_chance": 0.32,
+    "crit_mult": 2.0,
+    "power": 66343993.92564007,
+    "click_damage": 0.0,
+    "income": 15.0,
+    "income_per_click": 45.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 51808820984.45944,
+   "income": 2441.3049941441213,
+   "hp": 7488.913555764532,
+   "reward": 727.8918489632106,
+   "boss": false,
+   "costs": {
+    "power": 1167.231373216471,
+    "rate": 80567.8351340504,
+    "crit": 13743.895347200007,
+    "core": 1.1333679558887149e+26,
+    "drone": 263.468036498668,
+    "tap": 275506.48847397364
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 17,
+    "rate": 28,
+    "crit": 0,
+    "core": 16,
+    "drone": 23,
+    "tap": 21
+   },
+   "stage": 71,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 2041.834377298858,
+   "stats": {
+    "attack": 74.0,
+    "attack_speed": 3.8000000000000003,
+    "crit_chance": 0.05,
+    "crit_mult": 2.0,
+    "power": 656.8408355712891,
+    "click_damage": 0.0,
+    "income": 23.0,
+    "income_per_click": 22.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 193938.82511077885,
+   "income": 7963.957737890147,
+   "hp": 2330604.3006772976,
+   "reward": 97539.49451812821,
+   "boss": false,
+   "costs": {
+    "power": 68.66040888412039,
+    "rate": 267606.5679467181,
+    "crit": 200.0,
+    "core": 6442450944000.0,
+    "drone": 925.1556998322588,
+    "tap": 1626.3032587282567
+   },
+   "prestige": 0
+  },
+  {
+   "levels": {
+    "power": 56,
+    "rate": 19,
+    "crit": 6,
+    "core": 22,
+    "drone": 11,
+    "tap": 0
+   },
+   "stage": 43,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 18697891.984081976,
+   "stats": {
+    "attack": 230.0,
+    "attack_speed": 2.9000000000000004,
+    "crit_chance": 0.22999999999999998,
+    "crit_mult": 2.0,
+    "power": 7481.8276426792145,
+    "click_damage": 0.0,
+    "income": 11.0,
+    "income_per_click": 1.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 6138166.216330455,
+   "income": 5059.09010387237,
+   "hp": 17871.19627247341,
+   "reward": 1528.821572604918,
+   "boss": false,
+   "costs": {
+    "power": 5704.3907835430855,
+    "rate": 17967.715062127118,
+    "crit": 3355.443200000001,
+    "core": 2.6388279066624e+16,
+    "drone": 140.59973038540997,
+    "tap": 15.0
+   },
+   "prestige": 19
+  },
+  {
+   "levels": {
+    "power": 32,
+    "rate": 12,
+    "crit": 7,
+    "core": 32,
+    "drone": 49,
+    "tap": 0
+   },
+   "stage": 12,
+   "clicks": 1,
+   "points": 0,
+   "lifetime": 19714.52289992867,
+   "stats": {
+    "attack": 134.0,
+    "attack_speed": 2.2,
+    "crit_chance": 0.26,
+    "crit_mult": 2.0,
+    "power": 431439.8832739892,
+    "click_damage": 0.0,
+    "income": 49.0,
+    "income_per_click": 1.0,
+    "income_mult": 1.0,
+    "enemy_reward_mult": 1.0
+   },
+   "dps": 160257481.76235676,
+   "income": 101.1725603566935,
+   "hp": 81.32008452288679,
+   "reward": 15.351794073701694,
+   "boss": false,
+   "costs": {
+    "power": 375.8172630847096,
+    "rate": 2198.651884233387,
+    "crit": 5368.709120000002,
+    "core": 2.7670116110564327e+22,
+    "drone": 54833.65992286294,
+    "tap": 15.0
+   },
+   "prestige": 0
+  }
+ ]
+}

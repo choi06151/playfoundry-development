@@ -1,0 +1,12 @@
+{
+  "name": "com.artstudio.importer",
+  "displayName": "Art Studio Importer",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "Imports AI Game Art Studio asset packages: models, humanoid avatars, clips, materials, LODs, animator controllers, prefabs, sprites and atlases.",
+  "dependencies": {
+    "com.unity.2d.sprite": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0"
+  }
+}

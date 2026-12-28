@@ -1,0 +1,1 @@
+{ "name": "AIGS.Signals.AudioStudio", "rootNamespace": "AIGameStudio.Signals", "references": ["AIGS.Signals", "AIGS.Audio", "AIGS.Audio.Core"], "autoReferenced": true, "defineConstraints": ["AIGS_AUDIOSTUDIO"], "versionDefines": [{ "name": "com.aigamestudio.audio", "expression": "", "define": "AIGS_AUDIOSTUDIO" }] }

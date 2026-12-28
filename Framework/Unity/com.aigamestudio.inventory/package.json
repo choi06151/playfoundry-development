@@ -1,0 +1,8 @@
+{
+  "name": "com.aigamestudio.inventory",
+  "version": "0.1.0",
+  "displayName": "AIGS Inventory",
+  "description": "Items, equipment, modular parts, synergies, loot, crafting.",
+  "unity": "6000.0",
+  "dependencies": {"com.aigamestudio.foundation": "0.1.0"}
+}

@@ -1,0 +1,15 @@
+{
+  "kit_id": "action3d",
+  "name": "3D Action Arena",
+  "genre": ["action", "third_person"],
+  "dimension": "3D",
+  "description": "Third-person arena fight: camera-relative movement, dash, combo and a cooldown skill against waves of enemies that navigate, announce attacks and take turns.",
+  "modules": ["foundation", "gameplay", "combat", "ai", "signals"],
+  "features": ["camera-relative movement, sprint, jump, dash", "orbit camera with collision", "combo and area skill", "enemies with NavMesh chase, telegraph and attack turns", "waves from a threat budget", "adaptive difficulty", "restart"],
+  "platforms": ["windows", "webgl"],
+  "layers": ["Player", "Enemy"],
+  "unity_packages": {"com.unity.ai.navigation": "2.0.14"},
+  "data": {"arena": "Assets/Game/Data/arena.json", "signals": "Assets/Game/Data/signals.json"},
+  "accepts": {"ui": {"scene": "Assets/Game/Scenes/Action3D.unity", "keys": {"q": "LMB", "w": "RMB", "e": "Shift", "r": "Space"}}, "audio": {"scene": "Assets/Game/Scenes/Action3D.unity"}, "world_map": {"scene": "Assets/Game/Scenes/Action3D.unity", "bind": {"player_spawn": "player"}, "bind_offset": [0, 0.1, 0], "disable": ["arena"], "bake_navmesh": true}},
+  "extend": ["Edit arena.json for waves, enemies and the skill", "Give EnemyActor.visual or the player's Visual object an Art Studio prefab; add an Animator bridge there", "Integrate a World Studio map; spawn points come from its markers"]
+}

@@ -1,0 +1,210 @@
+[
+ {
+  "knowledge_id": "cc-grounded-high-fps",
+  "title": "CharacterController.isGrounded drops out at high frame rates",
+  "category": "troubleshooting",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "package_version": "",
+  "topics": [
+   "character",
+   "input",
+   "physics"
+  ],
+  "description": "isGrounded was false in many frames while standing still, so jump presses were lost. Keep a short grace time after the last contact.",
+  "applicable_conditions": "",
+  "implementation_example": "",
+  "advantages": [],
+  "disadvantages": [],
+  "known_failure_cases": [
+   "jump press does nothing now and then"
+  ],
+  "source": "이 Studio의 실행 기록",
+  "verification_status": "verified_by_run",
+  "test_results": "kit_action3d: 1896 frames, 890 not grounded before the fix; 0 after",
+  "related_skills": [],
+  "related_modules": [
+   "gameplay"
+  ],
+  "added": "2026-12-28"
+ },
+ {
+  "knowledge_id": "jump-height-frame-rate",
+  "title": "Integrate vertical speed with the mean of old and new speed",
+  "category": "pattern",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "package_version": "",
+  "topics": [
+   "character",
+   "physics"
+  ],
+  "description": "Explicit Euler makes jump height depend on the frame rate. Move with (old + new) / 2 speed.",
+  "applicable_conditions": "",
+  "implementation_example": "",
+  "advantages": [],
+  "disadvantages": [],
+  "known_failure_cases": [],
+  "source": "이 Studio의 실행 기록",
+  "verification_status": "verified_by_run",
+  "test_results": "measured 0.93 m instead of 1.3 m before; 1.3 m at 250 and 20 frames per second after",
+  "related_skills": [],
+  "related_modules": [
+   "gameplay"
+  ],
+  "added": "2026-12-28"
+ },
+ {
+  "knowledge_id": "test-sample-fixed-frame",
+  "title": "Measure heights and peaks in tests with a fixed frame time",
+  "category": "testing",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "package_version": "",
+  "topics": [
+   "testing"
+  ],
+  "description": "A test that samples once per frame can miss the peak of a jump when a frame is long, for example while another editor runs. Set Time.captureDeltaTime for the measurement.",
+  "applicable_conditions": "",
+  "implementation_example": "",
+  "advantages": [],
+  "disadvantages": [],
+  "known_failure_cases": [],
+  "source": "이 Studio의 실행 기록",
+  "verification_status": "verified_by_run",
+  "test_results": "kit_action3d: 1.03 m measured under load; 8/8 with captureDeltaTime 0.004",
+  "related_skills": [],
+  "related_modules": [],
+  "added": "2026-12-28"
+ },
+ {
+  "knowledge_id": "unreal-non-ascii-path",
+  "title": "Unreal C++ builds fail below folders with non-ASCII names",
+  "category": "build",
+  "engine": "unreal",
+  "engine_version": "5.8.4",
+  "package_version": "",
+  "topics": [
+   "unreal",
+   "build"
+  ],
+  "description": "The compiler under Unreal Build Accelerator cannot open precompiled headers (C1083). Build through a junction with an ASCII path.",
+  "applicable_conditions": "",
+  "implementation_example": "",
+  "advantages": [],
+  "disadvantages": [],
+  "known_failure_cases": [
+   "C1083 cannot open precompiled header file"
+  ],
+  "source": "이 Studio의 실행 기록",
+  "verification_status": "verified_by_run",
+  "test_results": "UE 5.8.4: failed in the Korean folder, succeeded through the junction",
+  "related_skills": [],
+  "related_modules": [],
+  "added": "2026-12-28"
+ },
+ {
+  "knowledge_id": "unreal-test-world",
+  "title": "Characters without a controller do not walk in Unreal automation tests",
+  "category": "testing",
+  "engine": "unreal",
+  "engine_version": "5.8.4",
+  "package_version": "",
+  "topics": [
+   "unreal",
+   "testing"
+  ],
+  "description": "A spawned ACharacter has movement mode None. Call SetDefaultMovementMode, and begin play with AWorldSettings::NotifyBeginPlay when there is no game mode. Do not call TickComponent on an unregistered component.",
+  "applicable_conditions": "",
+  "implementation_example": "",
+  "advantages": [],
+  "disadvantages": [],
+  "known_failure_cases": [
+   "Assertion failed: bRegistered"
+  ],
+  "source": "이 Studio의 실행 기록",
+  "verification_status": "verified_by_run",
+  "test_results": "UE 5.8.4: 4/4 automation tests after the fix",
+  "related_skills": [],
+  "related_modules": [],
+  "added": "2026-12-28"
+ },
+ {
+  "knowledge_id": "unreal-script-argument-escape",
+  "title": "Unreal reads \\u in a script argument as a unicode escape",
+  "category": "troubleshooting",
+  "engine": "unreal",
+  "engine_version": "5.8.4",
+  "package_version": "",
+  "topics": [
+   "unreal",
+   "tooling"
+  ],
+  "description": "Pass forward slashes to -script=, and give the script its output path through an environment variable.",
+  "applicable_conditions": "",
+  "implementation_example": "",
+  "advantages": [],
+  "disadvantages": [],
+  "known_failure_cases": [],
+  "source": "이 Studio의 실행 기록",
+  "verification_status": "verified_by_run",
+  "test_results": "UE 5.8.4: script path was corrupted with backslashes",
+  "related_skills": [],
+  "related_modules": [],
+  "added": "2026-12-28"
+ },
+ {
+  "knowledge_id": "netcode-transport-asmdef",
+  "title": "An assembly that uses UnityTransport also needs Unity.Networking.Transport",
+  "category": "troubleshooting",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "package_version": "",
+  "topics": [
+   "network",
+   "build"
+  ],
+  "description": "SetConnectionData has an overload with NetworkEndpoint, so the reference is needed even when that overload is not used.",
+  "applicable_conditions": "",
+  "implementation_example": "",
+  "advantages": [],
+  "disadvantages": [],
+  "known_failure_cases": [
+   "CS0012 NetworkEndpoint"
+  ],
+  "source": "이 Studio의 실행 기록",
+  "verification_status": "verified_by_run",
+  "test_results": "Netcode for GameObjects 2.13.1: CS0012 before, host and client tests passed after",
+  "related_skills": [],
+  "related_modules": [
+   "net"
+  ],
+  "added": "2026-12-28"
+ },
+ {
+  "knowledge_id": "android-non-ascii-path",
+  "title": "Unity Android builds refuse non-ASCII project paths",
+  "category": "build",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "package_version": "",
+  "topics": [
+   "android",
+   "build"
+  ],
+  "description": "Build through a junction with an ASCII path. Link the folder that contains every relative package reference, not only the project.",
+  "applicable_conditions": "",
+  "implementation_example": "",
+  "advantages": [],
+  "disadvantages": [],
+  "known_failure_cases": [
+   "UnityException: Invalid project path"
+  ],
+  "source": "이 Studio의 실행 기록",
+  "verification_status": "verified_by_run",
+  "test_results": "APK built 2026-12-28; linking only the project broke file: package references",
+  "related_skills": [],
+  "related_modules": [],
+  "added": "2026-12-28"
+ }
+]

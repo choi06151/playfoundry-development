@@ -1,0 +1,1 @@
+{ "name": "AIGS.Persistence.Unity", "rootNamespace": "AIGameStudio.Persistence", "references": ["AIGS.Persistence"], "autoReferenced": true }

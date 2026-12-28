@@ -1,0 +1,105 @@
+[
+  {
+    "knowledge_id": "composition-over-inheritance",
+    "title": "Compose small components",
+    "category": "architecture",
+    "engine": "any",
+    "engine_version": "",
+    "package_version": "",
+    "topics": [
+      "architecture"
+    ],
+    "description": "Prefer several small components over a class tree. A tree is fine for one shallow family with shared code.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [
+      "Parts are reusable and testable"
+    ],
+    "disadvantages": [
+      "Wiring must be visible, for example in a scene spec"
+    ],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록: 모든 키트가 이 구조",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 키트 3종 PlayMode 19개 통과",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "events-local",
+    "title": "Events belong to their owner",
+    "category": "architecture",
+    "engine": "any",
+    "engine_version": "",
+    "package_version": "",
+    "topics": [
+      "architecture"
+    ],
+    "description": "Expose C# events on the object that knows the fact. A global event bus hides who depends on whom and survives scenes.",
+    "applicable_conditions": "One sender, a few receivers in the same scene",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [
+      "Subscribers must release"
+    ],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록: 설계 결정",
+    "verification_status": "candidate",
+    "test_results": "",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "di-when",
+    "title": "When a DI container pays off",
+    "category": "architecture",
+    "engine": "any",
+    "engine_version": "",
+    "package_version": "",
+    "topics": [
+      "architecture"
+    ],
+    "description": "A small game is wired in one bootstrap. A container helps when many scenes share many services with different lifetimes.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [
+      "Lifetimes are explicit"
+    ],
+    "disadvantages": [
+      "One more thing to learn; errors appear at run time"
+    ],
+    "known_failure_cases": [],
+    "source": "https://github.com/hadashiA/VContainer",
+    "verification_status": "community",
+    "test_results": "",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "ecs-when",
+    "title": "When DOTS pays off",
+    "category": "architecture",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "architecture",
+      "performance"
+    ],
+    "description": "Consider entities, jobs and Burst when thousands of similar objects are measured to be the bottleneck. Below that, pooled GameObjects are simpler to build and debug.",
+    "applicable_conditions": "Profiler shows script or transform cost of thousands of objects",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록: 설계 결정",
+    "verification_status": "candidate",
+    "test_results": "",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "name": "com.aigamestudio.gameplay",
+  "version": "0.1.0",
+  "displayName": "AIGS Gameplay",
+  "description": "2D and 3D character motors, input buffer, cameras, interaction.",
+  "unity": "6000.0",
+  "dependencies": {"com.aigamestudio.foundation": "0.1.0", "com.unity.inputsystem": "1.20.0", "com.unity.modules.physics": "1.0.0", "com.unity.modules.physics2d": "1.0.0"}
+}

@@ -1,0 +1,1 @@
+{ "name": "AIGS.Combat.Unity", "rootNamespace": "AIGameStudio.Combat", "references": ["AIGS.Foundation", "AIGS.Foundation.Unity", "AIGS.Combat"], "autoReferenced": true }

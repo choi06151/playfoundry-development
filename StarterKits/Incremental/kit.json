@@ -1,0 +1,13 @@
+{
+  "kit_id": "incremental",
+  "name": "Incremental Laser",
+  "genre": ["incremental", "idle"],
+  "dimension": "2D",
+  "description": "A turret fires a laser at falling enemies. Upgrades, stages with bosses, modular laser parts, offline income, prestige, saving, large numbers.",
+  "modules": ["foundation", "progression", "combat", "inventory", "persistence", "signals"],
+  "features": ["auto attack", "tap income", "upgrades with bulk buy", "stages and bosses", "modular parts with synergy", "offline reward", "prestige", "autosave with backup", "large numbers"],
+  "platforms": ["windows", "webgl", "android"],
+  "data": {"growth": "Assets/Game/Data/growth.json", "parts": "Assets/Game/Data/parts.json", "signals": "Assets/Game/Data/signals.json"},
+  "accepts": {"ui": {"scene": "Assets/Game/Scenes/Incremental.unity"}, "audio": {"scene": "Assets/Game/Scenes/Incremental.unity"}, "simulations.growth": "Assets/Game/Data/growth.json"},
+  "extend": ["Replace Assets/Game/Data/growth.json with simulations.growth of a Design Studio game_spec.json", "Add parts in parts.json; no code change is needed", "Replace LaserView and EnemyView for real art; GrowthGame stays unchanged"]
+}

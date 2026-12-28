@@ -1,0 +1,1 @@
+{ "name": "AIGS.Foundation.Unity", "rootNamespace": "AIGameStudio.Foundation", "references": ["AIGS.Foundation"], "autoReferenced": true }

@@ -1,0 +1,9 @@
+{
+  "name": "com.aigamestudio.net",
+  "version": "0.1.0",
+  "displayName": "AIGS Net",
+  "description": "Optional multiplayer layer on Netcode for GameObjects: sessions with approval and reconnection, predicted movement, server-side health, match flow, lag compensation.",
+  "unity": "6000.0",
+  "dependencies": {"com.aigamestudio.foundation": "0.1.0", "com.unity.netcode.gameobjects": "2.13.1", "com.unity.transport": "2.7.4"},
+  "license": "UNLICENSED"
+}

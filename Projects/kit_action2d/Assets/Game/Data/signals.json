@@ -1,0 +1,14 @@
+{
+ "signals_version": "1.0",
+ "state": ["player.hp", "player.hp_max", "player.hp01", "run.time", "run.damage", "boss.name", "boss.hp01", "boss.warning", "skills.q.icon", "skills.q.remaining", "skills.q.cooldown", "skills.w.icon", "skills.w.remaining", "skills.w.cooldown", "skills.e.icon", "skills.e.remaining", "skills.e.cooldown", "result.title", "result.sub", "result.boss_left", "combat_intensity"],
+ "lists": [
+  {"key": "player.dodges", "fields": ["id", "color"]},
+  {"key": "boss.phases", "fields": ["id", "color"]},
+  {"key": "result.stats", "fields": ["id", "name", "value", "delta"]}
+ ],
+ "reads": ["settings.shake"],
+ "commands": ["use_skill", "retry", "continue", "quit"],
+ "screens": ["result"],
+ "cues": ["combat.sword.swing", "combat.enemy.hit", "combat.hit.critical", "combat.enemy.destroy", "combat.danger.cue", "combat.boss.attack", "combat.boss.phase", "combat.player.hurt", "combat.player.death", "movement.dash", "movement.dodge", "movement.jump", "movement.land", "reward.victory", "reward.defeat", "reward.retry"],
+ "texts": ["@result.victory", "@result.defeat", "@stat.time", "@stat.dealt", "@stat.taken"]
+}

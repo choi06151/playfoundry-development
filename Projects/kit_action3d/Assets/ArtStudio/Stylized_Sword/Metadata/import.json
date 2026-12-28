@@ -1,0 +1,23 @@
+{
+  "schema": "artstudio/import@1",
+  "asset": "Stylized_Sword",
+  "asset_type": "weapon",
+  "model": {
+    "files": [
+      "Models/Stylized_Sword.fbx",
+      "Models/Stylized_Sword.glb"
+    ],
+    "humanoid": false,
+    "lod_count": 1,
+    "height": 1.3
+  },
+  "textures": {
+    "basecolor": "Textures/Stylized_Sword_basecolor.png",
+    "orm": "Textures/Stylized_Sword_orm.png",
+    "metallic_smoothness": "Textures/Stylized_Sword_metallic_smoothness.png",
+    "emission": "Textures/Stylized_Sword_emission.png"
+  },
+  "emission_strength": 0.3,
+  "texture_point_filter": false,
+  "clips": []
+}

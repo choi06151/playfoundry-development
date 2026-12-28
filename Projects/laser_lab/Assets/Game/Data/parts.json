@@ -1,0 +1,19 @@
+{
+  "slots": ["core"],
+  "items": [
+    {"id": "core_basic", "name": "Basic Core", "slot": "core", "sockets": ["lens", "lens", "coil"]},
+    {"id": "core_heavy", "name": "Heavy Core", "slot": "core", "rarity": "rare", "sockets": ["lens", "lens", "lens", "coil"], "modifiers": [{"stat": "damage", "op": "Multiply", "value": 1.3}, {"stat": "rate", "op": "Multiply", "value": 0.85}]},
+    {"id": "lens_red", "name": "Red Lens", "slot": "lens", "tags": ["fire"], "modifiers": [{"stat": "damage", "op": "Percent", "value": 0.25}]},
+    {"id": "lens_split", "name": "Split Lens", "slot": "lens", "rarity": "rare", "tags": ["prism"], "modifiers": [{"stat": "beams", "op": "Add", "value": 1}, {"stat": "damage", "op": "Multiply", "value": 0.8}]},
+    {"id": "coil_fast", "name": "Fast Coil", "slot": "coil", "modifiers": [{"stat": "rate", "op": "Percent", "value": 0.3}]}
+  ],
+  "synergies": [{"id": "inferno", "tag": "fire", "count": 2, "modifiers": [{"stat": "damage", "op": "Multiply", "value": 1.25}]}],
+  "start_mounted": {"core": "core_basic"},
+  "achievements": [
+    {"id": "kill_50", "name": "Defeat 50 enemies", "metric": "kills", "target": 50, "reward": 200},
+    {"id": "stage_5", "name": "Reach stage 5", "metric": "stage", "target": 5, "reward": 300},
+    {"id": "buy_20", "name": "Buy 20 upgrades", "metric": "upgrades", "target": 20, "reward": 500}
+  ],
+  "overdrive": {"max_heat": 100, "heat_per_pulse": 2, "duration_seconds": 6, "rate_multiplier": 3, "overheat_seconds": 2, "overheat_rate_multiplier": 0.5},
+  "boss_drops": [{"item": "", "weight": 4}, {"item": "lens_red", "weight": 3}, {"item": "coil_fast", "weight": 2}, {"item": "lens_split", "weight": 1}, {"item": "core_heavy", "weight": 0.5}]
+}

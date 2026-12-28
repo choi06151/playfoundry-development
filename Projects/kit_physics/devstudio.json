@@ -1,0 +1,17 @@
+{
+  "project_id": "kit_physics",
+  "title": "Marble Incremental",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "dimension": "2D",
+  "kit": "physics_incremental",
+  "modules": [
+    "feedback",
+    "foundation",
+    "persistence",
+    "progression",
+    "signals",
+    "tools"
+  ],
+  "created": "2026-12-28T01:16:22+00:00"
+}

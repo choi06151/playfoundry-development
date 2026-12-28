@@ -1,0 +1,13 @@
+{
+  "kit_id": "physics_incremental",
+  "name": "Marble Incremental",
+  "genre": ["incremental", "idle", "physics", "web"],
+  "dimension": "2D",
+  "description": "Tap to drop marbles through pegs; every hit and every bin pays. Upgrades buy marble value, automatic drops, golden marbles and a bin bonus. Saves in the browser.",
+  "modules": ["foundation", "progression", "persistence", "feedback", "signals"],
+  "features": ["tap to drop", "collision rewards", "automation", "upgrades", "pooled physics objects", "save"],
+  "platforms": ["webgl", "windows"],
+  "data": {"growth": "Assets/Game/Data/growth.json", "signals": "Assets/Game/Data/signals.json"},
+  "accepts": {"ui": {"scene": "Assets/Game/Scenes/Marbles.unity"}, "audio": {"scene": "Assets/Game/Scenes/Marbles.unity"}, "simulations.growth": "Assets/Game/Data/growth.json"},
+  "extend": ["income_per_click = value of a peg hit, attack_speed = automatic drops per second, crit_chance / crit_mult = golden marbles, income_mult = bin bonus"]
+}

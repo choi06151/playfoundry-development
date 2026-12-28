@@ -1,0 +1,35 @@
+# Settings of Development Studio. No secrets here.
+
+[unity]
+version = "6000.3.22f1"          # default for new projects
+batch_timeout_seconds = 1800
+test_timeout_seconds = 1200
+min_free_disk_mb = 2500          # builds and imports stop before the disk is full
+
+[unreal]
+root = "C:/Program Files/Epic Games/UE_5.8"
+
+[agents]
+provider = "claude_cli"          # separate headless Claude processes with your signed-in account
+model = "sonnet"
+max_parallel = 2
+timeout_seconds = 900
+
+[agents.models]                  # the reviewer uses another model than the author
+code-review = "opus"
+
+[budget]                         # one run; reaching a limit stops the run and keeps its state
+max_calls = 20
+max_usd = 6.0
+max_seconds = 3600
+max_repairs = 3                  # compile or test repair rounds per feature
+
+[studios]                        # other studios; missing ones are reported, never faked
+core = "../코어 파이프라인"
+design = "../게임 디자인 파이프라인"
+art = "../AI 애셋 생성 파이프라인"
+world = "../레벨 디자인 생성용 파이프 라인"
+ui = "../게임 UI 파이프라인"
+audio = "../AI 오디오 파이프라인"
+qa = "../AI QA 파이프라인"
+marketing = "../AI 마카팅 파이프라인"

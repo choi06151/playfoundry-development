@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the engine-free part of the framework and its tests without Unity, in seconds. Unity runs the same files as EditMode tests. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Framework/Unity/*/Runtime/Core/**/*.cs" LinkBase="Runtime" />
+    <Compile Include="../../Framework/Unity/*/Tests/Core/**/*.cs" LinkBase="Tests" />
+    <Compile Include="Parity/**/*.cs" />
+    <Compile Include="../../Framework/Unity/com.aigamestudio.progression/Runtime/Unity/GrowthJson.cs" LinkBase="Runtime" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+</Project>

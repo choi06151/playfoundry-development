@@ -1,0 +1,14 @@
+{
+  "kit_id": "action2d",
+  "name": "2D Action Boss",
+  "genre": ["action", "boss_rush", "platformer"],
+  "dimension": "2D",
+  "description": "Side-view character with jump, double jump, dash and a three-hit combo against patrol enemies and a two-phase boss with announced attacks, slow motion on perfect dodge, restart.",
+  "modules": ["foundation", "gameplay", "combat", "ai", "signals"],
+  "features": ["run, jump, double jump, dash", "three-hit combo", "invincibility frames and knockback", "patrol and chase enemy", "boss with patterns, telegraphs and phases", "perfect dodge slow motion", "hit stop, flash, shake", "death and restart"],
+  "platforms": ["windows", "webgl"],
+  "layers": ["Ground", "Player", "Enemy"],
+  "data": {"boss": "Assets/Game/Data/boss.json", "signals": "Assets/Game/Data/signals.json"},
+  "accepts": {"ui": {"scene": "Assets/Game/Scenes/Action2D.unity", "keys": {"q": "LMB", "w": "Space", "e": "Shift"}}, "audio": {"scene": "Assets/Game/Scenes/Action2D.unity"}},
+  "extend": ["Edit boss.json to add phases or change timings; the game refuses telegraphs shorter than 0.35 s", "A new attack needs one case in BossActor.Begin", "Replace sprites on the Visual child objects; colliders and rules stay"]
+}

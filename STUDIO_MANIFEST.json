@@ -1,0 +1,4083 @@
+{
+  "manifest_version": "1.0.0",
+  "studio_id": "development-studio",
+  "name": "AI Game Development Studio",
+  "version": "0.1.0",
+  "description": "게임 기획 명세를 실행되고 시험된 Unity 게임으로 만들고, 검증된 코드를 다음 게임에 다시 쓴다.",
+  "development_status": "development",
+  "protocols": [
+    "cli",
+    "mcp",
+    "rest"
+  ],
+  "supported_schema_versions": {
+    "game_spec": "^1",
+    "job_request": "^1",
+    "job_result": "^1",
+    "studio_manifest": "^1"
+  },
+  "launch": {
+    "adapter": "cli",
+    "executables": {
+      "python": "{studio_root}/.venv/Scripts/python.exe"
+    },
+    "mcp": {
+      "command": "uv",
+      "args": [
+        "run",
+        "devstudio",
+        "mcp"
+      ]
+    },
+    "rest": {
+      "command": "uv run devstudio serve",
+      "base_url": "http://127.0.0.1:8750"
+    }
+  },
+  "capabilities": [
+    {
+      "id": "development.create_game_project",
+      "name": "프로젝트 생성",
+      "description": "Create a Unity project with the chosen framework modules, render pipeline and input settings.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Title"
+          },
+          "modules": {
+            "default": [
+              "foundation"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Modules",
+            "type": "array"
+          },
+          "dimension": {
+            "default": "3D",
+            "enum": [
+              "2D",
+              "3D"
+            ],
+            "title": "Dimension",
+            "type": "string"
+          },
+          "embed": {
+            "default": false,
+            "title": "Embed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "create_game_project",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "project"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.analyze_game_project",
+      "name": "프로젝트 분석",
+      "description": "Read any Unity project without starting Unity: packages, assemblies, types, scenes, duplicate GUIDs, git state.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "analyze_game_project",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "project"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.get_project_structure",
+      "name": "프로젝트 구조",
+      "description": "Assemblies, components, scenes and asset links.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "get_project_structure",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "project"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.get_project_dependencies",
+      "name": "프로젝트 의존성",
+      "description": "Unity packages, framework modules and assembly references.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "get_project_dependencies",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "project"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.get_project_status",
+      "name": "프로젝트 상태",
+      "description": "Last test, build, review and profile of one project, or a list of all projects of this studio.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Project"
+          }
+        },
+        "title": "get_project_status",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "project"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.search_code",
+      "name": "코드 검색",
+      "description": "Find symbols by name, or everything that refers to a type, including scenes and prefabs.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Kind"
+          },
+          "references": {
+            "default": false,
+            "title": "References",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project",
+          "name"
+        ],
+        "title": "search_code",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "project"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.analyze_change_impact",
+      "name": "변경 영향 분석",
+      "description": "Code, scenes, prefabs and tests that a change of these files can break.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "files": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          }
+        },
+        "required": [
+          "project",
+          "files"
+        ],
+        "title": "analyze_change_impact",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "project"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.clean_project",
+      "name": "캐시 정리",
+      "description": "Delete the folders that Unity regenerates, in a project of this studio.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "clean_project",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 300,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "project"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.search_framework_modules",
+      "name": "모듈 검색",
+      "description": "Find framework modules by capability. Always look here before writing new code.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "title": "search_framework_modules",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "framework"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.get_framework_module",
+      "name": "모듈 정보",
+      "description": "Everything about one module with its test results.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "module": {
+            "title": "Module",
+            "type": "string"
+          }
+        },
+        "required": [
+          "module"
+        ],
+        "title": "get_framework_module",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "framework"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.check_module_compatibility",
+      "name": "모듈 호환성",
+      "description": "Does the module support this Unity version, and was it tested with it?",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "module": {
+            "title": "Module",
+            "type": "string"
+          },
+          "engine_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Engine Version"
+          }
+        },
+        "required": [
+          "module"
+        ],
+        "title": "check_module_compatibility",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "framework"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.install_framework_module",
+      "name": "모듈 설치",
+      "description": "Add modules and what they need to a project. Projects that this studio did not make need allow_external from the user.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "modules": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Modules",
+            "type": "array"
+          },
+          "embed": {
+            "default": false,
+            "title": "Embed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project",
+          "modules"
+        ],
+        "title": "install_framework_module",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 300,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "framework"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.list_starter_kits",
+      "name": "Starter Kit 목록",
+      "description": "Playable starting points with their features and modules.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "list_starter_kits",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "framework"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.create_from_starter_kit",
+      "name": "Starter Kit로 생성",
+      "description": "Create a playable project from a kit.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "kit": {
+            "title": "Kit",
+            "type": "string"
+          },
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Title"
+          },
+          "embed": {
+            "default": false,
+            "title": "Embed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kit",
+          "project"
+        ],
+        "title": "create_from_starter_kit",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "framework"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.verify_framework",
+      "name": "Framework 검증",
+      "description": "Run the module tests with dotnet and in the Unity editor and record the result per module.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "verify_framework",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "framework"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.register_module_candidate",
+      "name": "모듈 후보 등록",
+      "description": "Copy finished code out of its game as a candidate for the framework and check it. It is not shared until it is validated and promoted.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "title": "Candidate",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "tests": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tests",
+            "type": "array"
+          },
+          "dependencies": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Dependencies",
+            "type": "array"
+          },
+          "origin": {
+            "default": "",
+            "title": "Origin",
+            "type": "string"
+          },
+          "capabilities": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Capabilities",
+            "type": "array"
+          },
+          "use_when": {
+            "default": "",
+            "title": "Use When",
+            "type": "string"
+          },
+          "avoid_when": {
+            "default": "",
+            "title": "Avoid When",
+            "type": "string"
+          },
+          "keywords": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Keywords",
+            "type": "array"
+          },
+          "category": {
+            "default": "",
+            "title": "Category",
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate",
+          "title",
+          "description",
+          "sources",
+          "tests"
+        ],
+        "title": "register_module_candidate",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 300,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "framework"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.validate_module_candidate",
+      "name": "모듈 후보 검증",
+      "description": "Compile and test a candidate in an empty project with only its dependencies.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "title": "Candidate",
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate"
+        ],
+        "title": "validate_module_candidate",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "framework"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.list_module_candidates",
+      "name": "모듈 후보 목록",
+      "description": "Candidates and their state.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "list_module_candidates",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "framework"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.analyze_game_spec",
+      "name": "기획 분석",
+      "description": "Check a Design Studio game_spec.json and list requirements, module coverage, open questions and feasibility.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "spec": {
+            "title": "Spec",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "title": "analyze_game_spec",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [
+        {
+          "role": "spec",
+          "artifact_types": [
+            "design-studio.game_design"
+          ],
+          "required": false,
+          "description": "input.spec 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "development"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.generate_technical_design",
+      "name": "기술 설계 생성",
+      "description": "Write the technical design and plan of a specification to Output/<project>/design.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "spec": {
+            "title": "Spec",
+            "type": "string"
+          },
+          "project": {
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "generate_technical_design",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [
+        "document",
+        "data"
+      ],
+      "input_artifacts": [
+        {
+          "role": "spec",
+          "artifact_types": [
+            "design-studio.game_design"
+          ],
+          "required": false,
+          "description": "input.spec 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 300,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "development"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.create_implementation_plan",
+      "name": "구현 계획 생성",
+      "description": "Tasks with dependencies, agents, write limits, acceptance criteria, and which of them may run at the same time.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "spec": {
+            "title": "Spec",
+            "type": "string"
+          },
+          "release": {
+            "anyOf": [
+              {
+                "enum": [
+                  "prototype",
+                  "mvp",
+                  "full",
+                  "post_launch"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Release"
+          }
+        },
+        "required": [],
+        "title": "create_implementation_plan",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [
+        {
+          "role": "spec",
+          "artifact_types": [
+            "design-studio.game_design"
+          ],
+          "required": false,
+          "description": "input.spec 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "development"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.implement_feature",
+      "name": "기능 구현",
+      "description": "Implement a feature file: author agent, separate tester, real Unity tests, repair with a limit, separate reviewer. The project is restored when it fails.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "feature": {
+            "title": "Feature",
+            "type": "string"
+          },
+          "max_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Calls"
+          },
+          "max_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Usd"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "implement_feature",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [
+        "source_code"
+      ],
+      "input_artifacts": [
+        {
+          "role": "feature",
+          "artifact_types": [],
+          "required": false,
+          "description": "input.feature 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "external_or_destructive",
+      "approval_policy": "always",
+      "timeout_seconds": 7200,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "development"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "estimated_cost": {
+        "api_cost_usd": 3.0,
+        "execution_seconds": 1800,
+        "measurement": "estimated"
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.implement_game_system",
+      "name": "시스템 구현",
+      "description": "Implement one system of a game specification in an existing project.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "spec": {
+            "title": "Spec",
+            "type": "string"
+          },
+          "system": {
+            "title": "System",
+            "type": "string"
+          },
+          "max_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Calls"
+          },
+          "max_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Usd"
+          }
+        },
+        "required": [
+          "project",
+          "system"
+        ],
+        "title": "implement_game_system",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [
+        "source_code"
+      ],
+      "input_artifacts": [
+        {
+          "role": "spec",
+          "artifact_types": [
+            "design-studio.game_design"
+          ],
+          "required": false,
+          "description": "input.spec 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "external_or_destructive",
+      "approval_policy": "always",
+      "timeout_seconds": 7200,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "development"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "estimated_cost": {
+        "api_cost_usd": 3.0,
+        "execution_seconds": 1800,
+        "measurement": "estimated"
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.build_prototype",
+      "name": "시제품 제작",
+      "description": "From a game specification to a tested, built game. `systems` limits what agents implement; an empty list uses only the kit.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "spec": {
+            "title": "Spec",
+            "type": "string"
+          },
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "systems": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Systems"
+          },
+          "assets": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assets"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Level"
+          },
+          "ui": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ui"
+          },
+          "audio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Audio"
+          },
+          "platforms": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Platforms"
+          },
+          "max_calls": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Calls"
+          },
+          "max_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Usd"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "build_prototype",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [
+        "prototype",
+        "source_code",
+        "build"
+      ],
+      "input_artifacts": [
+        {
+          "role": "spec",
+          "artifact_types": [
+            "design-studio.game_design"
+          ],
+          "required": false,
+          "description": "input.spec 대신 앞 작업의 결과물을 쓴다"
+        },
+        {
+          "role": "level",
+          "artifact_types": [
+            "map_data",
+            "level_specification",
+            "tilemap"
+          ],
+          "required": false,
+          "description": "input.level 대신 앞 작업의 결과물을 쓴다"
+        },
+        {
+          "role": "ui",
+          "artifact_types": [
+            "ui-studio.ui_spec",
+            "ui-studio.unity_bundle"
+          ],
+          "required": false,
+          "description": "input.ui 대신 앞 작업의 결과물을 쓴다"
+        },
+        {
+          "role": "audio",
+          "artifact_types": [
+            "audio-studio.build"
+          ],
+          "required": false,
+          "description": "input.audio 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "external_or_destructive",
+      "approval_policy": "always",
+      "timeout_seconds": 7200,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "development"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "estimated_cost": {
+        "api_cost_usd": 3.0,
+        "execution_seconds": 1800,
+        "measurement": "estimated"
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.integrate_feature",
+      "name": "기능 통합 확인",
+      "description": "After changes: rebuild the scenes from their specs, run all play tests and the static review. Says whether the project is whole.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "integrate_feature",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "development"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.get_engine_status",
+      "name": "엔진 상태",
+      "description": "Installed editors and platforms, editors that are open and reachable, and the Unreal state.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "get_engine_status",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "engine"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.get_scene_structure",
+      "name": "씬 구조",
+      "description": "Objects and components of a scene, read by the Unity editor.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "scene": {
+            "title": "Scene",
+            "type": "string"
+          },
+          "depth": {
+            "default": 3,
+            "title": "Depth",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project",
+          "scene"
+        ],
+        "title": "get_scene_structure",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "engine"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.create_scene",
+      "name": "씬 명세 저장",
+      "description": "Store a scene specification in the project. assemble_scene builds it.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "spec": {
+            "additionalProperties": true,
+            "title": "Spec",
+            "type": "object"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "create_scene",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [
+        {
+          "role": "spec",
+          "artifact_types": [
+            "design-studio.game_design"
+          ],
+          "required": false,
+          "description": "input.spec 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 300,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "engine"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.assemble_scene",
+      "name": "씬 조립",
+      "description": "Build scenes from their specifications. Repeating it gives the same scene; objects made by hand are kept.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "spec": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Spec"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "assemble_scene",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [
+        {
+          "role": "spec",
+          "artifact_types": [
+            "design-studio.game_design"
+          ],
+          "required": false,
+          "description": "input.spec 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "engine"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.import_asset",
+      "name": "파일 가져오기",
+      "description": "Import one model, texture or sound file and check the result.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          },
+          "settings": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Settings",
+            "type": "object"
+          }
+        },
+        "required": [
+          "project",
+          "source",
+          "target"
+        ],
+        "title": "import_asset",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "engine"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.integrate_asset",
+      "name": "Art Studio 에셋 통합",
+      "description": "Import an Art Studio package with Art Studio's own Unity importer.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "artifact": {
+            "title": "Artifact",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "integrate_asset",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [
+        "unity_prefab"
+      ],
+      "input_artifacts": [
+        {
+          "role": "artifact",
+          "artifact_types": [],
+          "required": false,
+          "description": "input.artifact 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "engine"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.integrate_level",
+      "name": "World Studio 맵 통합",
+      "description": "Put a World Studio map into the game scene as collision, markers and NavMesh.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "level": {
+            "title": "Level",
+            "type": "string"
+          },
+          "scene": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Scene"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "integrate_level",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [
+        "unity_scene"
+      ],
+      "input_artifacts": [
+        {
+          "role": "level",
+          "artifact_types": [
+            "map_data",
+            "level_specification",
+            "tilemap"
+          ],
+          "required": false,
+          "description": "input.level 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "engine"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.integrate_ui",
+      "name": "UI Studio 화면 통합",
+      "description": "Replace the placeholder HUD of a kit project with the screens of UI Studio, connected to the values and commands of the game. Lists what the screens expect and the game does not have.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "ui": {
+            "title": "Ui",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "integrate_ui",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [
+        "unity_scene"
+      ],
+      "input_artifacts": [
+        {
+          "role": "ui",
+          "artifact_types": [
+            "ui-studio.ui_spec",
+            "ui-studio.unity_bundle"
+          ],
+          "required": false,
+          "description": "input.ui 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "engine"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.integrate_audio",
+      "name": "Audio Studio 소리 통합",
+      "description": "Put the sounds and music of an Audio Studio build into a kit project and connect them to the events of the game. Lists events without a sound.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "audio": {
+            "title": "Audio",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "integrate_audio",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [
+        "unity_scene"
+      ],
+      "input_artifacts": [
+        {
+          "role": "audio",
+          "artifact_types": [
+            "audio-studio.build"
+          ],
+          "required": false,
+          "description": "input.audio 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "engine"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.run_game",
+      "name": "게임 실행",
+      "description": "Start the finished build, look for errors and take a picture. stay_open leaves a Windows game open for a person to play.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "platform": {
+            "default": "windows",
+            "enum": [
+              "windows",
+              "webgl",
+              "android"
+            ],
+            "title": "Platform",
+            "type": "string"
+          },
+          "seconds": {
+            "default": 8,
+            "title": "Seconds",
+            "type": "number"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "run_game",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "engine"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.get_engine_logs",
+      "name": "엔진 로그",
+      "description": "The newest Unity logs of a project with the problems found in them.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "limit": {
+            "default": 5,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "get_engine_logs",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "engine"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.compile_project",
+      "name": "컴파일",
+      "description": "Compile in the real editor. No errors here does not mean that the game works.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "compile_project",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "quality"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.analyze_compile_errors",
+      "name": "컴파일 오류 분석",
+      "description": "Errors of the last compile, grouped by kind, with the code around them.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "log": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Log"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "analyze_compile_errors",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "quality"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.run_code_review",
+      "name": "정적 코드 리뷰",
+      "description": "Rule based review. Findings say whether reading proves them or only a measurement can.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Files"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "run_code_review",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "quality"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.run_tests",
+      "name": "테스트 실행",
+      "description": "Run the tests in the real editor. Zero tests is not a pass.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "mode": {
+            "default": "PlayMode",
+            "enum": [
+              "EditMode",
+              "PlayMode"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "filter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Filter"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "run_tests",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "quality"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.get_test_results",
+      "name": "테스트 결과",
+      "description": "Recorded test runs, newest first.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "limit": {
+            "default": 5,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "get_test_results",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "quality"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.analyze_performance",
+      "name": "성능 측정",
+      "description": "Build a development player and measure frame time, garbage, draw calls and memory in it.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "seconds": {
+            "default": 10,
+            "title": "Seconds",
+            "type": "number"
+          },
+          "build": {
+            "default": true,
+            "title": "Build",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "analyze_performance",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "quality"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.generate_optimization_report",
+      "name": "최적화 보고서",
+      "description": "Compare the last two measurements and list what is over the budget, with static hints for where to look.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "generate_optimization_report",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "quality"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.build_game",
+      "name": "빌드",
+      "description": "Build and then start the result once. Nothing is uploaded to a store.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "platform": {
+            "default": "windows",
+            "enum": [
+              "windows",
+              "webgl",
+              "android",
+              "ios"
+            ],
+            "title": "Platform",
+            "type": "string"
+          },
+          "development": {
+            "default": false,
+            "title": "Development",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "build_game",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [
+        "build"
+      ],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "build"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.get_build_status",
+      "name": "빌드 기록",
+      "description": "Recorded builds, newest first.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "get_build_status",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "build"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.get_build_artifact",
+      "name": "빌드 결과물",
+      "description": "Where the build is and how big it is.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "platform": {
+            "default": "windows",
+            "title": "Platform",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "get_build_artifact",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "build"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.validate_build",
+      "name": "빌드 확인",
+      "description": "Start an existing build and look for errors.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "title": "Project",
+            "type": "string"
+          },
+          "platform": {
+            "default": "windows",
+            "enum": [
+              "windows",
+              "webgl",
+              "android"
+            ],
+            "title": "Platform",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "title": "validate_build",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 3600,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "build"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      },
+      "required_resources": [
+        {
+          "name": "unity_project",
+          "key_from_input": "project"
+        }
+      ]
+    },
+    {
+      "id": "development.search_development_knowledge",
+      "name": "개발 지식 검색",
+      "description": "Knowledge with source and verification status.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "engine": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Engine"
+          },
+          "limit": {
+            "default": 10,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_development_knowledge",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "knowledge"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.search_verified_code",
+      "name": "검증된 코드 검색",
+      "description": "Framework modules whose current source passed its tests.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_verified_code",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "knowledge"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.search_troubleshooting",
+      "name": "문제 해결 검색",
+      "description": "Known failures, their causes and fixes.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_troubleshooting",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "knowledge"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.get_development_pattern",
+      "name": "개발 패턴",
+      "description": "One knowledge entry in full.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "knowledge_id": {
+            "title": "Knowledge Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "knowledge_id"
+        ],
+        "title": "get_development_pattern",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "knowledge"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.add_knowledge",
+      "name": "지식 추가",
+      "description": "Add an unproven entry (status candidate). Agents never see candidates.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "entry": {
+            "additionalProperties": true,
+            "title": "Entry",
+            "type": "object"
+          }
+        },
+        "required": [
+          "entry"
+        ],
+        "title": "add_knowledge",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [],
+      "execution_mode": "async",
+      "implementation_status": "implemented",
+      "side_effects": "workspace_write",
+      "approval_policy": "conditional",
+      "timeout_seconds": 300,
+      "retry": {
+        "safety": "unsafe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "knowledge"
+      ],
+      "engines": [
+        "unity"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.implement_unreal_feature",
+      "name": "Unreal 기능 구현",
+      "description": "Unreal 기능 구현",
+      "version": "0.1.0",
+      "input_schema": {
+        "type": "object"
+      },
+      "implementation_status": "pending",
+      "status_reason": "자동 구현은 Unity만 지원한다",
+      "tags": [
+        "development"
+      ]
+    },
+    {
+      "id": "development.create_multiplayer_game",
+      "name": "멀티플레이",
+      "description": "멀티플레이",
+      "version": "0.1.0",
+      "input_schema": {
+        "type": "object"
+      },
+      "implementation_status": "pending",
+      "status_reason": "네트워크 모듈이 없다",
+      "tags": [
+        "development"
+      ]
+    },
+    {
+      "id": "development.publish_to_store",
+      "name": "스토어 배포",
+      "description": "스토어 배포",
+      "version": "0.1.0",
+      "input_schema": {
+        "type": "object"
+      },
+      "implementation_status": "pending",
+      "status_reason": "외부 배포는 이 Studio가 하지 않는다",
+      "tags": [
+        "development"
+      ]
+    }
+  ],
+  "health_check": {
+    "type": "command",
+    "command": [
+      "{exe.python}",
+      "-m",
+      "devstudio.cli",
+      "doctor"
+    ],
+    "paths": [
+      "Config/studio.toml",
+      "Framework/registry.json"
+    ],
+    "timeout_seconds": 90
+  },
+  "dependencies": [
+    {
+      "name": "Unity Editor",
+      "version": "6000.3.22f1",
+      "required": true
+    },
+    {
+      "name": "Claude Code CLI (agent work)",
+      "required": false
+    },
+    {
+      "name": ".NET SDK (fast module tests)",
+      "required": false
+    }
+  ],
+  "required_permissions": [
+    "read_only",
+    "workspace_write",
+    "external_or_destructive"
+  ],
+  "env_passthrough": [
+    "CLAUDE_CONFIG_DIR",
+    "DEVSTUDIO_ROOT",
+    "DEVSTUDIO_CORE_ROOT",
+    "DEVSTUDIO_DESIGN_ROOT",
+    "DEVSTUDIO_ART_ROOT",
+    "DEVSTUDIO_WORLD_ROOT",
+    "DEVSTUDIO_UI_ROOT",
+    "DEVSTUDIO_AUDIO_ROOT",
+    "DEVSTUDIO_UI_PYTHON",
+    "DEVSTUDIO_AUDIO_PYTHON"
+  ],
+  "environments": [
+    "windows"
+  ],
+  "schemas": [
+    "Schemas/feature_spec.schema.json",
+    "Schemas/knowledge_entry.schema.json"
+  ]
+}

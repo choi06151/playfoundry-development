@@ -1,0 +1,420 @@
+{
+ "scene_name": "Action3D",
+ "path": "Assets/Game/Scenes/Action3D.unity",
+ "layers": [
+  "Player",
+  "Enemy"
+ ],
+ "ambient": "#8890A0",
+ "bake_navmesh": true,
+ "prefabs": [
+  {
+   "path": "Assets/Game/Prefabs/Enemy.prefab",
+   "layer": "Enemy",
+   "components": {
+    "CapsuleCollider": {
+     "center": [
+      0,
+      1,
+      0
+     ],
+     "height": 2,
+     "radius": 0.45
+    },
+    "NavMeshAgent": {
+     "radius": 0.45,
+     "height": 2,
+     "stoppingDistance": 1.4,
+     "acceleration": 30,
+     "angularSpeed": 600
+    },
+    "Damageable": {
+     "maxHealth": 40,
+     "team": 2
+    },
+    "ChaseMover": {},
+    "EnemyActor": {
+     "body": "@enemy_body:MeshRenderer",
+     "warning": "@enemy_warning:Transform"
+    }
+   },
+   "children": [
+    {
+     "id": "enemy_body",
+     "name": "Visual",
+     "primitive": "Capsule",
+     "position": [
+      0,
+      1,
+      0
+     ],
+     "scale": [
+      0.9,
+      1,
+      0.9
+     ],
+     "color": "#FFFFFF",
+     "components": {
+      "HitFlash": {}
+     },
+     "collider": false
+    },
+    {
+     "id": "enemy_warning",
+     "name": "Warning",
+     "primitive": "Cylinder",
+     "position": [
+      0,
+      0.03,
+      1.2
+     ],
+     "scale": [
+      2.4,
+      0.01,
+      2.4
+     ],
+     "color": "#FF4D3380",
+     "unlit": true,
+     "collider": false
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "id": "camera",
+   "name": "Main Camera",
+   "tag": "MainCamera",
+   "position": [
+    0,
+    4,
+    -8
+   ],
+   "components": {
+    "Camera": {
+     "backgroundColor": "#1A2030",
+     "clearFlags": "SolidColor",
+     "fieldOfView": 60
+    },
+    "AudioListener": {},
+    "CameraRig": {
+     "target": "@player:Transform",
+     "mode": "ThirdPerson",
+     "offset": [
+      0,
+      1.6,
+      0
+     ],
+     "distance": 7,
+     "obstacles": [
+      "Default"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sun",
+   "rotation": [
+    50,
+    -30,
+    0
+   ],
+   "components": {
+    "Light": {
+     "type": "Directional",
+     "intensity": 1.4,
+     "shadows": "Soft"
+    }
+   }
+  },
+  {
+   "id": "systems",
+   "components": {
+    "PlayerInputSource": {},
+    "TimeControl": {}
+   }
+  },
+  {
+   "id": "arena",
+   "components": {
+    "NavMeshSurface": {
+     "collectObjects": "Children",
+     "useGeometry": "PhysicsColliders"
+    }
+   },
+   "children": [
+    {
+     "id": "floor",
+     "primitive": "Cube",
+     "position": [
+      0,
+      -0.5,
+      0
+     ],
+     "scale": [
+      30,
+      1,
+      30
+     ],
+     "color": "#56606E",
+     "static": true
+    },
+    {
+     "id": "wall_n",
+     "primitive": "Cube",
+     "position": [
+      0,
+      1.5,
+      15
+     ],
+     "scale": [
+      30,
+      3,
+      1
+     ],
+     "color": "#3A4452",
+     "static": true
+    },
+    {
+     "id": "wall_s",
+     "primitive": "Cube",
+     "position": [
+      0,
+      1.5,
+      -15
+     ],
+     "scale": [
+      30,
+      3,
+      1
+     ],
+     "color": "#3A4452",
+     "static": true
+    },
+    {
+     "id": "wall_e",
+     "primitive": "Cube",
+     "position": [
+      15,
+      1.5,
+      0
+     ],
+     "scale": [
+      1,
+      3,
+      30
+     ],
+     "color": "#3A4452",
+     "static": true
+    },
+    {
+     "id": "wall_w",
+     "primitive": "Cube",
+     "position": [
+      -15,
+      1.5,
+      0
+     ],
+     "scale": [
+      1,
+      3,
+      30
+     ],
+     "color": "#3A4452",
+     "static": true
+    },
+    {
+     "id": "pillar_1",
+     "primitive": "Cube",
+     "position": [
+      6,
+      1.5,
+      6
+     ],
+     "scale": [
+      1.5,
+      3,
+      1.5
+     ],
+     "color": "#3A4452",
+     "static": true
+    },
+    {
+     "id": "pillar_2",
+     "primitive": "Cube",
+     "position": [
+      -6,
+      1.5,
+      6
+     ],
+     "scale": [
+      1.5,
+      3,
+      1.5
+     ],
+     "color": "#3A4452",
+     "static": true
+    },
+    {
+     "id": "pillar_3",
+     "primitive": "Cube",
+     "position": [
+      6,
+      1.5,
+      -6
+     ],
+     "scale": [
+      1.5,
+      3,
+      1.5
+     ],
+     "color": "#3A4452",
+     "static": true
+    },
+    {
+     "id": "pillar_4",
+     "primitive": "Cube",
+     "position": [
+      -6,
+      1.5,
+      -6
+     ],
+     "scale": [
+      1.5,
+      3,
+      1.5
+     ],
+     "color": "#3A4452",
+     "static": true
+    }
+   ]
+  },
+  {
+   "id": "player",
+   "layer": "Player",
+   "position": [
+    0,
+    0.1,
+    0
+   ],
+   "components": {
+    "CharacterController": {
+     "center": [
+      0,
+      1,
+      0
+     ],
+     "height": 2,
+     "radius": 0.4
+    },
+    "ThirdPersonBody": {},
+    "Damageable": {
+     "maxHealth": 120,
+     "invincibilityAfterHit": 0.6,
+     "team": 1
+    },
+    "PlayerActor": {
+     "input": "@systems:PlayerInputSource",
+     "rig": "@camera:CameraRig",
+     "time": "@systems:TimeControl",
+     "swing": "@swing:Transform",
+     "hitArea": {
+      "Layers": [
+       "Enemy"
+      ],
+      "Radius": 1.4,
+      "Team": 1
+     }
+    }
+   },
+   "children": [
+    {
+     "id": "player_visual",
+     "name": "Visual",
+     "children": [
+      {
+       "id": "player_body",
+       "name": "Body",
+       "primitive": "Capsule",
+       "position": [
+        0,
+        1,
+        0
+       ],
+       "scale": [
+        0.8,
+        1,
+        0.8
+       ],
+       "color": "#5CC8FF",
+       "components": {
+        "HitFlash": {
+         "color": "#FF5050"
+        }
+       },
+       "collider": false
+      },
+      {
+       "id": "player_nose",
+       "name": "Nose",
+       "primitive": "Cube",
+       "position": [
+        0,
+        1.5,
+        0.4
+       ],
+       "scale": [
+        0.25,
+        0.2,
+        0.3
+       ],
+       "color": "#FFFFFF",
+       "collider": false
+      }
+     ]
+    },
+    {
+     "id": "swing",
+     "name": "Swing",
+     "primitive": "Sphere",
+     "position": [
+      0,
+      1,
+      1.4
+     ],
+     "scale": [
+      2,
+      0.4,
+      1.6
+     ],
+     "color": "#FFFFFF80",
+     "unlit": true,
+     "collider": false
+    }
+   ]
+  },
+  {
+   "id": "game",
+   "components": {
+    "ArenaGame": {
+     "data": "Assets/Game/Data/arena.json",
+     "player": "@player:PlayerActor",
+     "enemyPrefab": "Assets/Game/Prefabs/Enemy.prefab",
+     "input": "@systems:PlayerInputSource",
+     "time": "@systems:TimeControl"
+    }
+   }
+  },
+  {
+   "id": "signals",
+   "components": {
+    "ArenaSignals": {
+     "game": "@game:ArenaGame",
+     "input": "@systems:PlayerInputSource",
+     "time": "@systems:TimeControl",
+     "rig": "@camera:CameraRig"
+    }
+   }
+  }
+ ]
+}

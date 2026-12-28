@@ -1,0 +1,12 @@
+{
+  "project_id": "candidate_host",
+  "title": "Candidate Host",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "dimension": "3D",
+  "kit": null,
+  "modules": [
+    "tools"
+  ],
+  "created": "2026-12-24T07:07:42+00:00"
+}

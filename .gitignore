@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+bin/
+obj/
+/Workspace/
+/Logs/
+/Output/
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Uu]serSettings/
+.utmp/
+InitTestScene*.unity*
+/Projects/*/Logs/
+/Projects/*/obj/
+*.csproj.user
+/Projects/*/*.csproj
+/Projects/*/*.sln
+/Projects/*/*.slnx
+# Unreal
+[Bb]inaries/
+[Ii]ntermediate/
+[Ss]aved/
+DerivedDataCache/

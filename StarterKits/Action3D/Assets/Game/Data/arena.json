@@ -1,0 +1,9 @@
+{
+  "Waves": {"BudgetBase": 3, "BudgetGrowth": 1.35, "SpawnInterval": 0.6, "RestSeconds": 2, "MaxAlive": 12, "Waves": 5,
+    "Enemies": [{"Id": "grunt", "Threat": 1, "Weight": 3}, {"Id": "brute", "Threat": 3, "Weight": 1, "FromWave": 2, "MaxPerWave": 3}]},
+  "Enemies": {
+    "grunt": {"Health": 40, "Damage": 8, "Speed": 3.6, "Windup": 0.5, "Scale": 1, "Color": "#E6804D"},
+    "brute": {"Health": 130, "Damage": 20, "Speed": 2.4, "Windup": 0.8, "Scale": 1.5, "Color": "#B0483A"}
+  },
+  "Skill": {"SkillId": "nova", "TargetType": "area", "Cooldown": 5, "DamageMultiplier": 3, "Windup": 0.15, "Active": 0.1, "Recovery": 0.25, "Radius": 4}
+}

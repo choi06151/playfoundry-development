@@ -1,0 +1,331 @@
+[
+  {
+    "knowledge_id": "component-own-file",
+    "title": "One MonoBehaviour per file, with the same name",
+    "category": "troubleshooting",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "unity-serialization",
+      "unity-lifecycle"
+    ],
+    "description": "A second MonoBehaviour in a .cs file compiles, but becomes a missing script when it is saved in a scene or prefab. Put every component in a file with its own name.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [
+      "Prefab cannot be saved because of a missing script",
+      "NullReferenceException in Awake of another component"
+    ],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 kit_action2d: TimeControl과 HitFlash가 저장 후 missing script가 됐다. 파일을 나눈 뒤 PlayMode 7/7 통과",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "scene-close-saves",
+    "title": "Closing the scene writes the last save",
+    "category": "testing",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "testing",
+      "persistence"
+    ],
+    "description": "OnDestroy or OnApplicationQuit of the game session writes a save with the current clock. In a test, advance the manual clock after the scene is closed, not before, or the offline time is zero.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 kit_incremental: 수정 전 3/5, 수정 후 5/5",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "light-struct-property",
+    "title": "Light.shadows is a struct in the serialized data",
+    "category": "tooling",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "editor-tools"
+    ],
+    "description": "SerializedObject finds m_Shadows as a generic struct. Set built-in components through their public C# property when the value is a plain one.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 kit_action3d: 씬 조립 실패 후 수정, 문제 0개",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "batch-screenshot-placeholder",
+    "title": "Batch screenshots show white materials",
+    "category": "troubleshooting",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "editor-tools"
+    ],
+    "description": "The editor compiles shaders in the background and draws a placeholder meanwhile. Before a batch-mode camera.Render, turn ShaderUtil.allowAsyncCompilation off and compile the passes.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24: 같은 씬이 수정 전 흰색, 수정 후 지정한 색",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "wave-spawns-same-frame",
+    "title": "A wave may spawn in the frame that starts it",
+    "category": "testing",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "testing"
+    ],
+    "description": "After a restart the pool is not empty: the first enemy can appear in the same frame. Compare pooled objects with the number of living enemies instead of zero.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 kit_action3d: 6/7에서 7/7",
+    "related_skills": [],
+    "related_modules": [
+      "ai"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "player-start-time",
+    "title": "Build start time varies with load",
+    "category": "testing",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "testing",
+      "build"
+    ],
+    "description": "A Windows build needed more than 8 seconds to draw its first frame while other builds were running. Wait for a signal of the game, with an upper limit, instead of a fixed time.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24: 고정 8초와 10초 실행은 스크린샷 없음, 신호 대기는 성공",
+    "related_skills": [],
+    "related_modules": [],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "test-world-marker-navmesh",
+    "title": "Snap spawn points to the NavMesh",
+    "category": "engine",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "enemy-ai"
+    ],
+    "description": "An agent that is created off the NavMesh cannot move. Use NavMesh.SamplePosition on every spawn point, also on markers of an imported level.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 kit_action3d: 실제 World Studio 맵의 적 위치에서 추적 동작",
+    "related_skills": [],
+    "related_modules": [
+      "ai",
+      "tools"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "incremental-data-formulas",
+    "title": "Growth numbers have one source",
+    "category": "architecture",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "balance-data"
+    ],
+    "description": "Cost, reward and stage formulas are data from Design Studio. Code implements the same formulas and never adds its own multiplier.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 dotnet 80/80. Python 구현과의 비교는 parity 테스트 참고",
+    "related_skills": [],
+    "related_modules": [
+      "progression"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "save-atomic-backup",
+    "title": "Write saves atomically and keep a backup",
+    "category": "pattern",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "persistence"
+    ],
+    "description": "Write to a temporary file, then replace. Keep the last good save and a checksum, so a crash during saving or a damaged file costs seconds, not the whole progress. New fields need a default for old saves.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 dotnet: 쓰기 실패, 손상, 버전 이전 시나리오 통과. PlayMode DamagedSave_StartsFromBackup 통과",
+    "related_skills": [],
+    "related_modules": [
+      "persistence"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "telegraph-before-damage",
+    "title": "Announce every attack",
+    "category": "pattern",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "combat",
+      "enemy-ai"
+    ],
+    "description": "Keep telegraph, active and recovery times in data. The boss data is refused when a telegraph is shorter than the human reaction limit that the game sets.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 kit_action2d, kit_action3d PlayMode 통과",
+    "related_skills": [],
+    "related_modules": [
+      "combat"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "hit-once-per-swing",
+    "title": "A swing hits a target once",
+    "category": "pattern",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "combat",
+      "unity-physics"
+    ],
+    "description": "A trigger or overlap test sees the same target in many frames. Remember the targets of the current swing and clear the list when the next swing starts.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 kit_action2d PlayMode 통과",
+    "related_skills": [],
+    "related_modules": [
+      "combat"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "pool-reset",
+    "title": "Reset everything when a pooled object is reused",
+    "category": "pattern",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "unity-lifecycle",
+      "performance"
+    ],
+    "description": "A pooled object keeps health, timers, colours and event handlers of its last life. Reset in the take call-back and release handlers on return.",
+    "applicable_conditions": "Objects that appear and disappear many times per minute",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [
+      "Reset errors are hard to see",
+      "No gain for a few objects"
+    ],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 kit_action3d: 5개 웨이브에서 생성 12개 이하, 반환 후 사용 0",
+    "related_skills": [],
+    "related_modules": [
+      "foundation"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "knowledge_id": "pause-time",
+    "title": "timeScale has one owner",
+    "category": "pattern",
+    "engine": "unity",
+    "engine_version": "6000.3.22f1",
+    "package_version": "",
+    "topics": [
+      "unity-lifecycle",
+      "combat"
+    ],
+    "description": "Pause, slow motion and hit stop all change Time.timeScale and overwrite each other. Send requests to one component that computes the result, and use unscaled time for menus.",
+    "applicable_conditions": "",
+    "implementation_example": "",
+    "advantages": [],
+    "disadvantages": [],
+    "known_failure_cases": [],
+    "source": "이 Studio의 실행 기록",
+    "verification_status": "verified_by_run",
+    "test_results": "2026-12-24 kit_action2d 완벽 회피 감속 테스트 통과",
+    "related_skills": [],
+    "related_modules": [
+      "combat"
+    ],
+    "added": "2026-12-24"
+  }
+]

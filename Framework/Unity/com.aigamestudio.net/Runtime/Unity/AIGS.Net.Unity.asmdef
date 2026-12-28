@@ -1,0 +1,1 @@
+{ "name": "AIGS.Net.Unity", "rootNamespace": "AIGameStudio.Net", "references": ["AIGS.Net", "Unity.Netcode.Runtime", "Unity.Networking.Transport", "Unity.Collections"], "autoReferenced": true }

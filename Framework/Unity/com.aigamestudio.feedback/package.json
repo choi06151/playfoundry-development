@@ -1,0 +1,9 @@
+{
+  "name": "com.aigamestudio.feedback",
+  "version": "0.1.0",
+  "displayName": "AIGS Feedback",
+  "description": "Visual feedback: screen flash, material property tweens without material copies, pooled effects by event name, projectile trajectory preview.",
+  "unity": "6000.0",
+  "dependencies": {"com.aigamestudio.foundation": "0.1.0", "com.unity.modules.particlesystem": "1.0.0", "com.unity.modules.physics": "1.0.0", "com.unity.modules.ui": "1.0.0", "com.unity.ugui": "2.0.0"},
+  "license": "UNLICENSED"
+}

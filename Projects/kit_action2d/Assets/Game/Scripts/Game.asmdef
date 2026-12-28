@@ -1,0 +1,1 @@
+{ "name": "Game", "rootNamespace": "Game", "references": ["AIGS.Foundation", "AIGS.Signals", "AIGS.Foundation.Unity", "AIGS.Gameplay", "AIGS.Gameplay.Unity", "AIGS.Combat", "AIGS.Combat.Unity", "AIGS.AI", "Unity.InputSystem", "UnityEngine.UI"], "autoReferenced": true }

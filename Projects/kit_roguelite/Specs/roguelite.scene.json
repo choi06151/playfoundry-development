@@ -1,0 +1,239 @@
+{
+ "scene_name": "Roguelite",
+ "path": "Assets/Game/Scenes/Roguelite.unity",
+ "layers": [
+  "Ground",
+  "Player",
+  "Enemy"
+ ],
+ "prefabs": [
+  {
+   "path": "Assets/Game/Prefabs/Shot.prefab",
+   "sprite": "circle",
+   "color": "#FFE27A",
+   "order": 5,
+   "scale": [
+    0.25,
+    0.25,
+    1
+   ],
+   "components": {
+    "Projectile": {
+     "is2D": true,
+     "radius": 0.14,
+     "layers": [
+      "Enemy",
+      "Ground"
+     ]
+    }
+   }
+  },
+  {
+   "path": "Assets/Game/Prefabs/Enemy.prefab",
+   "layer": "Enemy",
+   "sprite": "square",
+   "color": "#E6734D",
+   "order": 2,
+   "components": {
+    "Rigidbody2D": {
+     "gravityScale": 0,
+     "freezeRotation": true
+    },
+    "CircleCollider2D": {
+     "radius": 0.5
+    },
+    "Damageable": {
+     "maxHealth": 20,
+     "team": 2
+    },
+    "Enemy": {},
+    "HitFlash": {}
+   }
+  }
+ ],
+ "objects": [
+  {
+   "id": "camera",
+   "name": "Main Camera",
+   "tag": "MainCamera",
+   "position": [
+    0,
+    0,
+    -10
+   ],
+   "components": {
+    "Camera": {
+     "orthographic": true,
+     "orthographicSize": 9,
+     "backgroundColor": "#141822",
+     "clearFlags": "SolidColor"
+    },
+    "AudioListener": {},
+    "CameraRig": {
+     "target": "@player:Transform",
+     "mode": "TopDown",
+     "offset": [
+      0,
+      0,
+      -10
+     ]
+    }
+   }
+  },
+  {
+   "id": "systems",
+   "components": {
+    "PlayerInputSource": {},
+    "TimeControl": {},
+    "ScreenFlash": {}
+   }
+  },
+  {
+   "id": "level",
+   "children": [
+    {
+     "id": "north",
+     "position": [
+      0,
+      8.5,
+      0
+     ],
+     "scale": [
+      18,
+      1,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "layer": "Ground",
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "south",
+     "position": [
+      0,
+      -8.5,
+      0
+     ],
+     "scale": [
+      18,
+      1,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "layer": "Ground",
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "east",
+     "position": [
+      8.5,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      16,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "layer": "Ground",
+     "components": {
+      "BoxCollider2D": {}
+     }
+    },
+    {
+     "id": "west",
+     "position": [
+      -8.5,
+      0,
+      0
+     ],
+     "scale": [
+      1,
+      16,
+      1
+     ],
+     "sprite": "square",
+     "color": "#3A4452",
+     "order": -5,
+     "layer": "Ground",
+     "components": {
+      "BoxCollider2D": {}
+     }
+    }
+   ]
+  },
+  {
+   "id": "player",
+   "layer": "Player",
+   "sprite": "circle",
+   "color": "#5CC8FF",
+   "order": 3,
+   "scale": [
+    0.8,
+    0.8,
+    1
+   ],
+   "components": {
+    "Rigidbody2D": {
+     "gravityScale": 0,
+     "freezeRotation": true
+    },
+    "CircleCollider2D": {
+     "radius": 0.5
+    },
+    "Damageable": {
+     "maxHealth": 100,
+     "invincibilityAfterHit": 0.5,
+     "team": 1
+    },
+    "HitFlash": {
+     "color": "#FF5050"
+    }
+   }
+  },
+  {
+   "id": "game",
+   "components": {
+    "RogueGame": {
+     "runData": "Assets/Game/Data/run.json",
+     "player": "@player:Damageable",
+     "input": "@systems:PlayerInputSource",
+     "time": "@systems:TimeControl",
+     "rig": "@camera:CameraRig",
+     "flash": "@systems:ScreenFlash",
+     "enemyPrefab": "Assets/Game/Prefabs/Enemy.prefab",
+     "bulletPrefab": "Assets/Game/Prefabs/Shot.prefab"
+    }
+   }
+  },
+  {
+   "id": "hud",
+   "components": {
+    "RogueHud": {
+     "game": "@game:RogueGame"
+    }
+   }
+  },
+  {
+   "id": "signals",
+   "components": {
+    "RogueSignals": {
+     "game": "@game:RogueGame",
+     "time": "@systems:TimeControl",
+     "rig": "@camera:CameraRig"
+    }
+   }
+  }
+ ]
+}

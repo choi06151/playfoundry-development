@@ -1,0 +1,8 @@
+{
+  "name": "com.aigamestudio.foundation",
+  "version": "0.1.0",
+  "displayName": "AIGS Foundation",
+  "description": "Lifecycle, state machine, events, timers, pools, deterministic random, stats.",
+  "unity": "6000.0",
+  "dependencies": {}
+}

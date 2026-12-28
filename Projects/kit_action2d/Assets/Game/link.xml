@@ -1,0 +1,4 @@
+<linker>
+  <assembly fullname="Game" preserve="all" />
+  <assembly fullname="AIGS.Combat" preserve="all" />
+</linker>

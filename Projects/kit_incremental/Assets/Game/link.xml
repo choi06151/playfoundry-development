@@ -1,0 +1,7 @@
+<linker>
+  <!-- Types that are only created through JSON. Without this, IL2CPP builds (WebGL, Android) strip their members. -->
+  <assembly fullname="Game" preserve="all" />
+  <assembly fullname="AIGS.Progression" preserve="all" />
+  <assembly fullname="AIGS.Inventory" preserve="all" />
+  <assembly fullname="AIGS.Foundation" preserve="all" />
+</linker>

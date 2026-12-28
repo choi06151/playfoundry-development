@@ -1,0 +1,22 @@
+{
+  "project_id": "kit_roguelite",
+  "title": "Modular Roguelite",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "dimension": "2D",
+  "kit": "roguelite",
+  "modules": [
+    "ai",
+    "combat",
+    "feedback",
+    "foundation",
+    "gameplay",
+    "goals",
+    "inventory",
+    "persistence",
+    "runs",
+    "signals",
+    "tools"
+  ],
+  "created": "2026-12-28T00:47:12+00:00"
+}

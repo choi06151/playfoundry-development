@@ -1,0 +1,20 @@
+{
+  "project_id": "laser_lab",
+  "title": "Laser Lab (test)",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "dimension": "2D",
+  "kit": "incremental",
+  "modules": [
+    "combat",
+    "foundation",
+    "inventory",
+    "persistence",
+    "progression",
+    "tools"
+  ],
+  "created": "2026-12-24T06:53:10+00:00",
+  "spec_digest": "a988077e350f43c2",
+  "design_project_id": "laser-lab-test",
+  "job_id": "build_prototype-376368d3d6"
+}

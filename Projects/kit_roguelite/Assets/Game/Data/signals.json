@@ -1,0 +1,13 @@
+{
+ "signals_version": "1.0",
+ "state": ["player.hp", "player.hp_max", "player.hp01", "wave.index", "wave.total", "enemies.alive", "run.time", "player.exp01", "player.level", "choices.rerolls", "skills.q.icon", "skills.q.remaining", "skills.q.cooldown", "result.title", "result.sub", "combat_intensity"],
+ "lists": [
+  {"key": "choices", "fields": ["id", "icon", "rarity", "tag", "name", "desc"]},
+  {"key": "result.stats", "fields": ["id", "name", "value", "delta"]}
+ ],
+ "reads": ["settings.shake"],
+ "commands": ["choose_reward", "reroll", "use_skill", "retry", "continue", "quit"],
+ "screens": ["level_up", "result"],
+ "cues": ["combat.blaster.fire", "combat.enemy.hit", "combat.enemy.destroy", "combat.magic.nova", "combat.player.hurt", "combat.player.death", "reward.unlock", "reward.stage.clear", "reward.victory", "reward.defeat", "reward.retry"],
+ "texts": ["@result.victory", "@result.defeat", "@stat.time", "@stat.taken"]
+}

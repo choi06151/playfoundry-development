@@ -1,0 +1,17 @@
+{
+  "project_id": "kit_action2d",
+  "title": "2D Action Boss",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "dimension": "2D",
+  "kit": "action2d",
+  "modules": [
+    "ai",
+    "combat",
+    "foundation",
+    "gameplay",
+    "signals",
+    "tools"
+  ],
+  "created": "2026-12-24T06:02:34+00:00"
+}

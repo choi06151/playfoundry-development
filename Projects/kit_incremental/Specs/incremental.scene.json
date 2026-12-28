@@ -1,0 +1,123 @@
+{
+ "scene_name": "Incremental",
+ "path": "Assets/Game/Scenes/Incremental.unity",
+ "objects": [
+  {
+   "id": "camera",
+   "name": "Main Camera",
+   "tag": "MainCamera",
+   "position": [
+    0,
+    0,
+    -10
+   ],
+   "components": {
+    "Camera": {
+     "orthographic": true,
+     "orthographicSize": 5,
+     "backgroundColor": "#10131A",
+     "clearFlags": "SolidColor"
+    },
+    "AudioListener": {}
+   }
+  },
+  {
+   "id": "game",
+   "components": {
+    "IncrementalGame": {
+     "growthData": "Assets/Game/Data/growth.json",
+     "partsData": "Assets/Game/Data/parts.json",
+     "seed": 12345
+    }
+   }
+  },
+  {
+   "id": "turret",
+   "position": [
+    -3,
+    -3.2,
+    0
+   ],
+   "sprite": "square",
+   "color": "#8FA3BF",
+   "order": 0,
+   "scale": [
+    1.4,
+    0.6,
+    1
+   ],
+   "children": [
+    {
+     "id": "muzzle",
+     "position": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enemy",
+   "position": [
+    -3,
+    2,
+    0
+   ],
+   "scale": [
+    1.4,
+    1.4,
+    1
+   ],
+   "sprite": "circle",
+   "color": "#E6734D",
+   "order": 1,
+   "components": {
+    "HitFlash": {}
+   }
+  },
+  {
+   "id": "beam",
+   "components": {
+    "LineRenderer": {
+     "startColor": "#7FF0FF",
+     "endColor": "#FFFFFF",
+     "sortingOrder": 2
+    }
+   },
+   "color": "#7FF0FF",
+   "unlit": true
+  },
+  {
+   "id": "view",
+   "components": {
+    "IncrementalView": {
+     "game": "@game:IncrementalGame",
+     "muzzle": "@muzzle:Transform",
+     "enemy": "@enemy:Transform",
+     "enemyFlash": "@enemy:HitFlash",
+     "beam": "@beam:LineRenderer",
+     "enemyBody": "@enemy:SpriteRenderer"
+    }
+   }
+  },
+  {
+   "id": "hud",
+   "components": {
+    "IncrementalHud": {
+     "game": "@game:IncrementalGame"
+    }
+   }
+  },
+  {
+   "id": "signals",
+   "components": {
+    "IncrementalSignals": {
+     "game": "@game:IncrementalGame",
+     "muzzle": "@muzzle:Transform",
+     "enemy": "@enemy:Transform"
+    }
+   }
+  }
+ ]
+}

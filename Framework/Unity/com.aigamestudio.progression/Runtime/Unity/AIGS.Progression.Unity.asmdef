@@ -1,0 +1,1 @@
+{ "name": "AIGS.Progression.Unity", "rootNamespace": "AIGameStudio.Progression", "references": ["AIGS.Progression"], "autoReferenced": true }

@@ -1,0 +1,18 @@
+{
+  "project_id": "kit_incremental",
+  "title": "Incremental Laser",
+  "engine": "unity",
+  "engine_version": "6000.3.22f1",
+  "dimension": "2D",
+  "kit": "incremental",
+  "modules": [
+    "combat",
+    "foundation",
+    "inventory",
+    "persistence",
+    "progression",
+    "signals",
+    "tools"
+  ],
+  "created": "2026-12-24T06:00:04+00:00"
+}

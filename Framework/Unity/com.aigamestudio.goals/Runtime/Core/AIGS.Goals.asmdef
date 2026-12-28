@@ -1,0 +1,7 @@
+{
+  "name": "AIGS.Goals",
+  "rootNamespace": "AIGameStudio.Goals",
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

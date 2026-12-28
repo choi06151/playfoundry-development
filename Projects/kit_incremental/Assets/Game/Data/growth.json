@@ -1,0 +1,15 @@
+{
+  "name": "incremental_default",
+  "stats": {"attack": 5, "attack_speed": 1, "crit_chance": 0.05, "crit_mult": 2, "income_per_click": 1},
+  "upgrades": [
+    {"id": "power", "name": "Laser Power", "cost_base": 10, "cost_growth": 1.13, "effects": [{"stat": "attack", "op": "add", "value": 4}], "tags": ["attack"]},
+    {"id": "rate", "name": "Pulse Rate", "cost_base": 60, "cost_growth": 1.35, "max_level": 40, "effects": [{"stat": "attack_speed", "op": "add", "value": 0.1}], "tags": ["attack"]},
+    {"id": "crit", "name": "Focus Lens", "cost_base": 200, "cost_growth": 1.6, "max_level": 15, "effects": [{"stat": "crit_chance", "op": "add", "value": 0.03}], "unlock": {"stage": 5}, "tags": ["attack"]},
+    {"id": "core", "name": "Core Overdrive", "cost_base": 1500, "cost_growth": 4, "effects": [{"stat": "power", "op": "mult", "value": 1.5}], "unlock": {"stage": 10}, "tags": ["attack"]},
+    {"id": "drone", "name": "Salvage Drone", "cost_base": 25, "cost_growth": 1.17, "effects": [{"stat": "income", "op": "add", "value": 1}], "tags": ["income"]},
+    {"id": "tap", "name": "Tap Value", "cost_base": 15, "cost_growth": 1.25, "effects": [{"stat": "income_per_click", "op": "add", "value": 1}], "tags": ["income"]}
+  ],
+  "stages": {"hp_base": 12, "hp_growth": 1.19, "reward_base": 3, "reward_growth": 1.16, "enemies": 8, "boss_every": 10, "boss_hp_mult": 8, "boss_reward_mult": 10, "boss_time_limit_s": 30, "kill_overhead_s": 0.3},
+  "offline": {"rate": 0.5, "cap_hours": 8},
+  "prestige": {"divisor": 50000, "exponent": 0.5, "bonus_per_point": 0.05, "bonus_stat": "power"}
+}

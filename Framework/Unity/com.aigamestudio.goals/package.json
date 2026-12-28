@@ -1,0 +1,9 @@
+{
+  "name": "com.aigamestudio.goals",
+  "displayName": "AIGS Goals",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "description": "Achievements, quests and milestones: counters, chains, one-time rewards, saving.",
+  "dependencies": {},
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개발 스튜디오</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header>
+  <strong>개발 스튜디오</strong>
+  <label>프로젝트 <select id="project"></select></label>
+  <span id="busy" role="status"></span>
+</header>
+<nav aria-label="화면"><ul id="nav"></ul></nav>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="alert" hidden></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
