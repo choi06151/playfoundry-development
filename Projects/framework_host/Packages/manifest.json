@@ -11,6 +11,7 @@
     "com.aigamestudio.persistence": "file:../../../Framework/Unity/com.aigamestudio.persistence",
     "com.aigamestudio.progression": "file:../../../Framework/Unity/com.aigamestudio.progression",
     "com.aigamestudio.runs": "file:../../../Framework/Unity/com.aigamestudio.runs",
+    "com.aigamestudio.signals": "file:../../../Framework/Unity/com.aigamestudio.signals",
     "com.aigamestudio.tools": "file:../../../Framework/Unity/com.aigamestudio.tools",
     "com.unity.ai.navigation": "2.0.14",
     "com.unity.inputsystem": "1.20.0",
@@ -46,6 +47,7 @@
     "com.aigamestudio.persistence",
     "com.aigamestudio.progression",
     "com.aigamestudio.runs",
+    "com.aigamestudio.signals",
     "com.aigamestudio.tools"
   ]
 }

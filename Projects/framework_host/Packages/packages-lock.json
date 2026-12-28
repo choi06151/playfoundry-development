@@ -99,6 +99,12 @@
         "com.aigamestudio.goals": "0.1.0"
       }
     },
+    "com.aigamestudio.signals": {
+      "version": "file:../../../Framework/Unity/com.aigamestudio.signals",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
     "com.aigamestudio.tools": {
       "version": "file:../../../Framework/Unity/com.aigamestudio.tools",
       "depth": 0,

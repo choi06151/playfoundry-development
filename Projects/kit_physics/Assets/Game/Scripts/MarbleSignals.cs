@@ -16,6 +16,11 @@ namespace Game
 
         private void Start()
         {
+            if (GameSignals.HasScreens && Camera.main != null)
+            {   // the board stands left of the built-in HUD; delivered screens frame the middle and cover the bottom
+                Camera.main.orthographicSize = 8.5f;
+                Camera.main.transform.position = new Vector3(-2.67f, -0.9f, -10);
+            }
             game.Growth.Purchased += OnPurchased;
             Command("purchase_upgrade", (_, id) => game.Growth.Def.Upgrades.Any(u => u.Id == id) && game.Growth.TryBuy(id, Count(id)));
             Command("claim_offline", (_, __) => { GameSignals.CloseScreens(); return true; });                            // the money was added while loading

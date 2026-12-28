@@ -3,9 +3,9 @@
 Fully Verified: 실제 엔진/도구에서 시험했고 게임에서 사용까지 확인. Partially: 일부만 실제 확인. Untested: 구현만. Mock: 대본·가짜 엔진 시험. Blocked: 환경 때문에 불가. Not Implemented.
 
 ## 시험 결과
-- `framework verify`: Unity EditMode+PlayMode 139/139, dotnet 184/184
+- `framework verify`: Unity EditMode+PlayMode 145/145, dotnet 184/184
 - Python 90/90 (에이전트 흐름 시험은 대본 응답 + 가짜 엔진 = Mock)
-- 키트 PlayMode: Action2D 8/8, Action3D 9/9, Incremental 6/6, Roguelite 8/8, PhysicsIncremental 5/5. 화면과 소리(Action3D는 맵도)를 넣은 사본: Action3D 9/9, Incremental 6/6, Roguelite 8/8. Action2D와 PhysicsIncremental은 확인 중
+- 키트 PlayMode: Action2D 8/8, Action3D 9/9, Incremental 6/6, Roguelite 8/8, PhysicsIncremental 5/5. 화면과 소리(Action3D는 맵도)를 넣은 사본: Action3D 9/9, Incremental 6/6, Roguelite 8/8, Action2D 8/8, PhysicsIncremental 5/5
 - Unreal 5.8.4 Automation 4/4
 
 ## Framework 모듈
@@ -34,7 +34,7 @@ Fully Verified: 실제 엔진/도구에서 시험했고 게임에서 사용까�
 | Studio Core 연동 | Partially | 격리 작업 공간에서 확인. 사용자 Core에는 등록하지 않음 |
 | Design 연동 | Partially | 스키마·수치 parity. 실제 완성 기획 없음 |
 | Art / World 연동 | Partially | 에셋 1종, 맵 1종 확인 |
-| UI·Audio 연동 | Partially | `signals` 모듈, `ui integrate`, `audio integrate`. 키트 3종(Action3D, Incremental, Roguelite)에 화면과 소리를 넣고 PlayMode 시험, Windows 빌드, 실행 화면을 확인했다. 실제 스피커로 듣는 확인은 하지 않았다 |
+| UI·Audio 연동 | Partially | `signals` 모듈, `ui integrate`, `audio integrate`. 키트 5종 모두에 화면과 소리를 넣고 PlayMode 시험, Windows 빌드, 실행 화면을 확인했다. 실제 스피커로 듣는 확인은 하지 않았다 |
 | QA·Marketing 연동 | Not Implemented | 빌드 폴더를 넘기는 것까지. QA가 찾은 문제를 받아 고치는 기능은 없다 |
 | 성능 측정 | Partially | kit_action3d: p95 4.27ms, GC 333B/frame, 84 draw calls (이 PC 1회) |
 | Unreal 확장 | Partially | 컴파일·레벨·시험. 패키징 빌드, 기획 자동 구현, 에셋 통합 없음 |

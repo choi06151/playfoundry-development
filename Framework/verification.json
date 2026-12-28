@@ -1,6 +1,6 @@
 {
   "ai": {
-    "status": "Fully Verified",
+    "status": "Partially Verified",
     "digest": "c9b44afcfe8e0a8e",
     "engine_versions": [
       "6000.3.22f1"
@@ -9,27 +9,13 @@
       "unity_edit_mode": {
         "total": 5,
         "passed": 5,
-        "at": "2026-12-28T00:44:14+00:00"
-      },
-      "play_mode_in_kits": {
-        "roguelite": {
-          "tests": 8,
-          "at": "2026-12-28T09:47:40+00:00"
-        },
-        "action2d": {
-          "tests": 8,
-          "at": "2026-12-28T09:59:34+00:00"
-        },
-        "action3d": {
-          "tests": 9,
-          "at": "2026-12-28T09:56:05+00:00"
-        }
+        "at": "2026-12-28T11:01:56+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:56+00:00"
   },
   "combat": {
-    "status": "Fully Verified",
+    "status": "Partially Verified",
     "digest": "5459b6aa853c50fc",
     "engine_versions": [
       "6000.3.22f1"
@@ -38,31 +24,13 @@
       "unity_edit_mode": {
         "total": 11,
         "passed": 11,
-        "at": "2026-12-28T00:44:14+00:00"
-      },
-      "play_mode_in_kits": {
-        "roguelite": {
-          "tests": 8,
-          "at": "2026-12-28T09:47:40+00:00"
-        },
-        "action2d": {
-          "tests": 8,
-          "at": "2026-12-28T09:59:34+00:00"
-        },
-        "action3d": {
-          "tests": 9,
-          "at": "2026-12-28T09:56:05+00:00"
-        },
-        "incremental": {
-          "tests": 6,
-          "at": "2026-12-28T09:44:30+00:00"
-        }
+        "at": "2026-12-28T11:01:56+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:56+00:00"
   },
   "foundation": {
-    "status": "Fully Verified",
+    "status": "Partially Verified",
     "digest": "caeb17b1b72df601",
     "engine_versions": [
       "6000.3.22f1"
@@ -71,36 +39,14 @@
       "unity_edit_mode": {
         "total": 12,
         "passed": 12,
-        "at": "2026-12-28T00:44:14+00:00"
-      },
-      "play_mode_in_kits": {
-        "roguelite": {
-          "tests": 8,
-          "at": "2026-12-28T09:47:40+00:00"
-        },
-        "action2d": {
-          "tests": 8,
-          "at": "2026-12-28T09:59:34+00:00"
-        },
-        "action3d": {
-          "tests": 9,
-          "at": "2026-12-28T09:56:05+00:00"
-        },
-        "incremental": {
-          "tests": 6,
-          "at": "2026-12-28T09:44:30+00:00"
-        },
-        "physics_incremental": {
-          "tests": 5,
-          "at": "2026-12-28T09:53:49+00:00"
-        }
+        "at": "2026-12-28T11:01:56+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:56+00:00"
   },
   "gameplay": {
-    "status": "Fully Verified",
-    "digest": "564361756b835612",
+    "status": "Partially Verified",
+    "digest": "cf0b68cbe26ba838",
     "engine_versions": [
       "6000.3.22f1"
     ],
@@ -108,27 +54,13 @@
       "unity_edit_mode": {
         "total": 7,
         "passed": 7,
-        "at": "2026-12-28T00:44:14+00:00"
-      },
-      "play_mode_in_kits": {
-        "roguelite": {
-          "tests": 7,
-          "at": "2026-12-28T00:57:35+00:00"
-        },
-        "action2d": {
-          "tests": 7,
-          "at": "2026-12-28T01:02:44+00:00"
-        },
-        "action3d": {
-          "tests": 8,
-          "at": "2026-12-28T01:15:51+00:00"
-        }
+        "at": "2026-12-28T11:01:56+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:56+00:00"
   },
   "inventory": {
-    "status": "Fully Verified",
+    "status": "Partially Verified",
     "digest": "eb347bf56afe2183",
     "engine_versions": [
       "6000.3.22f1"
@@ -137,23 +69,13 @@
       "unity_edit_mode": {
         "total": 7,
         "passed": 7,
-        "at": "2026-12-28T00:44:14+00:00"
-      },
-      "play_mode_in_kits": {
-        "roguelite": {
-          "tests": 8,
-          "at": "2026-12-28T09:47:40+00:00"
-        },
-        "incremental": {
-          "tests": 6,
-          "at": "2026-12-28T09:44:30+00:00"
-        }
+        "at": "2026-12-28T11:01:56+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:56+00:00"
   },
   "persistence": {
-    "status": "Fully Verified",
+    "status": "Partially Verified",
     "digest": "b1cc6a1904fb883d",
     "engine_versions": [
       "6000.3.22f1"
@@ -162,28 +84,14 @@
       "unity_edit_mode": {
         "total": 8,
         "passed": 8,
-        "at": "2026-12-28T00:44:14+00:00"
-      },
-      "play_mode_in_kits": {
-        "roguelite": {
-          "tests": 8,
-          "at": "2026-12-28T09:47:40+00:00"
-        },
-        "incremental": {
-          "tests": 6,
-          "at": "2026-12-28T09:44:30+00:00"
-        },
-        "physics_incremental": {
-          "tests": 5,
-          "at": "2026-12-28T09:53:49+00:00"
-        }
+        "at": "2026-12-28T11:01:56+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:56+00:00"
   },
   "progression": {
-    "status": "Fully Verified",
-    "digest": "b1924ae2c2d11662",
+    "status": "Partially Verified",
+    "digest": "e4c3926e41c963ab",
     "engine_versions": [
       "6000.3.22f1"
     ],
@@ -191,24 +99,14 @@
       "unity_edit_mode": {
         "total": 30,
         "passed": 30,
-        "at": "2026-12-28T00:44:14+00:00"
-      },
-      "play_mode_in_kits": {
-        "incremental": {
-          "tests": 5,
-          "at": "2026-12-28T01:21:04+00:00"
-        },
-        "physics_incremental": {
-          "tests": 4,
-          "at": "2026-12-28T01:21:20+00:00"
-        }
+        "at": "2026-12-28T11:01:56+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:56+00:00"
   },
   "tools": {
     "status": "Partially Verified",
-    "digest": "0504f7caa6ba5663",
+    "digest": "0ce83a3c8a3071b2",
     "engine_versions": [
       "6000.3.22f1"
     ],
@@ -216,13 +114,13 @@
       "unity_edit_mode": {
         "total": 8,
         "passed": 8,
-        "at": "2026-12-28T00:44:14+00:00"
+        "at": "2026-12-28T11:01:57+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:57+00:00"
   },
   "goals": {
-    "status": "Fully Verified",
+    "status": "Partially Verified",
     "digest": "eda08753ee61e58a",
     "engine_versions": [
       "6000.3.22f1"
@@ -231,16 +129,10 @@
       "unity_edit_mode": {
         "total": 13,
         "passed": 13,
-        "at": "2026-12-28T00:44:14+00:00"
-      },
-      "play_mode_in_kits": {
-        "roguelite": {
-          "tests": 8,
-          "at": "2026-12-28T09:47:40+00:00"
-        }
+        "at": "2026-12-28T11:01:56+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:56+00:00"
   },
   "net": {
     "status": "Partially Verified",
@@ -252,18 +144,18 @@
       "unity_edit_mode": {
         "total": 13,
         "passed": 13,
-        "at": "2026-12-28T00:44:14+00:00"
+        "at": "2026-12-28T11:01:56+00:00"
       },
       "unity_play_mode": {
         "total": 3,
         "passed": 3,
-        "at": "2026-12-28T00:44:14+00:00"
+        "at": "2026-12-28T11:01:56+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:56+00:00"
   },
   "runs": {
-    "status": "Fully Verified",
+    "status": "Partially Verified",
     "digest": "347742c2360db591",
     "engine_versions": [
       "6000.3.22f1"
@@ -272,19 +164,13 @@
       "unity_edit_mode": {
         "total": 15,
         "passed": 15,
-        "at": "2026-12-28T00:44:14+00:00"
-      },
-      "play_mode_in_kits": {
-        "roguelite": {
-          "tests": 8,
-          "at": "2026-12-28T09:47:40+00:00"
-        }
+        "at": "2026-12-28T11:01:56+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:57+00:00"
   },
   "feedback": {
-    "status": "Fully Verified",
+    "status": "Partially Verified",
     "digest": "f63bc2d7a71bab3f",
     "engine_versions": [
       "6000.3.22f1"
@@ -293,24 +179,34 @@
       "unity_edit_mode": {
         "total": 3,
         "passed": 3,
-        "at": "2026-12-28T00:44:14+00:00"
+        "at": "2026-12-28T11:01:56+00:00"
       },
       "unity_play_mode": {
         "total": 4,
         "passed": 4,
-        "at": "2026-12-28T00:44:14+00:00"
-      },
-      "play_mode_in_kits": {
-        "roguelite": {
-          "tests": 8,
-          "at": "2026-12-28T09:47:40+00:00"
-        },
-        "physics_incremental": {
-          "tests": 5,
-          "at": "2026-12-28T09:53:49+00:00"
-        }
+        "at": "2026-12-28T11:01:56+00:00"
       }
     },
-    "checked_at": "2026-12-28T00:44:14+00:00"
+    "checked_at": "2026-12-28T11:01:56+00:00"
+  },
+  "signals": {
+    "status": "Partially Verified",
+    "digest": "3bf93e41d28dd6c1",
+    "engine_versions": [
+      "6000.3.22f1"
+    ],
+    "tests": {
+      "unity_edit_mode": {
+        "total": 5,
+        "passed": 5,
+        "at": "2026-12-28T11:01:57+00:00"
+      },
+      "unity_play_mode": {
+        "total": 1,
+        "passed": 1,
+        "at": "2026-12-28T11:01:57+00:00"
+      }
+    },
+    "checked_at": "2026-12-28T11:01:57+00:00"
   }
 }
