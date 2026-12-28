@@ -11,7 +11,7 @@ from .util import EXIT, StudioError, redact
 
 # command -> operation. The rest of the options come from the operation itself.
 COMMANDS: dict[str, dict[str, str]] = {
-    "engine": {"list": "get_engine_status", "health": "get_engine_status", "logs": "get_engine_logs", "run": "run_game", "stop": "stop_game"},
+    "engine": {"recommend": "recommend_engine", "list": "get_engine_status", "health": "get_engine_status", "logs": "get_engine_logs", "run": "run_game", "stop": "stop_game"},
     "project": {"list": "get_project_status", "status": "get_project_status", "create": "create_game_project", "analyze": "analyze_game_project", "structure": "get_project_structure", "dependencies": "get_project_dependencies", "find": "search_code", "impact": "analyze_change_impact", "clean": "clean_project"},
     "framework": {"search": "search_framework_modules", "show": "get_framework_module", "check": "check_module_compatibility", "install": "install_framework_module", "verify": "verify_framework", "register": "register_module_candidate", "validate": "validate_module_candidate", "candidates": "list_module_candidates"},
     "starterkit": {"list": "list_starter_kits", "create": "create_from_starter_kit"},
@@ -67,8 +67,6 @@ def parser() -> argparse.ArgumentParser:
         g = sub.add_parser(group, help=", ".join(actions)).add_subparsers(dest="action", required=True)
         for a, target in actions.items():
             q = g.add_parser(a, help=OPS[target].title, description=OPS[target].description)
-            if group == "project" and a == "create":
-                q.add_argument("--engine", choices=["unity", "unreal"], default="unity")
             _add_fields(q, target)
     k = sub.choices["framework"]._subparsers._group_actions[0].add_parser("promote", help="검증한 후보를 Framework에 넣는다")  # type: ignore[union-attr]
     k.add_argument("--candidate", required=True)
@@ -141,8 +139,6 @@ def main(argv: list[str] | None = None) -> int:
             from .ops import OPS
             o = OPS[a.op]
             data = {k: getattr(a, k) for k in o.model.model_fields if hasattr(a, k)}
-            if a.command == "project" and a.action == "create" and a.engine == "unreal":
-                raise StudioError("ENGINE_UNSUPPORTED", "Unreal 프로젝트 생성은 구현하지 않았다. 지원하는 엔진은 Unity다", "unavailable")
             if o.long:
                 jid = jobs.start(a.op, data)
                 out = jobs.background(jid) if a.background else jobs.execute(jid)

@@ -92,20 +92,24 @@ def validate(s: dict[str, Any]) -> dict[str, Any]:
     return {"ok": not errors, "errors": errors[:30], "basis": basis}
 
 
-def choose_kit(s: dict[str, Any]) -> dict[str, Any]:
+def choose_kit(s: dict[str, Any], engine: str = "unity") -> dict[str, Any]:
     """The kit that covers most of the design. The score is explained, and a weak match says so."""
     kinds = {x["kind"] for x in s["systems"]}
     genre = " ".join(s.get("genre", [])).lower().replace("-", "_").replace(" ", "_")
     dims = {l.get("dimension") for l in s.get("production", {}).get("levels", [])}
     rows = []
-    for k in projects.kits().values():
+    for k in projects.kits(engine).values():
         why, score = [], 0.0
         if hit := [g for g in k["genre"] if g in genre]:
             score += 5 + len(hit)
             why.append(f"장르 일치: {', '.join(hit)}")
         have = set(framework.closure(k["modules"]))
         need = {m for x in kinds for m in KIND_MODULES.get(x, [])}
-        if need:
+        if engine == "unreal":                              # C++ kits have no framework modules; they name the kinds of systems that they start
+            covered = kinds & set(k.get("covers", []))
+            score += 4 * len(covered) / len(kinds)
+            why.append(f"시스템 종류 {len(kinds)}개 중 {len(covered)}개의 바탕이 있다")
+        elif need:
             score += 4 * len(need & have) / len(need)
             why.append(f"필요한 모듈 {len(need)}개 중 {len(need & have)}개 포함")
         if s.get("simulations", {}).get("growth") and "simulations.growth" in k.get("accepts", {}):
@@ -120,30 +124,41 @@ def choose_kit(s: dict[str, Any]) -> dict[str, Any]:
     return {"kit_id": best["kit_id"], "confidence": "high" if best["score"] >= 8 else "medium" if best["score"] >= 5 else "low", "reasons": best["reasons"], "alternatives": rows[1:]}
 
 
-def analyze(s: dict[str, Any]) -> dict[str, Any]:
-    """Requirements, module coverage, open questions and feasibility. No agent is used, so equal input gives equal output."""
+def analyze(s: dict[str, Any], engine: str = "auto") -> dict[str, Any]:
+    """Engine, requirements, module coverage, open questions and feasibility. No agent is used, so equal input gives equal output."""
     from ..engines import unity
+    from .engine_choice import decide
+    choice = decide(s, engine)
+    ue = choice["engine"] == "unreal"
+    kit = choose_kit(s, choice["engine"])
+    covers = set(projects.kits("unreal")[kit["kit_id"]].get("covers", [])) if ue else set()
     mods, rows, questions, changes, risks = framework.modules(), [], [], [], []
     for y in s["systems"]:
-        need = [m for m in KIND_MODULES.get(y["kind"], []) if m in mods]
+        need = [] if ue else [m for m in KIND_MODULES.get(y["kind"], []) if m in mods]
         vague = [r for r in y["rules"] if VAGUE.search(r) and not re.search(r"\d", r)]
         rows.append({"system_id": y["id"], "name": y["name"], "kind": y["kind"], "modules": need, "role": role_for(y["kind"]), "rules": len(y["rules"]), "acceptance": len(y["acceptance"]), "vague_rules": vague,
-                     "coverage": "framework" if need else "new_code", "note": "" if need else f"{NO_MODULE.get(y['kind'], y['kind'])}: 공용 모듈이 없어 새로 만든다"})
+                     "coverage": "framework" if need else "kit" if y["kind"] in covers else "new_code", "note": "" if need else "C++ 키트에 바탕이 있다. 기획의 규칙은 아직 들어 있지 않다" if y["kind"] in covers else f"{NO_MODULE.get(y['kind'], y['kind'])}: 공용 모듈이 없어 새로 만든다"})
         questions += [{"system": y["id"], "about": r, "why": "수치나 조건이 없어 구현이 여러 가지로 갈린다"} for r in vague]
-    installed = {p for e in unity.editors().values() for p in e["platforms"]}
+    installed = {"windows"} if ue else {p for e in unity.editors().values() for p in e["platforms"]}
     names = {"windows": r"win|pc|steam|desktop", "webgl": r"web|html|browser", "android": r"android|mobile|모바일", "ios": r"ios|iphone|ipad|mobile|모바일"}
     platforms = []
     for t in s.get("target_platforms", []):
         for p, rx in names.items():
             if re.search(rx, t, re.I):
                 ok = p in installed and p != "ios"
-                row = {"platform": p, "requested_as": t, "buildable_here": ok, "reason": "" if ok else "macOS와 Xcode, 서명이 필요하다" if p == "ios" else "Unity 빌드 모듈이 없다"}
+                row = {"platform": p, "requested_as": t, "buildable_here": ok, "reason": "" if ok else "macOS와 Xcode, 서명이 필요하다" if p == "ios" else "Unreal 5는 웹 빌드를 지원하지 않는다" if ue and p == "webgl" else "이 Studio의 Unreal 빌드는 Windows만 지원한다" if ue else "Unity 빌드 모듈이 없다"}
                 if row not in platforms:
                     platforms.append(row)
-    engine = (s.get("target_engine") or "unity").lower()
-    if "unity" not in engine:
-        risks.append({"risk": f"기획은 {s['target_engine']}을 지정했다", "level": "high", "mitigation": "자동 구현은 Unity만 지원한다. Unity로 만들지 여부를 사용자가 정한다"})
-        questions.append({"system": None, "about": f"target_engine={s['target_engine']}", "why": "이 Studio의 자동 구현은 Unity 기준이다"})
+    risks += [{"risk": w, "level": "medium", "mitigation": "engine recommend의 근거를 보고 엔진을 다시 정한다"} for w in choice["warnings"]]
+    if choice["needs_decision"]:
+        questions.append({"system": None, "about": "엔진", "why": f"Unity와 Unreal의 점수 차이가 작다({choice['recommendation']['scores']}). --engine으로 정한다"})
+    if ue:
+        genre = next((r for r in kit["reasons"] if r.startswith("장르 일치")), None)
+        if not genre and not any(l.get("dimension") == "3D" for l in s.get("production", {}).get("levels", [])):
+            risks.append({"risk": "Unreal 키트는 3인칭 3D 액션뿐이라 이 기획의 바탕이 되지 않는다", "level": "high", "mitigation": "Unity로 만들거나 이 장르의 Unreal 키트를 먼저 만든다"})
+            questions.append({"system": None, "about": "엔진", "why": "이 장르의 Unreal 키트가 없다. Unity로 만들지 정한다"})
+        if platforms and not any(p["buildable_here"] for p in platforms):
+            risks.append({"risk": "요청한 플랫폼을 Unreal로 빌드할 수 없다", "level": "high", "mitigation": "Unity로 만들거나 Windows를 대상에 넣는다"})
     if s.get("constraints", {}).get("multiplayer"):
         risks.append({"risk": "멀티플레이 요구", "level": "high", "mitigation": "네트워크 모듈이 없다. 1인용으로 먼저 검증한다"})
     if "growth" not in s.get("simulations", {}) and any(y["kind"] in ("progression", "economy", "upgrade") for y in s["systems"]):
@@ -157,7 +172,7 @@ def analyze(s: dict[str, Any]) -> dict[str, Any]:
     hours = {k: round(sum(f[f"hours_{k}"] for f in code), 1) for k in ("low", "likely", "high")}
     if len(rows) > 10:
         risks.append({"risk": f"시스템이 {len(rows)}개다", "level": "medium", "mitigation": "prototype 단계 기능부터 만든다"})
-    return {"project_id": s["project_id"], "title": s["title"], "genre": s["genre"], "schema": validate(s), "systems": rows, "modules": framework.closure(sorted({m for r in rows for m in r["modules"]})), "kit": choose_kit(s),
+    return {"project_id": s["project_id"], "title": s["title"], "genre": s["genre"], "engine": choice, "schema": validate(s), "systems": rows, "modules": framework.closure(sorted({m for r in rows for m in r["modules"]})), "kit": kit,
             "platforms": platforms, "assets": [{k: a.get(k) for k in ("id", "name", "kind", "pipeline", "priority", "phase")} for a in s.get("production", {}).get("assets", [])],
             "levels": [{k: l.get(k) for k in ("id", "name", "map_type", "dimension", "camera")} for l in s.get("production", {}).get("levels", [])], "screens": [x["id"] for x in s.get("production", {}).get("screens", [])],
             "sounds": len(s.get("production", {}).get("sounds", [])), "estimated_code_hours_by_design": hours, "complexity": "high" if len(rows) > 9 or any(r["level"] == "high" for r in risks) else "medium" if len(rows) > 4 else "low",

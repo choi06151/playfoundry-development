@@ -14,13 +14,18 @@ def _decision(topic: str, choice: str, reason: str, alternatives: list[str], cos
 
 def technical_design(s: dict[str, Any], a: dict[str, Any] | None = None, kit_id: str | None = None) -> dict[str, Any]:
     a = a or sp.analyze(s)
+    if a["engine"]["engine"] == "unreal":
+        from .unreal_game import technical_design as unreal_design
+        return unreal_design(s, a)
     kit = projects.kits()[kit_id or a["kit"]["kit_id"]]
     mods = framework.closure(sorted({*a["modules"], *kit["modules"], "tools"}))
     kinds = {r["kind"] for r in a["systems"]}
     platforms = [p["platform"] for p in a["platforms"]] or ["windows"]
     web, mobile = "webgl" in platforms, bool({"android", "ios"} & set(platforms))
     saves, dim = "persistence" in mods, kit["dimension"]
+    r = a["engine"]["recommendation"]
     decisions = [
+        _decision("엔진", "Unity", {"user": "사용자가 정했다", "design": "기획이 정했다", "rules": "기획을 규칙으로 평가했다"}[a["engine"]["decided_by"]] + "".join(f"; {x['reason']}" for x in r["reasons"] if x["engine"] == "unity"), [f"Unreal ({r['scores']['unreal']}점, Unity {r['scores']['unity']}점)"], "; ".join(a["engine"]["trade_offs"])),
         _decision("시작점", f"Starter Kit '{kit['kit_id']}'", "; ".join(a["kit"]["reasons"]) or "사용자가 지정했다", [f"{x['kit_id']} ({x['score']}점)" for x in a["kit"]["alternatives"]] + ["빈 프로젝트에서 시작"], "키트의 구조를 따라야 한다"),
         _decision("규칙과 엔진 분리", "게임 규칙은 순수 C#, MonoBehaviour는 입력과 표현만 맡는다", "규칙을 엔진 없이 빠르게 시험할 수 있다", ["MonoBehaviour에 규칙까지 작성: 작은 시제품은 더 빠르지만 자동 시험이 느려진다"]),
         _decision("데이터", "JSON TextAsset", "Design Studio 수치를 변환 없이 읽고 사람이 고칠 수 있다", ["ScriptableObject: 에디터 편집은 편하지만 기획 원본과 이중 관리가 된다"]),
@@ -37,7 +42,7 @@ def technical_design(s: dict[str, Any], a: dict[str, Any] | None = None, kit_id:
     risks += [{"risk": f"{p['platform']} 빌드 불가", "level": "medium", "mitigation": p["reason"]} for p in a["platforms"] if not p["buildable_here"]]
     return {
         "schema_version": "1.0.0", "project_id": s["project_id"], "title": s["title"], "created": now(), "kit": kit["kit_id"], "modules": mods,
-        "target_engine": "unity", "engine_version": config()["unity"]["version"], "target_platforms": a["platforms"],
+        "target_engine": "unity", "engine_choice": a["engine"], "engine_version": config()["unity"]["version"], "target_platforms": a["platforms"],
         "architecture": {"style": "컴포넌트 + 순수 C# 규칙", "layers": ["Framework Core (엔진 없음)", "Framework Unity", "Game Scripts", "Scene Spec"], "assemblies": ["Game", "Game.PlayTests", *(f"AIGS.{_asm(m)}" for m in mods if m != "tools")]},
         "runtime_modules": [{"module": m, "status": framework.get(m)["verification_status"], "version": framework.get(m)["version"]} for m in mods], "editor_module": "com.aigamestudio.tools (씬 조립, 통합, 빌드)",
         "data_model": {"source": sorted(kit.get("data", {}).values()), "from_design": [f"simulations.{k}" for k in s.get("simulations", {})]},
@@ -149,7 +154,7 @@ def schedule(tasks: list[dict[str, Any]]) -> list[list[str]]:
 
 def render_design(d: dict[str, Any]) -> str:
     row = lambda xs: "| " + " | ".join(str(x).replace("|", "\\|").replace("\n", " ") for x in xs) + " |"  # noqa: E731
-    out = [f"# {d['title']}: 기술 설계", f"엔진 Unity {d['engine_version']}, 시작점 `{d['kit']}`, 모듈 {', '.join(d['modules'])}", "## 결정"]
+    out = [f"# {d['title']}: 기술 설계", f"엔진 {d['target_engine'].capitalize()} {d['engine_version']}, 시작점 `{d['kit']}`, 모듈 {', '.join(d['modules']) or '없음'}", "## 결정"]
     out += [f"### {x['topic']}\n\n{x['choice']}\n\n이유: {x['reason']}\n\n대안: {'; '.join(x['alternatives']) or '없음'}" + (f"\n\n대가: {x['cost']}" if x["cost"] else "") for x in d["decisions"]]
     out += ["## 구조", "\n".join(f"- {k}: {v if isinstance(v, str) else ', '.join(map(str, v))}" for k, v in d["architecture"].items()), "## 모듈 검증 상태", "\n".join([row(["모듈", "버전", "상태"]), "|---|---|---|", *(row([m["module"], m["version"], m["status"]]) for m in d["runtime_modules"])]),
             "## 데이터, 씬, 입력, 저장", f"- 데이터: {', '.join(d['data_model']['source'])}\n- 기획 수치: {', '.join(d['data_model']['from_design']) or '없음'}\n- 씬: {', '.join(d['scene_structure']['scenes'])}. {d['scene_structure']['method']}\n- 입력: {d['input']}\n- 에셋: {d['asset_loading']}\n- 저장: {d['save']}\n- 네트워크: {d['network']}",

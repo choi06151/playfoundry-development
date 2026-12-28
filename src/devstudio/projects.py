@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from . import framework
-from .engines import unity
+from .engines import unity, unreal
 from .util import FRAMEWORK, KITS, PROJECTS, StudioError, check_id, config, need_disk, now, read_json, write_json
 
 META = "devstudio.json"
@@ -20,9 +20,20 @@ BASE_PACKAGES = {
 def path_of(pid: str, must_exist: bool = True) -> Path:
     """A project id, or the path of a project folder."""
     p = Path(pid) if any(c in pid for c in "/\\") or Path(pid).is_absolute() else PROJECTS / check_id(pid, "project id")
-    if must_exist and not (p / "ProjectSettings" / "ProjectVersion.txt").exists():
-        raise StudioError("PROJECT_NOT_FOUND", f"Unity 프로젝트가 없다: {p}", "not_found")
+    if must_exist and engine_of(p) is None:
+        raise StudioError("PROJECT_NOT_FOUND", f"Unity나 Unreal 프로젝트가 없다: {p}", "not_found")
     return p.resolve()
+
+
+def engine_of(p: Path) -> str | None:
+    """From the files of the engine, so it also works for projects that this studio did not make."""
+    return "unity" if (p / "ProjectSettings" / "ProjectVersion.txt").exists() else "unreal" if unreal.is_project(p) else None
+
+
+def need_engine(p: Path, engine: str) -> Path:
+    if (e := engine_of(p)) != engine:
+        raise StudioError("ENGINE_UNSUPPORTED", f"'{p.name}'은 {(e or '?').capitalize()} 프로젝트다. 이 작업은 {engine.capitalize()} 프로젝트에서만 된다", "unavailable", project_engine=e)
+    return p
 
 
 def writable(p: Path, allow_external: bool = False) -> Path:
@@ -42,7 +53,7 @@ def _manifest(p: Path) -> dict[str, Any]:
 
 def install(p: Path, ids: list[str], embed: bool = False, allow_external: bool = False) -> dict[str, Any]:
     """Add framework modules with everything they need. `embed` copies the source, for projects that must work without this studio."""
-    writable(p, allow_external)
+    need_engine(writable(p, allow_external), "unity")
     version = unity.project_version(p)
     order = framework.closure(ids)
     for i in order:
@@ -116,15 +127,20 @@ def scene_specs(p: Path) -> list[Path]:
     return sorted((p / "Specs").glob("*.scene.json"))
 
 
-def kits(engine: str = "unity") -> dict[str, dict[str, Any]]:
-    return {k["kit_id"]: {**k, "path": str(f.parent)} for f in sorted(KITS.glob("*/kit.json")) if (k := read_json(f)).get("engine", "unity") == engine}
+def kits(engine: str | None = "unity") -> dict[str, dict[str, Any]]:
+    """The kits of one engine; None: all."""
+    return {k["kit_id"]: {**k, "engine": k.get("engine", "unity"), "path": str(f.parent)} for f in sorted(KITS.glob("*/kit.json")) if engine in (None, (k := read_json(f)).get("engine", "unity"))}
 
 
 def create_from_kit(kit_id: str, pid: str, title: str | None = None, embed: bool = False, assemble: bool = True) -> dict[str, Any]:
-    all_ = kits()
+    all_ = kits(None)
     if kit_id not in all_:
         raise StudioError("KIT_NOT_FOUND", f"Starter Kit '{kit_id}'가 없다", "not_found", known=list(all_))
     k = all_[kit_id]
+    if k["engine"] == "unreal":                               # its plugins are always copied into the project
+        p = unreal.create(pid, kit_id, title or k["name"])
+        m = meta(p)
+        return {"project": p.name, "path": str(p), "engine": "unreal", "engine_version": m["engine_version"], "modules": [], "plugins": m["plugins"], **({"setup": unreal.setup_project(p)} if assemble else {})}
     out = create(pid, title or k["name"], k["modules"], k["dimension"], kit_id, embed, setup=False)
     p = path_of(pid)
     man = _manifest(p)
@@ -162,6 +178,8 @@ def listing() -> list[dict[str, Any]]:
 def clean(p: Path) -> dict[str, Any]:
     """Delete only what Unity regenerates, and only in projects of this studio."""
     writable(p)
+    if engine_of(p) == "unreal":
+        return unreal.clean(p)
     if unity.editor_open(p):
         raise StudioError("EDITOR_OPEN", f"'{p.name}'이 Unity 에디터에 열려 있다", "conflict")
     before = shutil.disk_usage(p).free

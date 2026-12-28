@@ -107,4 +107,53 @@ AIGS_TEST(FActionEnemy, "AIGS.Action.EnemyChasesWindsUpAndHits")
 	return true;
 }
 
+AIGS_TEST(FActionSight, "AIGS.Action.EnemyWaitsUntilThePlayerIsNearOrHitsIt")
+{
+	FPlay Play;
+	APlayerCharacter* P = Play.Spawn<APlayerCharacter>(FVector(0.f, 0.f, 100.f));
+	AEnemyCharacter* E = Play.Spawn<AEnemyCharacter>(FVector(1500.f, 0.f, 100.f));
+	E->Target = P;
+	E->SightRange = 800.f;
+	Play.Run(1.f);
+	TestTrue("waits while the player is far", FMath::Abs(E->GetActorLocation().X - 1500.f) < 5.f);
+	E->Health->Take(5.f, 1, P);
+	Play.Run(1.f);
+	TestTrue("a hit wakes it", E->GetActorLocation().X < 1400.f);
+	return true;
+}
+
+AIGS_TEST(FActionMarkers, "AIGS.Action.WorldMarkersAreReadAndHidden")
+{
+	FPlay Play;
+	auto Mark = [&Play](std::initializer_list<const TCHAR*> Tags, const FVector& At)
+	{
+		AActor* A = Play.World->SpawnActor<AActor>();
+		USceneComponent* Root = NewObject<USceneComponent>(A);
+		A->SetRootComponent(Root);
+		Root->RegisterComponent();
+		A->SetActorLocation(At);
+		for (const TCHAR* T : Tags) A->Tags.Add(T);
+		return A;
+	};
+	AActor* Boss = Mark({TEXT("worldstudio"), TEXT("boss")}, FVector(500.f, 0.f, 0.f));
+	Mark({TEXT("worldstudio"), TEXT("enemy")}, FVector(0.f, 300.f, 0.f));
+	AActor* Prop = Mark({TEXT("worldstudio"), TEXT("prop")}, FVector::ZeroVector);
+	Mark({TEXT("boss")}, FVector::ZeroVector);	// not from World Studio
+	const TArray<FActionMarker> Found = AActionGameMode::TakeMarkers(*Play.World);
+	TestEqual("one boss and one enemy", Found.Num(), 2);
+	const FActionMarker* B = Found.FindByPredicate([](const FActionMarker& M) { return M.bBoss; });
+	TestTrue("the boss stands at its marker", B && B->At.Equals(FVector(500.f, 0.f, 0.f), 1.f));
+	TestTrue("its proxy is hidden", Boss->IsHidden());
+	TestFalse("props stay visible", Prop->IsHidden());
+	return true;
+}
+
+AIGS_TEST(FActionSky, "AIGS.Action.ALevelWithoutASkyGetsOneOnce")
+{
+	FPlay Play;
+	TestTrue("the first call adds a sky", AActionGameMode::EnsureSky(*Play.World));
+	TestFalse("a level with a sky is left alone", AActionGameMode::EnsureSky(*Play.World));
+	return true;
+}
+
 #endif

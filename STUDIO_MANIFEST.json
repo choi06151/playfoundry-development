@@ -3,7 +3,7 @@
   "studio_id": "development-studio",
   "name": "AI Game Development Studio",
   "version": "0.1.0",
-  "description": "게임 기획 명세를 실행되고 시험된 Unity 게임으로 만들고, 검증된 코드를 다음 게임에 다시 쓴다.",
+  "description": "게임 기획 명세를 실행되고 시험된 Unity 또는 Unreal 게임으로 만들고, 검증된 코드를 다음 게임에 다시 쓴다.",
   "development_status": "development",
   "protocols": [
     "cli",
@@ -38,7 +38,7 @@
     {
       "id": "development.create_game_project",
       "name": "프로젝트 생성",
-      "description": "Create a Unity project with the chosen framework modules, render pipeline and input settings.",
+      "description": "Create a project. Unity: with the chosen framework modules, render pipeline and input settings. Unreal: the C++ action kit, compiled, with its map; framework modules are C# and do not apply.",
       "version": "0.1.0",
       "input_schema": {
         "additionalProperties": false,
@@ -82,6 +82,15 @@
             "default": false,
             "title": "Embed",
             "type": "boolean"
+          },
+          "engine": {
+            "default": "unity",
+            "enum": [
+              "unity",
+              "unreal"
+            ],
+            "title": "Engine",
+            "type": "string"
           }
         },
         "required": [
@@ -110,7 +119,8 @@
         "project"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -361,7 +371,8 @@
         "project"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -535,7 +546,7 @@
     {
       "id": "development.clean_project",
       "name": "캐시 정리",
-      "description": "Delete the folders that Unity regenerates, in a project of this studio.",
+      "description": "Delete the folders that the engine regenerates, in a project of this studio.",
       "version": "0.1.0",
       "input_schema": {
         "additionalProperties": false,
@@ -571,7 +582,8 @@
         "project"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -858,7 +870,7 @@
     {
       "id": "development.list_starter_kits",
       "name": "Starter Kit 목록",
-      "description": "Playable starting points with their features and modules.",
+      "description": "Playable starting points of both engines with their features and modules.",
       "version": "0.1.0",
       "input_schema": {
         "additionalProperties": false,
@@ -886,7 +898,8 @@
         "framework"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -968,7 +981,8 @@
         "framework"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -1292,13 +1306,23 @@
     {
       "id": "development.analyze_game_spec",
       "name": "기획 분석",
-      "description": "Check a Design Studio game_spec.json and list requirements, module coverage, open questions and feasibility.",
+      "description": "Check a Design Studio game_spec.json, choose the engine and list requirements, module coverage, open questions and feasibility.",
       "version": "0.1.0",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
           "spec": {
             "title": "Spec",
+            "type": "string"
+          },
+          "engine": {
+            "default": "auto",
+            "enum": [
+              "auto",
+              "unity",
+              "unreal"
+            ],
+            "title": "Engine",
             "type": "string"
           }
         },
@@ -1335,7 +1359,76 @@
         "development"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
+      ],
+      "execution": {
+        "command": [
+          "{exe.python}",
+          "-m",
+          "devstudio.cli",
+          "core",
+          "job",
+          "--request",
+          "{input_file}",
+          "--output",
+          "{output_dir}"
+        ],
+        "result": "stdout_last_line",
+        "shape": "job_result",
+        "ok_exit_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "development.recommend_engine",
+      "name": "엔진 추천",
+      "description": "Unity or Unreal for a finished design: points with reasons, what blocks an engine, what it costs, and whether a person has to decide.",
+      "version": "0.1.0",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "spec": {
+            "title": "Spec",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "title": "recommend_engine",
+        "type": "object"
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "produces": [],
+      "input_artifacts": [
+        {
+          "role": "spec",
+          "artifact_types": [
+            "design-studio.game_design"
+          ],
+          "required": false,
+          "description": "input.spec 대신 앞 작업의 결과물을 쓴다"
+        }
+      ],
+      "execution_mode": "sync",
+      "implementation_status": "implemented",
+      "side_effects": "read_only",
+      "approval_policy": "never",
+      "timeout_seconds": 120,
+      "retry": {
+        "safety": "safe",
+        "max_attempts": 1
+      },
+      "tags": [
+        "development",
+        "개발",
+        "development"
+      ],
+      "engines": [
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -1370,6 +1463,16 @@
           },
           "project": {
             "title": "Project",
+            "type": "string"
+          },
+          "engine": {
+            "default": "auto",
+            "enum": [
+              "auto",
+              "unity",
+              "unreal"
+            ],
+            "title": "Engine",
             "type": "string"
           }
         },
@@ -1411,7 +1514,8 @@
         "development"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -1461,6 +1565,16 @@
             ],
             "default": null,
             "title": "Release"
+          },
+          "engine": {
+            "default": "auto",
+            "enum": [
+              "auto",
+              "unity",
+              "unreal"
+            ],
+            "title": "Engine",
+            "type": "string"
           }
         },
         "required": [],
@@ -1496,7 +1610,8 @@
         "development"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -1743,7 +1858,7 @@
     {
       "id": "development.build_prototype",
       "name": "시제품 제작",
-      "description": "From a game specification to a tested, built game. `systems` limits what agents implement; an empty list uses only the kit.",
+      "description": "From a game specification to a tested, built game. `engine` auto follows the design, then the rules of recommend_engine. `systems` limits what agents implement; an empty list uses only the kit, and Unreal supports only that.",
       "version": "0.1.0",
       "input_schema": {
         "additionalProperties": false,
@@ -1797,6 +1912,15 @@
             ],
             "default": null,
             "title": "Level"
+          },
+          "level_quality": {
+            "default": "graybox",
+            "enum": [
+              "graybox",
+              "high"
+            ],
+            "title": "Level Quality",
+            "type": "string"
           },
           "ui": {
             "anyOf": [
@@ -1860,6 +1984,16 @@
             ],
             "default": null,
             "title": "Max Usd"
+          },
+          "engine": {
+            "default": "auto",
+            "enum": [
+              "auto",
+              "unity",
+              "unreal"
+            ],
+            "title": "Engine",
+            "type": "string"
           }
         },
         "required": [
@@ -1928,7 +2062,8 @@
         "development"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -2057,7 +2192,8 @@
         "engine"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -2479,7 +2615,7 @@
     {
       "id": "development.integrate_level",
       "name": "World Studio 맵 통합",
-      "description": "Put a World Studio map into the game scene as collision, markers and NavMesh.",
+      "description": "Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall.",
       "version": "0.1.0",
       "input_schema": {
         "additionalProperties": false,
@@ -2503,6 +2639,15 @@
             ],
             "default": null,
             "title": "Scene"
+          },
+          "quality": {
+            "default": "graybox",
+            "enum": [
+              "graybox",
+              "high"
+            ],
+            "title": "Quality",
+            "type": "string"
           }
         },
         "required": [
@@ -2544,7 +2689,8 @@
         "engine"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -2788,7 +2934,8 @@
         "engine"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -2818,7 +2965,7 @@
     {
       "id": "development.get_engine_logs",
       "name": "엔진 로그",
-      "description": "The newest Unity logs of a project with the problems found in them.",
+      "description": "The newest engine logs of a project with the problems found in them.",
       "version": "0.1.0",
       "input_schema": {
         "additionalProperties": false,
@@ -2859,7 +3006,8 @@
         "engine"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -2919,7 +3067,8 @@
         "quality"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -2997,7 +3146,8 @@
         "quality"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -3096,7 +3246,7 @@
     {
       "id": "development.run_tests",
       "name": "테스트 실행",
-      "description": "Run the tests in the real editor. Zero tests is not a pass.",
+      "description": "Run the tests in the real editor. Zero tests is not a pass. Unreal has one kind of test: `mode` is ignored and `filter` is the start of the test names.",
       "version": "0.1.0",
       "input_schema": {
         "additionalProperties": false,
@@ -3153,7 +3303,8 @@
         "quality"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -3224,7 +3375,8 @@
         "quality"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -3384,7 +3536,7 @@
     {
       "id": "development.build_game",
       "name": "빌드",
-      "description": "Build and then start the result once. Nothing is uploaded to a store.",
+      "description": "Build and then start the result once. Nothing is uploaded to a store. Unreal builds for Windows only.",
       "version": "0.1.0",
       "input_schema": {
         "additionalProperties": false,
@@ -3438,7 +3590,8 @@
         "build"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -3504,7 +3657,8 @@
         "build"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -3569,7 +3723,8 @@
         "build"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -3639,7 +3794,8 @@
         "build"
       ],
       "engines": [
-        "unity"
+        "unity",
+        "unreal"
       ],
       "execution": {
         "command": [
@@ -3993,7 +4149,7 @@
         "type": "object"
       },
       "implementation_status": "pending",
-      "status_reason": "자동 구현은 Unity만 지원한다",
+      "status_reason": "에이전트가 Unreal C++을 쓰는 과정이 없다. 키트, 맵, 시험, 빌드는 build_prototype과 다른 작업이 지원한다",
       "tags": [
         "development"
       ]

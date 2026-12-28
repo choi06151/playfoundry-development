@@ -9,6 +9,9 @@ min_free_disk_mb = 2500          # builds and imports stop before the disk is fu
 [unreal]
 root = "C:/Program Files/Epic Games/UE_5.8"
 
+[blender]
+path = ""                        # empty: PATH, then the newest one in Program Files
+
 [agents]
 provider = "claude_cli"          # separate headless Claude processes with your signed-in account
 model = "sonnet"

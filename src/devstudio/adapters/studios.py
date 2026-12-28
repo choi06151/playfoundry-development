@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import os
 import shutil
+import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
 from .. import projects
-from ..engines import unity
-from ..util import OUTPUT, ROOT, StudioError, config, read_json, write_json
+from ..engines import unity, unreal
+from ..util import LOGS, OUTPUT, ROOT, StudioError, config, read_json, write_json
 
 
 def root_of(name: str) -> Path:
@@ -58,7 +60,7 @@ def art_packages() -> list[dict[str, Any]]:
 
 def integrate_art(p: Path, artifact: str) -> dict[str, Any]:
     """`artifact` is the name of an Art Studio package or a package folder. Art Studio's own importer does the import."""
-    projects.writable(p)
+    projects.need_engine(projects.writable(p), "unity")
     folder = Path(artifact) if any(c in artifact for c in "/\\") else next((Path(a["path"]) for a in art_packages() if a["name"].lower() == artifact.lower()), None)
     if folder is None or not (folder / "Metadata" / "import.json").exists():
         raise StudioError("ASSET_NOT_FOUND", f"Art Studio 패키지 '{artifact}'가 없다", "not_found", known=[a["name"] for a in art_packages()])
@@ -98,13 +100,17 @@ def world_maps() -> list[dict[str, Any]]:
     return out
 
 
-def integrate_level(p: Path, level: str, scene: str | None = None, bind: dict[str, str] | None = None, disable: list[str] | None = None) -> dict[str, Any]:
+def integrate_level(p: Path, level: str, scene: str | None = None, bind: dict[str, str] | None = None, disable: list[str] | None = None, quality: str = "graybox") -> dict[str, Any]:
     """`level` is the name of a World Studio output or a map file. The kit says which scene, start object and placeholder level belong to it."""
     projects.writable(p)
     f = Path(level) if any(c in level for c in "/\\") else next((Path(m["path"]) for m in world_maps() if m["name"].lower() == level.lower()), None)
     if f is None or not f.exists():
         raise StudioError("LEVEL_NOT_FOUND", f"맵 '{level}'이 없다", "not_found", known=[m["name"] for m in world_maps()])
     d = projects.meta(p)
+    if projects.engine_of(p) == "unreal":
+        return _unreal_level(p, f, d, scene, quality)
+    if quality != "graybox":
+        raise StudioError("ENGINE_UNSUPPORTED", "고품질 배경은 Unreal 프로젝트에만 넣을 수 있다", "unavailable")
     cfg = dict(projects.kits().get(d.get("kit"), {}).get("accepts", {}).get("world_map") or {})
     if scene:
         cfg["scene"] = scene
@@ -122,6 +128,80 @@ def integrate_level(p: Path, level: str, scene: str | None = None, bind: dict[st
     d["levels"] = [x for x in d.get("levels", []) if x["scene"] != cfg["scene"]] + [{**cmd, "map_file": copy.relative_to(p).as_posix()}]
     write_json(p / projects.META, d)
     return {**out["results"][0]["output"], "seconds": out["seconds"], "map": str(f)}
+
+
+def blender() -> Path:
+    if named := config().get("blender", {}).get("path"):
+        found = [Path(named)]
+    else:
+        base = Path(os.environ.get("PROGRAMFILES", "C:/Program Files")) / "Blender Foundation"
+        found = [Path(x)] if (x := shutil.which("blender")) else sorted(base.glob("Blender */blender.exe"), key=lambda x: [int(n) if n.isdigit() else 0 for n in x.parent.name.split()[-1].split(".")], reverse=True)
+    if not found or not found[0].is_file():
+        raise StudioError("BLENDER_MISSING", "Blender를 찾지 못했다. Config/studio.toml의 [blender] path에 blender.exe 경로를 적는다", "unavailable")
+    return found[0]
+
+
+def highpoly_scene(f: Path, out: Path, timeout: float = 900) -> dict[str, Any]:
+    """World Studio's Blender builder makes the high-quality hall of a map in `out`. A map that does not fit, or a hall that blocks the way, is an error."""
+    script = root_of("world") / "Adapters" / "Blender" / "highpoly_cathedral.py"
+    if not script.exists():
+        raise StudioError("STUDIO_MISSING", "World Studio에 고품질 배경 도구가 없다", "unavailable")
+    exe = blender()
+    out.mkdir(parents=True, exist_ok=True)
+    for old in ("result.json", "scene.json"):
+        (out / old).unlink(missing_ok=True)                  # an answer of an earlier run must not pass for this one
+    log = LOGS / "blender" / f"{out.name}-{time.strftime('%Y%m%d-%H%M%S')}.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with open(log, "wb") as fh:
+        try:
+            code = subprocess.run([str(exe), "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(script), "--", str(f.resolve()), str(out), "1", "1", "unreal"], stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT, timeout=timeout).returncode
+        except subprocess.TimeoutExpired:
+            raise StudioError("BLENDER_TIMEOUT", f"{timeout:.0f}초 안에 끝나지 않았다", "tool_failure", log=str(log)) from None
+    text = log.read_text(encoding="utf-8", errors="replace")
+    if why := next((x[7:] for x in text.splitlines() if x.startswith("MISFIT ")), None):
+        raise StudioError("LEVEL_UNSUITABLE", f"이 맵에는 고품질 배경을 만들 수 없다: {why}. quality를 graybox로 하면 박스 형태로 들어간다", "unavailable", log=str(log))
+    if code or not (out / "result.json").exists() or not (out / "scene.json").exists():
+        raise StudioError("BLENDER_FAILED", f"고품질 배경을 만들지 못했다 (exit {code})", "tool_failure", log=str(log), tail=text[-800:])
+    r = read_json(out / "result.json")
+    if r["blocked_by_walls"] or not all(r["route"]["reachable"].values()):
+        raise StudioError("LEVEL_BLOCKED", "만든 배경이 길을 막는다", "tool_failure", blocked=r["blocked"], route=r["route"], log=str(log))
+    return {**r, "scene": str(out / "scene.json"), "log": str(log)}
+
+
+def _unreal_level(p: Path, f: Path, d: dict[str, Any], scene: str | None, quality: str = "graybox") -> dict[str, Any]:
+    """World Studio's own importer builds the level; it never overwrites one, so every call makes a new level."""
+    if scene:
+        raise StudioError("ENGINE_UNSUPPORTED", "Unreal에서는 맵마다 새 레벨을 만든다. scene은 Unity에서만 쓴다", "unavailable")
+    head = read_json(f)
+    if head.get("format") != "worldstudio.map" or str(head.get("format_version", "")).split(".")[0] != "1":
+        raise StudioError("LEVEL_FORMAT", f"{f.name}은 완성된 맵이 아니다(format={head.get('format') or head.get('schema')}). World Studio가 만든 map_data.json을 준다")
+    script = root_of("world") / "Adapters" / "Unreal" / "import_map.py"
+    if not script.exists():
+        raise StudioError("STUDIO_MISSING", "World Studio에 Unreal 가져오기 도구가 없다", "unavailable")
+    dress = root_of("world") / "Adapters" / "Unreal" / "import_highpoly.py"
+    if quality == "high" and not dress.exists():
+        raise StudioError("STUDIO_MISSING", "World Studio에 고품질 배경을 Unreal로 가져오는 도구가 없다", "unavailable")
+    folder = projects.kits("unreal").get(d.get("kit"), {}).get("accepts", {}).get("world_map", {}).get("folder", "/Game/Maps/World")
+    copy = p / "Specs" / "Levels" / f"{f.parent.parent.name if f.name == 'map_data.json' else f.stem}.map.json"
+    copy.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(f, copy)
+    high = highpoly_scene(f, OUTPUT / p.name / "level" / copy.name.removesuffix(".map.json")) if quality == "high" else None          # first, because it can refuse the map
+    r = unreal.run_python(unreal.project_file(p), script, 1200, {"WORLDSTUDIO_MAP": str(copy), "WORLDSTUDIO_FOLDER": folder}, "WORLDSTUDIO_RESULT")
+    if not r.get("success"):
+        raise StudioError("LEVEL_IMPORT_FAILED", f"맵을 Unreal 레벨로 만들지 못했다: {r.get('message') or '저장된 결과가 맵과 다르다'}", "tool_failure", result={k: v for k, v in r.items() if k != "trace"}, log=r["log"])
+    if high:
+        h = unreal.run_python(unreal.project_file(p), dress, 3000, {"WORLDSTUDIO_SCENE": high["scene"], "WORLDSTUDIO_LEVEL": r["level"]}, "WORLDSTUDIO_RESULT")
+        if not h.get("success"):
+            raise StudioError("LEVEL_IMPORT_FAILED", f"고품질 배경을 레벨에 넣지 못했다: {h.get('message') or '놓인 수가 다르다'}. 박스 레벨 {r['level']}은 남아 있고 시작 맵은 바꾸지 않았다", "tool_failure", result={k: v for k, v in h.items() if k not in ("trace", "views")}, log=h["log"])
+    unreal.set_default_map(p, r["level"])
+    kinds = [x.get("kind") for x in head.get("placements", [])]
+    d.update(map=r["level"], levels=[*d.get("levels", []), {"map_file": copy.relative_to(p).as_posix(), "level": r["level"], "quality": quality}])
+    write_json(p / projects.META, d)
+    warnings = [*r.get("warnings", []), "배경만 고품질이다. 플레이어와 적은 키트의 임시 도형이다" if high else "박스 형태의 임시 형상이다. 고품질 모델과 재질은 들어 있지 않다"]
+    if not {"enemy", "boss"} & set(kinds):
+        warnings.append("맵에 적 표시가 없어 키트의 웨이브가 나온다")
+    more = {"highpoly": {**{k: h[k] for k in ("meshes", "nanite_meshes", "instances", "lights", "triangles_shown", "seconds", "log")}, "route": high["route"], "scene": high["scene"], "blender_seconds": high["seconds"], "blender_log": high["log"]}} if high else {}
+    return {"quality": quality, **more, "level": r["level"], "actors": r["actors_found"], "enemies": kinds.count("enemy"), "bosses": kinds.count("boss"), "warnings": warnings, "seconds": r["seconds"], "log": r["log"], "map": str(f)}
 
 
 # --- Core -----------------------------------------------------------------------------------------------------------

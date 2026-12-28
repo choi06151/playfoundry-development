@@ -7,18 +7,21 @@ from typing import Any, Callable
 from .. import projects
 from ..adapters import presentation, studios
 from ..agents.runtime import Budget, Team
-from ..engines import unity
+from ..engines import unity, unreal
 from ..store import Store
 from ..util import OUTPUT, StudioError, digest, write_json
 from . import plan as planning
 from . import spec as sp
+from . import engine_choice, unreal_game
 from .implement import implement_feature
 
 
-def plan_only(spec_path: Path, release: str | None = None) -> dict[str, Any]:
+def plan_only(spec_path: Path, release: str | None = None, engine: str = "auto") -> dict[str, Any]:
     s = sp.load(spec_path)
-    a = sp.analyze(s)
+    a = sp.analyze(s, engine)
     tdd = planning.technical_design(s, a)
+    if a["engine"]["engine"] == "unreal":
+        return {"analysis": a, "design": tdd, "plan": unreal_game.implementation_plan(s, tdd, a, release)}
     return {"analysis": a, "design": tdd, "plan": planning.implementation_plan(s, tdd, a, release)}
 
 
@@ -41,16 +44,21 @@ def growth_file(p: Path, kit: dict[str, Any], s: dict[str, Any]) -> dict[str, An
     return {"file": target.relative_to(p).as_posix(), "digest": digest(growth), "upgrades": len(growth["upgrades"])}
 
 
-def build_prototype(store: Store, job_id: str, spec: str, project: str, systems: list[str] | None = None, assets: list[str] | None = None, level: str | None = None, platforms: list[str] | None = None, max_calls: int | None = None, max_usd: float | None = None, provider: Any = None, ui: str | None = None, audio: str | None = None) -> dict[str, Any]:
+def build_prototype(store: Store, job_id: str, spec: str, project: str, systems: list[str] | None = None, assets: list[str] | None = None, level: str | None = None, platforms: list[str] | None = None, max_calls: int | None = None, max_usd: float | None = None, provider: Any = None, ui: str | None = None, audio: str | None = None, engine: str = "auto", level_quality: str = "graybox") -> dict[str, Any]:
     s = sp.load(Path(spec))
-    d = plan_only(Path(spec))
-    kit_id = d["design"]["kit"]
-    kit = projects.kits()[kit_id]
+    engine_choice.decide(s, engine, strict=True)
+    d = plan_only(Path(spec), engine=engine)
+    kit_id, engine = d["design"]["kit"], d["design"]["target_engine"]
+    kit = projects.kits(engine)[kit_id]
     if not d["analysis"]["feasible"]:
         raise StudioError("NOT_FEASIBLE", "기획에 이 Studio가 풀 수 없는 요구가 있다. 질문에 답한 뒤 다시 실행한다", questions=d["analysis"]["questions"], risks=d["analysis"]["risks"])
     known = [y["id"] for y in s["systems"]]
     if bad := [x for x in systems or [] if x not in known]:
         raise StudioError("SYSTEM_NOT_FOUND", f"명세에 없는 시스템: {', '.join(bad)}", "not_found", known=known)
+    if engine == "unreal":
+        unreal_game.check_request(known, systems, assets, ui, audio, platforms)
+    if level_quality != "graybox" and (engine != "unreal" or not level):
+        raise StudioError("ENGINE_UNSUPPORTED", "고품질 배경은 Unreal 프로젝트에서 level과 함께 쓴다", "unavailable")
     log: dict[str, Any] = {}
 
     def step(name: str, key: Any, fn: Callable[[], Any]) -> Any:
@@ -65,6 +73,8 @@ def build_prototype(store: Store, job_id: str, spec: str, project: str, systems:
         return out
     spec_dg = digest(s)
     log["documents"] = save_documents(project, d)
+    if engine == "unreal":
+        return unreal_game.build(store, job_id, s, spec_dg, project, kit_id, d, level, step, log, level_quality)
 
     def make() -> dict[str, Any]:
         if (projects.PROJECTS / project / projects.META).exists():
@@ -123,7 +133,12 @@ def build_prototype(store: Store, job_id: str, spec: str, project: str, systems:
 
 def build_and_play(p: Path, platform: str, store: Store, development: bool = False) -> dict[str, Any]:
     out = OUTPUT / p.name / platform
-    r = unity.build(p, platform, out, development)
+    if projects.engine_of(p) == "unreal":
+        if platform != "windows":
+            raise StudioError("PLATFORM_BLOCKED", f"이 Studio의 Unreal 빌드는 Windows만 지원한다: {platform}", "unavailable")
+        r = unreal.package(p, out, development)
+    else:
+        r = unity.build(p, platform, out, development)
     r["play"] = play(p.name, platform)
     store.record(p.name, "build", r["play"].get("ok", True), r)
     return r
@@ -135,6 +150,8 @@ def play(pid: str, platform: str, seconds: float = 8) -> dict[str, Any]:
     if platform == "webgl":
         from ..engines.web import play_web
         return play_web(folder, max(seconds, 12), OUTPUT / pid / "web.png")
+    if platform == "windows" and unreal.is_build(folder):
+        return unreal.play(folder, seconds, OUTPUT / pid / "play.png")
     if platform == "windows":
         exe = next((f for f in sorted(folder.glob("*.exe")) if not f.name.startswith("UnityCrashHandler")), None)
         if exe is None:

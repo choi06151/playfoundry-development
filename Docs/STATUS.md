@@ -4,9 +4,9 @@ Fully Verified: 실제 엔진/도구에서 시험했고 게임에서 사용까�
 
 ## 시험 결과
 - `framework verify`: Unity EditMode+PlayMode 145/145, dotnet 184/184
-- Python 90/90 (에이전트 흐름 시험은 대본 응답 + 가짜 엔진 = Mock)
+- Python 120/120 (에이전트 흐름 시험은 대본 응답 + 가짜 엔진 = Mock)
 - 키트 PlayMode: Action2D 8/8, Action3D 9/9, Incremental 6/6, Roguelite 8/8, PhysicsIncremental 5/5. 화면과 소리(Action3D는 맵도)를 넣은 사본: Action3D 9/9, Incremental 6/6, Roguelite 8/8, Action2D 8/8, PhysicsIncremental 5/5
-- Unreal 5.8.4 Automation 4/4
+- Unreal 5.8.4 Automation 7/7
 
 ## Framework 모듈
 | 모듈 | 상태 |
@@ -37,7 +37,9 @@ Fully Verified: 실제 엔진/도구에서 시험했고 게임에서 사용까�
 | UI·Audio 연동 | Partially | `signals` 모듈, `ui integrate`, `audio integrate`. 키트 5종 모두에 화면과 소리를 넣고 PlayMode 시험, Windows 빌드, 실행 화면을 확인했다. 실제 스피커로 듣는 확인은 하지 않았다 |
 | QA·Marketing 연동 | Not Implemented | 빌드 폴더를 넘기는 것까지. QA가 찾은 문제를 받아 고치는 기능은 없다 |
 | 성능 측정 | Partially | kit_action3d: p95 4.27ms, GC 333B/frame, 84 draw calls (이 PC 1회) |
-| Unreal 확장 | Partially | 컴파일·레벨·시험. 패키징 빌드, 기획 자동 구현, 에셋 통합 없음 |
+| 엔진 추천(`engine recommend`) | Partially | 고정 규칙. 점수는 경험 규칙이며 실제 출시작으로 맞춰 보지 않았다. 시험용 기획만 사용 |
+| Unreal 게임 제작 | Partially | 기획(시험용) → 키트 생성 → World 맵(AAA_Cathedral) → Automation 7/7 → Windows Shipping 빌드(691MB, 104초) → 실행 화면 1회(약 184 FPS, 이 PC, 1280x720) 확인. 기획 시스템의 C++ 구현, UI·소리·Art 통합, Web·모바일 빌드 없음. 캐릭터는 임시 도형 |
+| Unreal 고품질 배경 | Partially | `--level-quality high`로 빈 프로젝트에서 생성 → Blender → 가져오기(인스턴스 16,338개, 화면 삼각형 약 2,870만) → Automation 7/7 → Shipping 빌드(802MB) → 실행까지 한 번에 확인. 1920x1080 고정 카메라 5곳 131~140 FPS(RTX 4070 SUPER). 성당 `boss_arena` 한 크기만 된다 |
 
 ## 시험 게임 (§44)
 A Incremental Laser: Fully (laser_lab 일부는 에이전트 구현) · B Physics Web: Fully (WebGL 17.7MB, 헤드리스 Chrome에서 탭·보상·새로고침 후 저장 확인, 60fps는 실기기 성능 아님) · C 2D Boss Rush: Fully (타임슬로우·피격 연출 포함, Animator 애니메이션 없음) · D 3D Action: Partially (애니메이션은 임시 도형) · E Roguelite: Fully · F Cross-Studio: Partially (Design 실제 기획, Core를 통한 빌드 없음) · G Unreal: Partially
@@ -46,10 +48,12 @@ A Incremental Laser: Fully (laser_lab 일부는 에이전트 구현) · B Physic
 - 물리 키트 보드의 9개짜리 줄에서 끝 핀이 오른쪽 벽에 반쯤 겹쳐 보인다.
 - 영문이 아닌 경로에서는 Android·Unreal 빌드를 위해 `%LOCALAPPDATA%\AIGameStudio` 아래에 junction을 만든다.
 - C: 드라이브 여유가 작아 여러 Unity 프로젝트를 동시에 유지하기 어렵다.
+- Unreal 프로젝트는 하나에 약 6GB를 쓴다. `project clean`으로 다시 만들 수 있는 폴더를 지운다.
+- Unreal 키트의 적은 길찾기 없이 곧장 다가와 벽에 걸릴 수 있다.
 - Unreal unreal-mcp 서버는 연결되지 않았다.
 - 모든 화면·에셋은 임시이며 애니메이션 클립이 없다.
 - Skill은 18개만 있다. §8의 Addressables, Shader Graph, Animation, UI Toolkit, GAS, Niagara, Replication, Voxel, Puzzle, Mobile 등은 없다.
 - 대규모 Unity 프로젝트 분석, 장시간 플레이, 실제 게임패드·터치 입력은 시험하지 않았다.
 
 ## 다음 단계
-Android 기기 실행, net을 쓰는 협동 키트와 지연 환경 시험, Animator 통합, Unreal 패키징, 실제 Design 기획으로 전체 파이프라인 재실행.
+Android 기기 실행, net을 쓰는 협동 키트와 지연 환경 시험, Animator 통합, Unreal C++ 에이전트 구현, 성당 외의 Unreal 고품질 맵, 실제 Design 기획으로 전체 파이프라인 재실행.
