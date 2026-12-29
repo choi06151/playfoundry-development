@@ -60,9 +60,9 @@ devstudio prototype build --spec <game_spec.json> --project my_ue --engine unrea
 `--level`에는 맵이 아니라 World Studio의 배치 이름(`Templates/Scenes`)이나 배치 파일 경로를 준다. 실제 돌과 식물을 스캔한 CC0 재질을 내려받아 Blender로 장면을 만들고, 바람·물·안개·구름 그림자가 움직이는 레벨로 가져온다. 같은 배치를 다시 넣으면 그 레벨을 새로 채운다.
 
 - 배치와 테마를 새로 쓰는 방법, 아직 부족한 점은 World Studio의 `Docs/Guides/SCENES.md`에 있다.
-- 스캔은 `Output/scans`에 한 번만 받는다(약 1GB). 다른 곳에 두려면 `DEVSTUDIO_SCANS`에 폴더를 적는다.
+- 스캔은 `Output/scans`에 한 번만 받는다(배경 하나에 약 1GB). 다른 곳에 두려면 `DEVSTUDIO_SCANS`에 폴더를 적는다.
 - `Output/<프로젝트>/CREDITS.md`에 스캔 출처가 생긴다. 게임과 함께 둔다.
-- 함께 들어 있는 배치는 폐허 성당 `chapel_shrine` 하나다. 길이 막히지 않는지는 검사하지 않는다.
+- 함께 들어 있는 배치는 폐허 성당 `chapel_shrine`과 산속 요새 `snow_keep`(눈), `rain_keep`(비 오는 밤)이다. 길이 막히지 않는지는 검사하지 않는다.
 
 ### 한 문장으로 새 배경 만들기
 
