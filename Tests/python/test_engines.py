@@ -285,6 +285,14 @@ def test_high_quality_is_for_unreal(game, tmp_path):
     assert e.value.code == "ENGINE_UNSUPPORTED"
 
 
+@pytest.mark.parametrize("art,counts", [("스타일라이즈드 판타지", True), ("밝은 카툰", True), ("stylised, chunky shapes", True), ("카툰이 아닌 진지한 화풍", False), ("not cartoon, muted", False)])
+def test_stylized_maps_need_unity(art, counts):
+    r = ec.recommend(design(production={"art_style": art, "levels": [LEVEL]}))
+    assert bool([x for x in r["reasons"] if "Unity로만 나온다" in x["reason"]]) is counts, r
+    flat = ec.recommend(design(production={"art_style": art, "levels": [{"dimension": "2D"}]}))
+    assert not [x for x in flat["reasons"] if "Unity로만 나온다" in x["reason"]]
+
+
 def test_cli_recommends(capsys, store, spec_path):
     assert cli.main(["engine", "recommend", "--spec", str(spec_path)]) == 0
     d = json.loads(capsys.readouterr().out)

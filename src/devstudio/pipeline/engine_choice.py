@@ -13,7 +13,9 @@ NAMES = {"unity": "Unity", "unreal": "Unreal"}
 
 NOT = r"^(?:\s*(?:스타일|화풍|느낌|그래픽))?\S{0,3}?\s*(?:지\s*않|않|아닌|아니|보다는|대신|제외|없)"
 REALISTIC = re.compile(r"실사|사실적|사실주의|극사실|포토리얼|시네마틱|영화\s*같|AAA|트리플\s*에이|photo-?\s?real|(?<!un)realis(?:tic|m)|cinematic|next-?gen|lumen|nanite", re.I)
-STYLIZED = re.compile(r"로우\s*폴리|저폴리|카툰|셀\s*셰이딩|미니멀|네온|손그림|복셀|단순한 도형|low-?\s?poly|cartoon|cel-?\s?shad|minimal|neon|hand-?drawn|voxel|flat", re.I)
+STYLIZED = re.compile(r"로우\s*폴리|저폴리|카툰|스타일라이즈|styli[sz]ed|셀\s*셰이딩|미니멀|네온|손그림|복셀|단순한 도형|low-?\s?poly|cartoon|cel-?\s?shad|minimal|neon|hand-?drawn|voxel|flat", re.I)
+# Looks that World Studio draws on generated 3D maps, in Unity only.
+MAP_LOOK = re.compile(r"카툰|셀\s*셰이딩|스타일라이즈|cartoon|cel-?\s?shad|styli[sz]ed", re.I)
 PIXEL = re.compile(r"픽셀|도트|pixel|8-?bit|16-?bit", re.I)
 LIGHT_GENRE = re.compile(r"incremental|idle|clicker|puzzle|casual|hyper|card|match|visual[ _-]?novel|방치|퍼즐|캐주얼|클리커|카드", re.I)
 HEAVY_GENRE = re.compile(r"souls|action[ _-]?rpg|arpg|shooter|fps|tps|horror|survival|open[ _-]?world|third[ _-]?person|first[ _-]?person|소울|슈터|호러|공포|생존|오픈\s*월드", re.I)
@@ -83,6 +85,8 @@ def recommend(s: dict[str, Any]) -> dict[str, Any]:
             add("unreal", 5, f"사실적인 고품질 화면을 원한다({hit}). Lumen과 Nanite를 바로 쓴다", "production.art_style")
     if hit := wanted(STYLIZED, art):
         add("unity", 2, f"단순화한 화풍이다({hit})", "production.art_style")
+    if is_3d and (hit := wanted(MAP_LOOK, art)):
+        add("unity", 3, f"이 모습의 3D 맵은 Unity로만 나온다({hit})", "production.art_style")
     if is_3d:
         cams = {x.get("camera") for x in levels if x.get("dimension") == "3D"}
         if near := cams & {"third_person", "first_person"}:
