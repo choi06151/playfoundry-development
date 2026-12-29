@@ -1,6 +1,8 @@
 """The loop from one sentence to a scene, with SCRIPTED agents and stand-ins for Blender and Unreal. It proves order, limits and recovery, not that the scenes look good."""
 import copy
 import json
+import struct
+import zlib
 from pathlib import Path
 
 import pytest
@@ -8,7 +10,7 @@ import pytest
 from devstudio import projects
 from devstudio.adapters import studios
 from devstudio.agents.runtime import Budget, ClaudeCli, Scripted, Team
-from devstudio.pipeline import scene
+from devstudio.pipeline import look, scene
 from devstudio.util import KITS, StudioError, write_json
 
 HOME = studios.root_of("world") / "Templates"
@@ -19,7 +21,8 @@ def files(**theme):
     layout = json.loads((HOME / "Scenes" / "chapel_shrine.json").read_text(encoding="utf-8"))
     t = json.loads((HOME / "Themes" / "ruined_chapel.json").read_text(encoding="utf-8"))
     layout.update(name="old_abbey", theme="abbey")
-    return {"layout": layout, "theme": {**t, "name": "abbey", **theme}, "idea": "an abbey", "unmet": ["a bell"]}
+    plan = {k: "x" for k in ("subject", "light", "depth", "middle_scale", "story")}
+    return {"plan": plan, "layout": layout, "theme": {**t, "name": "abbey", **theme}, "idea": "an abbey", "unmet": ["a bell"]}
 
 
 def critique(n, **over):
@@ -35,9 +38,12 @@ def stage(tmp_path, monkeypatch, store):
     names = {"textures": {m: "" for m in t["materials"].values()}, "atlases": {}, "models": {m: "" for g in t["models"].values() for m in g}}
     names["atlases"] = names["textures"]
     monkeypatch.setattr(scene, "catalogue", lambda: names)
+    monkeypatch.setattr(scene, "_copied", lambda layout, example: layout["seed"] == 99)          # the scripted artist does hand in the example
+    advice = []
+    monkeypatch.setattr(scene, "_advice", lambda checker, x: advice)
     monkeypatch.setattr(scene.studios, "blender", lambda: Path("blender"))
     monkeypatch.setattr(scene.unreal, "editor", lambda: Path("editor"))
-    seen = {"built": [], "prompts": [], "images": [], "created": []}
+    seen = {"built": [], "prompts": [], "images": [], "created": [], "advice": advice}
 
     def create(pid, title=None):
         seen["created"].append(pid)
@@ -111,6 +117,65 @@ def test_a_worse_round_does_not_win(stage):
 
 def test_one_hole_is_not_hidden_by_good_light():
     assert scene.score(scene.Critique(**critique(9, flaws=2))) == 4 and scene.score(scene.Critique(**critique(7))) == 7
+
+
+def test_a_blocker_keeps_the_score_down():
+    c = critique(9, problems=[{"view": "hero", "severity": "blocker", "what": "a hole in the ground", "fix": "close it"}])
+    assert scene.score(scene.Critique(**c)) == 6
+
+
+def test_advice_is_given_once_and_before_the_first_build(stage):
+    run, seen = stage
+    seen["advice"].append("the wall is bare")
+    r = run([seeded(1), seeded(2), seeded(3)], [critique(5), critique(9)])
+    assert seen["built"] == [(2, 2), (3, 2), (3, 1)] and "advice, not a mistake" in seen["prompts"][1][1]          # what comes back is built, followed or not
+    assert "<studio_notes>" in seen["prompts"][3][1] and "the wall is bare" in seen["prompts"][3][1] and r["studio_notes"] == ["the wall is bare"]
+
+
+def test_the_place_of_the_example_is_refused(stage):
+    run, seen = stage
+    assert run([seeded(99), seeded(2)], [critique(9)])["ok"] and "place of the example" in seen["prompts"][1][1] and seen["built"][0] == (2, 2)
+
+
+def test_what_counts_as_a_copy():
+    a = files()["layout"]
+    b = copy.deepcopy(a)
+    for p in b["parts"]:
+        p["height" if "height" in p else "z"] = 1.234
+    assert scene._copied(a, files()["layout"]) and not scene._copied(b, files()["layout"])
+
+
+def test_world_studio_gives_advice():
+    found = scene._advice(scene._checker(), scene.SceneFiles(**files()))
+    assert any("Stain" in x for x in found)
+
+
+def png(colours, w=64, h=64):
+    """A picture with one colour per quarter; every row uses another filter of the format."""
+    raw, up = b"", bytes(w * 3)
+    for y in range(h):
+        row = b"".join(bytes(colours[(y >= h // 2) * 2 + (x >= w // 2)]) for x in range(w))
+        kind, out = y % 5, bytearray(row)
+        for i in range(w * 3):
+            a, u, c = row[i - 3] if i > 2 else 0, up[i], up[i - 3] if i > 2 else 0
+            near = min((a, u, c), key=lambda v: abs(a + u - c - v))
+            out[i] = (row[i] - (0, a, u, (a + u) // 2, near)[kind]) & 255
+        raw, up = raw + bytes([kind]) + bytes(out), row
+    part = lambda k, d: struct.pack(">I", len(d)) + k + d + struct.pack(">I", zlib.crc32(k + d))
+    return b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + part(b"IDAT", zlib.compress(raw)) + part(b"IEND", b"")
+
+
+def test_the_picture_is_measured(tmp_path):
+    good, grey = [(5, 6, 8), (30, 34, 40), (40, 44, 50), (250, 190, 120)], [(110, 115, 120), (120, 125, 130), (130, 135, 140), (140, 145, 150)]
+    for n, c in {"good": good, "grey": grey, "hero": grey, "hero_later": grey}.items():
+        (tmp_path / f"{n}.png").write_bytes(png(c))
+    (tmp_path / "torn.png").write_bytes(png(good)[:90])
+    cells = look.cells(tmp_path / "good.png")
+    assert len(cells) == 16 and cells[0] == pytest.approx([v / 255 for v in good[0]]) and cells[-1] == pytest.approx([v / 255 for v in good[3]])
+    r = look.judge({n: str(tmp_path / f"{n}.png") for n in ("good", "torn")}, "good")
+    assert list(r["numbers"]) == ["good"] and r["notes"] == []                                  # a picture that cannot be read is left out, not guessed
+    said = " ".join(look.judge({n: str(tmp_path / f"{n}.png") for n in ("hero", "hero_later")}, "hero")["notes"])
+    assert all(x in said for x in ("nothing is dark", "flat light", "nothing pulls the eye", "almost nothing moved"))
 
 
 def test_a_failed_build_goes_back_to_the_artist(stage):

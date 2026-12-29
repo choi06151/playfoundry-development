@@ -1,6 +1,7 @@
 """One sentence -> a scene: an artist writes layout and theme, the studio builds it and takes pictures, a critic scores them, the artist improves.
 
-The studio decides, not the agents: names and limits are checked before a build, the score is computed here, the best version is kept, and rounds and money are limited."""
+The studio decides, not the agents: names and limits are checked before a build, the score is computed here, the best version is kept, and rounds and money are limited.
+What makes scenes good travels as craft (guide, parts, advice, measured pictures), never as a finished place: every brief gets a place of its own."""
 from __future__ import annotations
 
 import importlib.util
@@ -19,13 +20,25 @@ from ..agents.runtime import Team
 from ..engines import unreal
 from ..store import Store
 from ..util import OUTPUT, StudioError, digest, read_json, write_json
+from . import look
 
-POINTS = ("brief", "composition", "light", "materials", "detail", "life", "flaws")
+POINTS = ("brief", "composition", "light", "materials", "detail", "life", "flaws", "impact")
 DRAFT, FINAL = 2, 1
 BROKEN = {"LEVEL_UNSUITABLE", "BLENDER_FAILED", "BLENDER_TIMEOUT", "LEVEL_IMPORT_FAILED"}          # what another layout can repair
 
 
+class Plan(BaseModel):
+    """Decided before the parts are placed; the critic never sees it."""
+    subject: str = Field(description="the one thing the main view is about, and why the eye goes there")
+    light: str = Field(description="what is dark, what is bright, which light is the warm one, and why this weather and hour")
+    depth: str = Field(description="what stands near, in the middle and far away in the main view")
+    middle_scale: str = Field(description="what fills the sizes between the large walls or rocks and the small stones, 0.5 to 3 m")
+    story: str = Field(description="what happened here, and which things show it")
+    kept_advice: list[str] = Field(default=[], description="advice of the studio that was not followed, each with the reason")
+
+
 class SceneFiles(BaseModel):
+    plan: Plan
     layout: dict[str, Any]
     theme: dict[str, Any]
     idea: str = Field(description="the picture in two sentences")
@@ -47,14 +60,15 @@ class Critique(BaseModel):
     detail: float = Field(ge=0, le=10)
     life: float = Field(ge=0, le=10)
     flaws: float = Field(ge=0, le=10)
+    impact: float = Field(ge=0, le=10)
     good: list[str] = []
     problems: list[Problem] = []
 
 
 def score(c: Critique) -> float:
-    """The mean, but never more than two above the weakest point: a scene is not saved by its light when it has holes."""
+    """The mean, but never more than two above the weakest point, nor above 6 with a blocker: a scene is not saved by its light when it has holes."""
     v = [getattr(c, k) for k in POINTS]
-    return round(min(sum(v) / len(v), min(v) + 2), 1)
+    return round(min(sum(v) / len(v), min(v) + 2, 6 if any(p.severity == "blocker" for p in c.problems) else 10), 1)
 
 
 def _checker() -> Any:
@@ -74,7 +88,25 @@ def catalogue() -> dict[str, dict[str, str]]:
     return json.loads(q.stdout)
 
 
-def _refuse(checker: Any, names: dict[str, dict[str, str]]) -> Any:
+def _advice(checker: Any, x: SceneFiles) -> list[str]:
+    """What World Studio expects to look weak in a sound layout. A studio that is older has no advice."""
+    try:
+        return checker.advice(x.layout, x.theme) if hasattr(checker, "advice") else []
+    except (AttributeError, KeyError, TypeError, ValueError, IndexError, ZeroDivisionError):
+        return []
+
+
+def _copied(layout: dict[str, Any], example: dict[str, Any]) -> bool:
+    """Whether a third of what stands in a layout stands in the example at the same place."""
+    fixed = lambda d: {json.dumps(p, sort_keys=True) for p in d.get("parts", []) if p.get("part") not in ("air", "mist", "grass", "pebbles")}
+    mine = fixed(layout)
+    return len(mine & fixed(example)) > len(mine) / 3
+
+
+def _refuse(checker: Any, names: dict[str, dict[str, str]], example: dict[str, Any], advise: bool = False) -> Any:
+    """Mistakes are always refused. Advice is given once, before the first slow build; what comes back then is built."""
+    waiting = [advise]
+
     def check(x: SceneFiles) -> list[str]:
         try:
             bad = checker.problems(x.layout, x.theme)
@@ -86,8 +118,13 @@ def _refuse(checker: Any, names: dict[str, dict[str, str]]) -> Any:
             bad += [f"no scan '{m}' in the catalogue (models)" for g in x.theme.get("models", {}).values() for m in g if m not in names["models"]]
             if not 3 <= len(x.layout.get("views", {})) <= 8:
                 bad.append("give 3 to 8 views")
+            if _copied(x.layout, example):
+                bad.append("this is the place of the example. The example shows the format only: design another place for the brief")
         except (AttributeError, KeyError, TypeError, ValueError, IndexError) as e:
             return [f"a value has the wrong form: {type(e).__name__} {e}"]
+        if not bad and waiting[0]:
+            waiting[0] = False
+            bad = [f"(advice, not a mistake: change it, or keep it and give the reason in plan.kept_advice) {a}" for a in _advice(checker, x)]
         return bad
     return check
 
@@ -117,10 +154,11 @@ def make_scene(store: Store, job_id: str, project: str, brief: str, team: Team, 
     world, out = studios.root_of("world"), OUTPUT / project / "scene" / job_id
     guide = (world / "Docs" / "Guides" / "SCENES.md").read_text(encoding="utf-8")
     home = world / "Templates"
-    base = (f"<brief>\n{brief}\n</brief>\n<guide>\n{guide}\n</guide>\n<example_layout>\n{(home / 'Scenes' / 'chapel_shrine.json').read_text(encoding='utf-8')}\n</example_layout>\n<example_theme>\n{(home / 'Themes' / 'ruined_chapel.json').read_text(encoding='utf-8')}\n</example_theme>\n"
+    example = (home / "Scenes" / "chapel_shrine.json").read_text(encoding="utf-8")
+    base = (f"<brief>\n{brief}\n</brief>\n<guide>\n{guide}\n</guide>\n<format_example_layout>\n{example}\n</format_example_layout>\n<format_example_theme>\n{(home / 'Themes' / 'ruined_chapel.json').read_text(encoding='utf-8')}\n</format_example_theme>\n"
             f"<catalogue>\n{json.dumps(names, ensure_ascii=False, separators=(',', ':'))}\n</catalogue>\n")
-    refuse, history, best = _refuse(checker, names), [], None
-    task, stopped = base + "\nWrite the layout and the theme for the brief. The example shows format and calibration; make another place, not a copy, unless the brief asks for that one.", "rounds"
+    history, best = [], None
+    task, stopped = base + "\nWrite the layout and the theme for the brief. First the plan, then the parts. The example only shows the format; its place, subject and arrangement are not wanted. The quality comes from the guide: its rules, light table and camera values.", "rounds"
 
     def produce(x: SceneFiles, name: str, detail: int) -> dict[str, Any]:
         """Build and photograph. A resumed job uses the pictures that are still there."""
@@ -138,7 +176,7 @@ def make_scene(store: Store, job_id: str, project: str, brief: str, team: Team, 
     for n in range(1, rounds + 1):
         try:
             store.update_job(job_id, progress=f"round {n}: artist")
-            x = team.call("scene-artist", task, SceneFiles, key=f"scene:{n}", check=refuse, attempts=3)
+            x = team.call("scene-artist", task, SceneFiles, key=f"scene:{n}", check=_refuse(checker, names, json.loads(example), advise=n == 1), attempts=4 if n == 1 else 3)
         except StudioError as e:
             if best is None or e.category != "budget" and e.code != "AGENT_BAD_OUTPUT":
                 raise
@@ -156,32 +194,33 @@ def make_scene(store: Store, job_id: str, project: str, brief: str, team: Team, 
             continue
         try:
             store.update_job(job_id, progress=f"round {n}: critic")
-            facts = json.dumps({"pictures_in_this_order": list(made["pictures"]), "frames_per_second": made["fps"], "errors": made["errors"]}, ensure_ascii=False)
+            measured = look.judge(made["pictures"], next(iter(x.layout["views"])))
+            facts = json.dumps({"pictures_in_this_order": list(made["pictures"]), "frames_per_second": made["fps"], "errors": made["errors"], "measured": measured}, ensure_ascii=False)
             c = team.call("art-critic", f"<brief>\n{brief}\n</brief>\n<facts>\n{facts}\n</facts>\n\nScore the pictures.", Critique, key=f"critic:{n}", images=[Path(f) for f in made["pictures"].values()])
         except StudioError as e:
             if e.category != "budget":
                 raise
             stopped = e.code
-            best = best or {"score": None, "round": n, "files": x, "critique": None, "made": made}
+            best = best or {"score": None, "round": n, "files": x, "critique": None, "made": made, "notes": []}
             break
         s = score(c)
-        history.append({"round": n, "score": s, "points": {k: getattr(c, k) for k in POINTS}, "problems": [f"{q.severity} {q.view}: {q.what}" for q in c.problems], "fps": made["fps"], "pictures": made["pictures"]})
+        history.append({"round": n, "score": s, "points": {k: getattr(c, k) for k in POINTS}, "problems": [f"{q.severity} {q.view}: {q.what}" for q in c.problems], "measured": measured["notes"], "fps": made["fps"], "pictures": made["pictures"]})
         better = best is None or s > best["score"]
         lost = "" if better else f"<worse_attempt score=\"{s}\">\n{c.model_dump_json()}\n</worse_attempt>\n"
         if better:
-            best = {"score": s, "round": n, "files": x, "critique": c, "made": made}
+            best = {"score": s, "round": n, "files": x, "critique": c, "made": made, "notes": [*measured["notes"], *_advice(checker, x)]}
         if s >= target:
             stopped = "target"
             break
         b = best["files"]
-        task = (f"{base}<your_files score=\"{best['score']}\">\n{json.dumps({'layout': b.layout, 'theme': b.theme}, ensure_ascii=False)}\n</your_files>\n<critique>\n{best['critique'].model_dump_json()}\n</critique>\n{lost}\n"
-                "An art director judged pictures of your scene. Improve these files: the most harmful problems first, keep what is good." + ("" if better else " Your last attempt made the scene worse than these files; do not repeat what it did."))
+        task = (f"{base}<your_files score=\"{best['score']}\">\n{json.dumps({'layout': b.layout, 'theme': b.theme}, ensure_ascii=False)}\n</your_files>\n<critique>\n{best['critique'].model_dump_json()}\n</critique>\n<studio_notes>\n{json.dumps(best['notes'], ensure_ascii=False)}\n</studio_notes>\n{lost}\n"
+                "An art director judged pictures of your scene. Improve these files: the most harmful problems first, keep what is good. The studio notes were measured in the pictures or found in the files." + ("" if better else " Your last attempt made the scene worse than these files; do not repeat what it did."))
     if best is None:
         raise StudioError("SCENE_FAILED", f"{rounds}번 모두 배경을 만들지 못했다", "tool_failure", history=history)
     x = best["files"]
     final = produce(x, "final", FINAL)                         # the best version, at full detail; the level may hold a later and worse one
-    result = {"project": project, "brief": brief, "idea": x.idea, "level": final["level"], "score": best["score"], "target": target, "reached": best["score"] is not None and best["score"] >= target, "best_round": best["round"], "stopped_by": stopped, "history": history,
-              "open_problems": [q.model_dump() for q in best["critique"].problems] if best["critique"] else [], "unmet": x.unmet, "layout": str(p / "Specs" / "Scenes" / f"{x.layout['name']}.json"), "pictures": final["pictures"], "fps": final["fps"], "errors": final["errors"], "credits": final["credits"],
+    result = {"project": project, "brief": brief, "idea": x.idea, "plan": x.plan.model_dump(), "level": final["level"], "score": best["score"], "target": target, "reached": best["score"] is not None and best["score"] >= target, "best_round": best["round"], "stopped_by": stopped, "history": history,
+              "open_problems": [q.model_dump() for q in best["critique"].problems] if best["critique"] else [], "studio_notes": best["notes"], "unmet": x.unmet, "layout": str(p / "Specs" / "Scenes" / f"{x.layout['name']}.json"), "pictures": final["pictures"], "fps": final["fps"], "errors": final["errors"], "credits": final["credits"],
               "agent_usage": {"calls": team.budget.calls, "usd_list_price": round(team.budget.usd, 3)}, "warnings": [*final["warnings"], "점수는 AI의 판단이며 고른 초안의 화면을 채점한 값이다. 완성 화면은 사람이 직접 본다"]}
     if build:
         from .prototype import build_and_play
