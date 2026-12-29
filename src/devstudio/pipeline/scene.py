@@ -119,7 +119,7 @@ def _refuse(checker: Any, names: dict[str, dict[str, str]], example: dict[str, A
             if not 3 <= len(x.layout.get("views", {})) <= 8:
                 bad.append("give 3 to 8 views")
             if _copied(x.layout, example):
-                bad.append("this is the place of the example. The example shows the format only: design another place for the brief")
+                bad.append("these are the parts of the format example. It is no place: design one for the brief")
         except (AttributeError, KeyError, TypeError, ValueError, IndexError) as e:
             return [f"a value has the wrong form: {type(e).__name__} {e}"]
         if not bad and waiting[0]:
@@ -153,12 +153,12 @@ def make_scene(store: Store, job_id: str, project: str, brief: str, team: Team, 
     projects.need_engine(p, "unreal")
     world, out = studios.root_of("world"), OUTPUT / project / "scene" / job_id
     guide = (world / "Docs" / "Guides" / "SCENES.md").read_text(encoding="utf-8")
-    home = world / "Templates"
-    example = (home / "Scenes" / "chapel_shrine.json").read_text(encoding="utf-8")
-    base = (f"<brief>\n{brief}\n</brief>\n<guide>\n{guide}\n</guide>\n<format_example_layout>\n{example}\n</format_example_layout>\n<format_example_theme>\n{(home / 'Themes' / 'ruined_chapel.json').read_text(encoding='utf-8')}\n</format_example_theme>\n"
+    home = world / "Templates" / "SceneFormat"
+    example = (home / "Scenes" / "every_part.json").read_text(encoding="utf-8")
+    base = (f"<brief>\n{brief}\n</brief>\n<guide>\n{guide}\n</guide>\n<format_example_layout>\n{example}\n</format_example_layout>\n<format_example_theme>\n{(home / 'Themes' / 'every_part.json').read_text(encoding='utf-8')}\n</format_example_theme>\n"
             f"<catalogue>\n{json.dumps(names, ensure_ascii=False, separators=(',', ':'))}\n</catalogue>\n")
     history, best = [], None
-    task, stopped = base + "\nWrite the layout and the theme for the brief. First the plan, then the parts. The example only shows the format; its place, subject and arrangement are not wanted. The quality comes from the guide: its rules, light table and camera values.", "rounds"
+    task, stopped = base + "\nWrite the layout and the theme for the brief. First the plan, then the parts. The format example shows how each part is written and is no place at all. The quality comes from the guide: its rules, light table and camera values.", "rounds"
 
     def produce(x: SceneFiles, name: str, detail: int) -> dict[str, Any]:
         """Build and photograph. A resumed job uses the pictures that are still there."""

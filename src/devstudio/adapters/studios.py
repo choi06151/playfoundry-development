@@ -38,7 +38,6 @@ def check() -> dict[str, Any]:
         out["art"].update(unity_importer=art_importer().exists(), packages=[a["name"] for a in art_packages()])
     if out["world"]["state"] == "found":
         out["world"]["maps"] = [m["name"] for m in world_maps()]
-        out["world"]["scenes"] = [m["name"] for m in world_scenes()]
     if out["ui"]["state"] == "found":
         out["ui"]["projects"] = [x["name"] for x in presentation.ui_projects()]
     if out["audio"]["state"] == "found":
@@ -179,9 +178,9 @@ def highpoly_scene(f: Path, out: Path, timeout: float = 900) -> dict[str, Any]:
     return {**r, "scene": str(out / "scene.json"), "log": log}
 
 
-def world_scenes() -> list[dict[str, Any]]:
-    """Layouts of World Studio that are built from scanned materials."""
-    return [{"name": f.stem, "theme": read_json(f).get("theme"), "path": str(f)} for f in sorted((root_of("world") / "Templates" / "Scenes").glob("*.json"))]
+def scene_layouts(p: Path) -> dict[str, Path]:
+    """The scenes of a project, by name. World Studio ships the way to build them, not places."""
+    return {f.stem: f for f in sorted((p / "Specs" / "Scenes").glob("*.json"))}
 
 
 def scans_folder() -> Path:
@@ -197,10 +196,10 @@ def _scan_level(p: Path, level: str, d: dict[str, Any], detail: int = 1) -> dict
     fetch, build, dress = world / "Assets" / "scans.py", world / "Blender" / "scan_scene.py", world / "Unreal" / "import_scene.py"
     if missing := [x.name for x in (fetch, build, dress) if not x.exists()]:
         raise StudioError("STUDIO_MISSING", f"World Studio에 스캔 배경 도구가 없다: {', '.join(missing)}", "unavailable")
-    known = world_scenes()
-    f = Path(level) if any(c in level for c in "/\\") else next((Path(m["path"]) for m in known if m["name"].lower() == level.lower()), None)
+    known = scene_layouts(p)
+    f = Path(level) if any(c in level for c in "/\\") else next((x for n, x in known.items() if n.lower() == level.lower()), None)
     if f is None or not f.exists():
-        raise StudioError("LEVEL_NOT_FOUND", f"배경 배치 '{level}'이 없다", "not_found", known=[m["name"] for m in known])
+        raise StudioError("LEVEL_NOT_FOUND", f"배경 배치 '{level}'이 없다. 프로젝트의 Specs/Scenes에 쓰거나 scene make로 만든다", "not_found", known=list(known))
     blender()                                                # before a large download
     scans = scans_folder()
     q = subprocess.run([sys.executable, "-X", "utf8", str(fetch), str(f.resolve()), str(scans)], stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3600)

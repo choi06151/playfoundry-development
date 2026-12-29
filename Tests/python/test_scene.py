@@ -13,13 +13,13 @@ from devstudio.agents.runtime import Budget, ClaudeCli, Scripted, Team
 from devstudio.pipeline import look, scene
 from devstudio.util import KITS, StudioError, write_json
 
-HOME = studios.root_of("world") / "Templates"
-pytestmark = pytest.mark.skipif(not (HOME / "Scenes" / "chapel_shrine.json").exists(), reason="World Studio is not installed")
+HOME = studios.root_of("world") / "Templates" / "SceneFormat"
+pytestmark = pytest.mark.skipif(not (HOME / "Scenes" / "every_part.json").exists(), reason="World Studio is not installed")
 
 
 def files(**theme):
-    layout = json.loads((HOME / "Scenes" / "chapel_shrine.json").read_text(encoding="utf-8"))
-    t = json.loads((HOME / "Themes" / "ruined_chapel.json").read_text(encoding="utf-8"))
+    layout = json.loads((HOME / "Scenes" / "every_part.json").read_text(encoding="utf-8"))
+    t = json.loads((HOME / "Themes" / "every_part.json").read_text(encoding="utf-8"))
     layout.update(name="old_abbey", theme="abbey")
     plan = {k: "x" for k in ("subject", "light", "depth", "middle_scale", "story")}
     return {"plan": plan, "layout": layout, "theme": {**t, "name": "abbey", **theme}, "idea": "an abbey", "unmet": ["a bell"]}
@@ -134,7 +134,7 @@ def test_advice_is_given_once_and_before_the_first_build(stage):
 
 def test_the_place_of_the_example_is_refused(stage):
     run, seen = stage
-    assert run([seeded(99), seeded(2)], [critique(9)])["ok"] and "place of the example" in seen["prompts"][1][1] and seen["built"][0] == (2, 2)
+    assert run([seeded(99), seeded(2)], [critique(9)])["ok"] and "parts of the format example" in seen["prompts"][1][1] and seen["built"][0] == (2, 2)
 
 
 def test_what_counts_as_a_copy():
@@ -146,7 +146,9 @@ def test_what_counts_as_a_copy():
 
 
 def test_world_studio_gives_advice():
-    found = scene._advice(scene._checker(), scene.SceneFiles(**files()))
+    x = files()
+    x["theme"]["look"]["wall"].pop("Stain")
+    found = scene._advice(scene._checker(), scene.SceneFiles(**x))
     assert any("Stain" in x for x in found)
 
 
@@ -225,6 +227,12 @@ def test_wrong_files_are_refused_before_a_build(stage, change, why):
     change(bad)
     r = run([bad, seeded(2)], [critique(9)])
     assert r["ok"] and seen["built"] == [(2, 2), (2, 1)] and "refused by a check" in seen["prompts"][1][1] and why in seen["prompts"][1][1]
+
+
+def test_a_level_is_found_in_the_project(tmp_path):
+    f = tmp_path / "Specs" / "Scenes" / "salt_mine.json"
+    write_json(f, {})
+    assert studios.scene_layouts(tmp_path) == {"salt_mine": f} and studios.scene_layouts(tmp_path / "none") == {}
 
 
 def test_pictures_travel_in_the_message(tmp_path, monkeypatch):

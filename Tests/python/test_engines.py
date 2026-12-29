@@ -296,14 +296,13 @@ def test_kits_of_both_engines(store):
     assert k[unreal.KIT] == "unreal" and k["action3d"] == "unity" and unreal.KIT not in projects.kits()
 
 
-def scan_run(monkeypatch, tmp_path, fetched=0, message="", built=True):
+def scan_run(monkeypatch, tmp_path, project, fetched=0, message="", built=True):
     """Stand-ins for the download, Blender and Unreal."""
     did, world = [], tmp_path / "world"
     for x in ("Assets/scans.py", "Blender/scan_scene.py", "Unreal/import_scene.py"):
         (world / "Adapters" / x).parent.mkdir(parents=True, exist_ok=True)
         (world / "Adapters" / x).write_text("")
-    (world / "Templates" / "Scenes").mkdir(parents=True)
-    write_json(world / "Templates" / "Scenes" / "old_mill.json", {"format": "worldstudio.layout", "name": "old_mill", "theme": "mill", "markers": [{"kind": "enemy"}]})
+    write_json(project / "Specs" / "Scenes" / "old_mill.json", {"format": "worldstudio.layout", "name": "old_mill", "theme": "mill", "markers": [{"kind": "enemy"}]})
     monkeypatch.setenv("DEVSTUDIO_WORLD_ROOT", str(world))
     monkeypatch.setenv("DEVSTUDIO_SCANS", str(tmp_path / "scans"))
     monkeypatch.setattr(studios, "OUTPUT", tmp_path / "out")
@@ -331,7 +330,7 @@ def scan_run(monkeypatch, tmp_path, fetched=0, message="", built=True):
 
 
 def test_a_scanned_scene(ue, tmp_path, monkeypatch):
-    did = scan_run(monkeypatch, tmp_path)
+    did = scan_run(monkeypatch, tmp_path, ue)
     for _ in range(2):                                                       # again: the same level is filled again, not listed twice
         r = studios.integrate_level(ue, "Old_Mill", quality="scan")
     assert did == ["scans", "scan_scene", "import_scene"] * 2 and r["level"] == "/Game/Maps/World/Old_Mill" and r["enemies"] == 1
@@ -346,7 +345,7 @@ def test_a_scanned_scene(ue, tmp_path, monkeypatch):
     ({"built": False}, "old_mill", "LEVEL_IMPORT_FAILED", ["scans", "scan_scene", "import_scene"]),
 ])
 def test_a_scanned_scene_that_fails_leaves_the_start_map(ue, tmp_path, monkeypatch, run, level, code, tools):
-    did, before = scan_run(monkeypatch, tmp_path, **run), unreal.default_map(ue)
+    did, before = scan_run(monkeypatch, tmp_path, ue, **run), unreal.default_map(ue)
     with pytest.raises(StudioError) as e:
         studios.integrate_level(ue, level, quality="scan")
     assert e.value.code == code and did == tools and unreal.default_map(ue) == before

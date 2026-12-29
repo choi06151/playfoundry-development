@@ -40,7 +40,7 @@ Fully Verified: 실제 엔진/도구에서 시험했고 게임에서 사용까�
 | 엔진 추천(`engine recommend`) | Partially | 고정 규칙. 점수는 경험 규칙이며 실제 출시작으로 맞춰 보지 않았다. 시험용 기획만 사용 |
 | Unreal 게임 제작 | Partially | 기획(시험용) → 키트 생성 → World 맵(AAA_Cathedral) → Automation 7/7 → Windows Shipping 빌드(691MB, 104초) → 실행 화면 1회(약 184 FPS, 이 PC, 1280x720) 확인. 기획 시스템의 C++ 구현, UI·소리·Art 통합, Web·모바일 빌드 없음. 캐릭터는 임시 도형 |
 | Unreal 고품질 배경 | Partially | `--level-quality high`로 빈 프로젝트에서 생성 → Blender → 가져오기(인스턴스 16,338개, 화면 삼각형 약 2,870만) → Automation 7/7 → Shipping 빌드(802MB) → 실행까지 한 번에 확인. 1920x1080 고정 카메라 5곳 131~140 FPS(RTX 4070 SUPER). 성당 `boss_arena` 한 크기만 된다 |
-| Unreal 스캔 배경 | Partially | `--level-quality scan`으로 빈 프로젝트에서 생성 → Blender → 가져오기(인스턴스 17,247개, 화면 삼각형 약 9,240만) → Automation 7/7 → Shipping 빌드(1.69GB) → 실행(1280x720 약 116 FPS, RTX 4070 SUPER)까지 한 번에 확인. 이때 스캔과 돌 쌓기 결과는 미리 받아 둔 것을 썼다. 다른 장소 두 장면(눈, 비와 카메라 후보정)도 2026-12-29에 생성 → Automation 7/7 → Shipping 빌드(1.9GB) → 실행(1280x720 약 65 FPS, RTX 4060 Laptop)까지 확인했다. 눈 장면의 마지막 모습은 에디터 실행만 했고 빌드는 그 전 판으로 했다. 두 장면은 시험용이라 저장소에 넣지 않았다. 길 막힘 검사 없음 |
+| Unreal 스캔 배경 | Partially | `--level-quality scan`으로 빈 프로젝트에서 생성 → Blender → 가져오기(인스턴스 17,247개, 화면 삼각형 약 9,240만) → Automation 7/7 → Shipping 빌드(1.69GB) → 실행(1280x720 약 116 FPS, RTX 4070 SUPER)까지 한 번에 확인. 이때 스캔과 돌 쌓기 결과는 미리 받아 둔 것을 썼다. 다른 장소 두 장면(눈, 비와 카메라 후보정)도 2026-12-29에 생성 → Automation 7/7 → Shipping 빌드(1.9GB) → 실행(1280x720 약 65 FPS, RTX 4060 Laptop)까지 확인했다. 눈 장면의 마지막 모습은 에디터 실행만 했고 빌드는 그 전 판으로 했다. 확인에 쓴 장면들은 저장소에 넣지 않았다. 만드는 방법만 들어 있다. 길 막힘 검사 없음 |
 | 한 문장으로 배경 만들기 | Partially | `scene make`. 반복, 채점, 되돌리기, 예산, 이어하기는 대본 답으로 시험했다. 화면 촬영은 실제 Unreal 레벨에서, 그림 전달은 실제 `claude` 프로그램과 가짜 서버로 확인했다. **진짜 AI가 새 배경을 끝까지 만든 기록은 아직 없다.** 결과의 품질은 모른다 |
 
 ## 시험 게임 (§44)

@@ -340,7 +340,7 @@ def integrate_asset(project: str, artifact: str) -> Any:
 
 @op("World Studio 맵 통합", "engine", "engine", produces=("unity_scene",))
 def integrate_level(project: str, level: str, scene: str | None = None, quality: Literal["graybox", "high", "scan"] = "graybox") -> Any:
-    """Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall. `quality` scan (Unreal, needs Blender, downloads CC0 scans once) builds a scene layout of World Studio, for example chapel_shrine, with wind, water, mist and weather."""
+    """Put a World Studio map into the game. Unity: into the scene as collision, markers and NavMesh. Unreal: as a new level that becomes the start map; enemies appear at its markers. `quality` high (Unreal, cathedral boss arena, needs Blender) replaces the boxes by a detailed hall. `quality` scan (Unreal, needs Blender, downloads CC0 scans once) builds a scene layout of the project (Specs/Scenes) with wind, water, mist and weather."""
     return studios.integrate_level(_p(project, True, engine=None), level, scene, quality=quality)
 
 
