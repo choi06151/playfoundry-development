@@ -102,7 +102,7 @@ def seeded(n):
 def test_good_enough_ends_the_loop(stage):
     run, seen = stage
     r = run([seeded(1), seeded(2), seeded(3)], [critique(5), critique(9)])
-    assert r["ok"] and r["reached"] and r["score"] == 9 and r["stopped_by"] == "target" and r["best_round"] == 2 and r["unmet"] == ["a bell"]
+    assert r["ok"] and r["reached"] and r["score"] == 9 and r["stopped_by"] == "target" and r["best_round"] == 2 and r["unmet"] == ["a bell"] and any("unmet" in w for w in r["warnings"])
     assert seen["built"] == [(1, 2), (2, 2), (2, 1)] and seen["created"] == ["abbey"]          # drafts, then the best one in full detail
     assert seen["images"][0] == 0 and seen["images"][1] > 3 and "flat at 5" in seen["prompts"][2][1] and "an abbey after rain" in seen["prompts"][1][1]
 

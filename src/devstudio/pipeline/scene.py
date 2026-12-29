@@ -42,7 +42,7 @@ class SceneFiles(BaseModel):
     layout: dict[str, Any]
     theme: dict[str, Any]
     idea: str = Field(description="the picture in two sentences")
-    unmet: list[str] = Field(default=[], description="what the brief asks for and no part can make")
+    unmet: list[str] = Field(default=[], description="shapes the brief asks for and no part can make: each with size, place and weight in the picture, so that a generator can be written")
 
 
 class Problem(BaseModel):
@@ -222,6 +222,8 @@ def make_scene(store: Store, job_id: str, project: str, brief: str, team: Team, 
     result = {"project": project, "brief": brief, "idea": x.idea, "plan": x.plan.model_dump(), "level": final["level"], "score": best["score"], "target": target, "reached": best["score"] is not None and best["score"] >= target, "best_round": best["round"], "stopped_by": stopped, "history": history,
               "open_problems": [q.model_dump() for q in best["critique"].problems] if best["critique"] else [], "studio_notes": best["notes"], "unmet": x.unmet, "layout": str(p / "Specs" / "Scenes" / f"{x.layout['name']}.json"), "pictures": final["pictures"], "fps": final["fps"], "errors": final["errors"], "credits": final["credits"],
               "agent_usage": {"calls": team.budget.calls, "usd_list_price": round(team.budget.usd, 3)}, "warnings": [*final["warnings"], "점수는 AI의 판단이며 고른 초안의 화면을 채점한 값이다. 완성 화면은 사람이 직접 본다"]}
+    if x.unmet:
+        result["warnings"].append("부품이 없어 만들지 못한 모양이 있다(unmet). 중요하면 World Studio에 생성 코드를 더하고 다시 만든다: Docs/Guides/SCENES.md")
     if build:
         from .prototype import build_and_play
         store.update_job(job_id, progress="build")

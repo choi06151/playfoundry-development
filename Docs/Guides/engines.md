@@ -79,7 +79,7 @@ devstudio job status <작업 번호>
 
 - 프로젝트가 없으면 새로 만든다. 결과는 `Output/<프로젝트>/scene/<작업>/result.json`, 배치와 테마는 프로젝트의 `Specs/Scenes`, `Specs/Themes`에 남는다.
 - 로그인한 Claude 계정의 사용량을 쓴다. 한도는 `--max-calls`, `--max-usd`(정가 기준)로 정한다. 시간 한도는 `Config/studio.toml`의 `scene_max_seconds`(기본 4시간)이고 새 AI 호출을 막을 뿐 진행 중인 제작을 끊지는 않는다. 멈춘 작업은 `devstudio job resume <작업 번호>`로 잇는다.
-- 점수는 AI의 판단이다. 완성 화면은 사람이 직접 본다. 부품이 없어 만들지 못한 것은 결과의 `unmet`에 적힌다.
+- 점수는 AI의 판단이다. 완성 화면은 사람이 직접 본다. 부품이 없어 만들지 못한 모양은 결과의 `unmet`에 적힌다. 중요한 모양이면 World Studio에 그 모양을 만드는 코드를 더하고 다시 돌린다. 방법은 `SCENES.md`에 있다.
 - 부품은 돌과 폐허, 자연에 맞춰져 있다. 현대 도시, 실내 가구, 기계 같은 장소는 아직 부품이 없다. 캐릭터는 만들지 않는다.
 
 Unreal에는 5.8, Visual Studio C++ 도구, 빌드 때 10GB 여유가 필요하다.
